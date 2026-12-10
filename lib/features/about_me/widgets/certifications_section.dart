@@ -14,13 +14,15 @@ class CertificationsSection extends StatelessWidget {
             Icon(Icons.workspace_premium_outlined,
                 color: Color(0xFF9D5CFF), size: 32),
             SizedBox(width: 12),
-            Text(
-              'Certificaciones',
-              style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                fontFamily: 'Inter',
+            Flexible(
+              child: Text(
+                'Certificaciones',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily: 'Inter',
+                ),
               ),
             ),
           ],
