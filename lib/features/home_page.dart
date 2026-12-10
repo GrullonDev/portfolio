@@ -119,30 +119,37 @@ class _HeroSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
 
-    final content = isMobile
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _HeroText(isMobile: true, onContact: onContact),
-              const SizedBox(height: 56),
-              const _HeroShowcase(isMobile: true),
-            ],
-          )
-        : Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                  flex: 6,
-                  child: _HeroText(isMobile: false, onContact: onContact)),
-              const SizedBox(width: 48),
-              const Expanded(flex: 5, child: _HeroShowcase(isMobile: false)),
-            ],
-          );
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        content,
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 800) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _HeroText(isMobile: isMobile, onContact: onContact),
+                  const SizedBox(height: 56),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: const _HeroShowcase(isMobile: true),
+                  ),
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 6,
+                  child: _HeroText(isMobile: false, onContact: onContact),
+                ),
+                const SizedBox(width: 48),
+                const Expanded(flex: 5, child: _HeroShowcase(isMobile: false)),
+              ],
+            );
+          },
+        ),
         const SizedBox(height: 72),
         const TechTicker(),
       ],

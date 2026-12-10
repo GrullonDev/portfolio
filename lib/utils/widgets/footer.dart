@@ -165,9 +165,12 @@ class _FooterRight extends StatelessWidget {
             children: [
               Icon(Icons.email_outlined, color: Color(0xFFA0A0A0), size: 20),
               SizedBox(width: 12),
-              Text(
-                'contacto@jorgegrullondev.com',
-                style: TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
+              Flexible(
+                child: Text(
+                  'contacto@\u200Bjorgegrullondev.com',
+                  semanticsLabel: 'contacto@jorgegrullondev.com',
+                  style: TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
+                ),
               ),
             ],
           ),

@@ -75,16 +75,31 @@ class _TestimonialCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardWidth = isMobile ? MediaQuery.sizeOf(context).width - 64 : 400.0;
+    if (!isMobile) {
+      return SizedBox(
+        height: 340,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: items.length,
+          separatorBuilder: (_, __) => const SizedBox(width: 24),
+          itemBuilder: (_, i) =>
+              _TestimonialCard(testimonial: items[i], width: 400),
+        ),
+      );
+    }
 
-    return SizedBox(
-      height: 340,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 24),
-        itemBuilder: (_, i) =>
-            _TestimonialCard(testimonial: items[i], width: cardWidth),
+    final cardWidth = MediaQuery.sizeOf(context).width - 64;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (index, item) in items.indexed) ...[
+            if (index > 0) const SizedBox(width: 24),
+            _TestimonialCard(testimonial: item, width: cardWidth),
+          ],
+        ],
       ),
     );
   }
@@ -98,80 +113,100 @@ class _TestimonialCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Responsive.isMobile(context);
+    final quote = Text(
+      testimonial.comment,
+      overflow: isMobile ? null : TextOverflow.fade,
+      style: const TextStyle(
+        fontSize: 18,
+        color: Color(0xFFA0A0A0),
+        fontStyle: FontStyle.italic,
+        height: 1.5,
+      ),
+    );
+    final header = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Icon(Icons.format_quote, color: Color(0xFF7B61FF), size: 40),
+        StarRating(value: testimonial.rating),
+      ],
+    );
+    final author = Row(
+      children: [
+        Container(
+          width: 40,
+          height: 40,
+          decoration: const BoxDecoration(
+            color: Color(0xFF7B61FF),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(Icons.person, color: Colors.white, size: 24),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                testimonial.name,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              if (testimonial.jobTitle.isNotEmpty)
+                Text(
+                  testimonial.jobTitle,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Color(0xFFA0A0A0),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
     return Container(
       width: width,
+      constraints: const BoxConstraints(minHeight: 340),
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: const Color(0xFF151921),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white10),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Icon(Icons.format_quote,
-                  color: Color(0xFF7B61FF), size: 40),
-              StarRating(value: testimonial.rating),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Expanded(
-            child: Text(
-              testimonial.comment,
-              overflow: TextOverflow.fade,
-              style: const TextStyle(
-                fontSize: 18,
-                color: Color(0xFFA0A0A0),
-                fontStyle: FontStyle.italic,
-                height: 1.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF7B61FF),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.person, color: Colors.white, size: 24),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
+      child: isMobile
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      testimonial.name,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    if (testimonial.jobTitle.isNotEmpty)
-                      Text(
-                        testimonial.jobTitle,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Color(0xFFA0A0A0),
-                        ),
-                      ),
+                    header,
+                    const SizedBox(height: 16),
+                    quote,
+                    const SizedBox(height: 24),
                   ],
                 ),
-              ),
-            ],
-          ),
-        ],
-      ),
+                author,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                header,
+                const SizedBox(height: 16),
+                Expanded(child: quote),
+                const SizedBox(height: 24),
+                author,
+              ],
+            ),
     );
   }
 }

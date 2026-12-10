@@ -116,12 +116,14 @@ class MiniProjectCard extends StatelessWidget {
                     size: 16,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    AppLocalizations.of(context).btnJoinBeta,
-                    style: const TextStyle(
-                      color: Color(0xFF4ADE80),
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
+                  Flexible(
+                    child: Text(
+                      AppLocalizations.of(context).btnJoinBeta,
+                      style: const TextStyle(
+                        color: Color(0xFF4ADE80),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                 ],

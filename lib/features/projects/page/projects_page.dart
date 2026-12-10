@@ -95,11 +95,13 @@ class ProjectsPage extends StatelessWidget {
               children: [
                 Icon(Icons.business, size: 18, color: Color(0xFF4ADE80)),
                 SizedBox(width: 8),
-                Text(
-                  'Proyecto confidencial',
-                  style: TextStyle(
-                    color: Color(0xFF4ADE80),
-                    fontWeight: FontWeight.w600,
+                Flexible(
+                  child: Text(
+                    'Proyecto confidencial',
+                    style: TextStyle(
+                      color: Color(0xFF4ADE80),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -141,11 +143,13 @@ class ProjectsPage extends StatelessWidget {
               children: [
                 Icon(Icons.business, size: 18, color: Color(0xFF4ADE80)),
                 SizedBox(width: 8),
-                Text(
-                  'Proyecto confidencial',
-                  style: TextStyle(
-                    color: Color(0xFF4ADE80),
-                    fontWeight: FontWeight.w600,
+                Flexible(
+                  child: Text(
+                    'Proyecto confidencial',
+                    style: TextStyle(
+                      color: Color(0xFF4ADE80),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -343,11 +347,13 @@ class ProjectsPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Text(
-                      'Disponible para freelance y consultoría',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
+                    const Flexible(
+                      child: Text(
+                        'Disponible para freelance y consultoría',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],

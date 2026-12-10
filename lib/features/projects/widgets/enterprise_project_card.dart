@@ -36,6 +36,37 @@ class EnterpriseProjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
 
+    final heading = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          subtitle,
+          style: const TextStyle(fontSize: 16, color: Color(0xFFA0A0A0)),
+        ),
+      ],
+    );
+    final icon = trailingIcon == null
+        ? null
+        : Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: const Color(0xFF7B61FF).withValues(alpha: 0.3),
+              ),
+            ),
+            child: trailingIcon,
+          );
+
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF151921),
@@ -49,48 +80,28 @@ class EnterpriseProjectCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
+          if (icon == null)
+            heading
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final scale = MediaQuery.textScalerOf(context).scale(24) / 24;
+                if (constraints.maxWidth < 220 * scale) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [icon, const SizedBox(height: 12), heading],
+                  );
+                }
+                return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFFA0A0A0),
-                      ),
-                    ),
+                    Expanded(child: heading),
+                    const SizedBox(width: 16),
+                    icon,
                   ],
-                ),
-              ),
-              if (trailingIcon != null) ...[
-                const SizedBox(width: 16),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: const Color(0xFF7B61FF).withValues(alpha: 0.3),
-                    ),
-                  ),
-                  child: trailingIcon,
-                ),
-              ]
-            ],
-          ),
+                );
+              },
+            ),
           const SizedBox(height: 32),
           if (objective != null)
             _StoryItem(label: t.projectObjective, content: objective!),
