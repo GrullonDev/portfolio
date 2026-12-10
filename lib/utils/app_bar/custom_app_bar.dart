@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/language/language_provider.dart';
 import 'package:portafolio_app/utils/theme_switcher/theme_switcher.dart';
 import 'package:portafolio_app/utils/const/images_assets.dart';
@@ -10,10 +11,15 @@ const _kPrimary = Color(0xFF8B5CF6);
 const _kBg = Color(0xFF0F172A);
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustomAppBar({super.key});
+  const CustomAppBar({super.key, required this.onContact});
+
+  final VoidCallback onContact;
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < 400;
+    final t = AppLocalizations.of(context);
+
     return Container(
       decoration: BoxDecoration(
         color: _kBg.withValues(alpha: 0.95),
@@ -26,14 +32,20 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: SizedBox(
           height: kToolbarHeight,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 24),
             child: Row(
               children: [
                 // Logo "JG" + Name
-                _LogoBrand(),
+                _LogoBrand(showName: !compact),
                 const Spacer(),
                 Row(
                   children: [
+                    TextButton(
+                      onPressed: onContact,
+                      style:
+                          TextButton.styleFrom(foregroundColor: Colors.white),
+                      child: Text(t.navContact),
+                    ),
                     IconButton(
                       tooltip: 'ES / EN',
                       onPressed: () =>
@@ -56,6 +68,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class _LogoBrand extends StatelessWidget {
+  const _LogoBrand({required this.showName});
+
+  final bool showName;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -92,15 +107,16 @@ class _LogoBrand extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
-            Text(
-              'GrullonDev',
-              style: GoogleFonts.inter(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
+            if (showName) const SizedBox(width: 12),
+            if (showName)
+              Text(
+                'GrullonDev',
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
               ),
-            ),
           ],
         ),
       ),

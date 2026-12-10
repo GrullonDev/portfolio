@@ -137,13 +137,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeGreeting.
   ///
   /// In en, this message translates to:
-  /// **'I\'m Jorge Grullón'**
+  /// **'I build iOS and Android apps for businesses.'**
   String get homeGreeting;
+
+  /// No description provided for @homeCtaContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about your project'**
+  String get homeCtaContact;
 
   /// No description provided for @homeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Flutter Developer | Results-oriented mobile and web apps'**
+  /// **'I can help you launch your first app, improve an existing one, or digitize a manual process.'**
   String get homeSubtitle;
 
   /// No description provided for @homeCtaProjects.
@@ -179,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeValuePropShort.
   ///
   /// In en, this message translates to:
-  /// **'Scalable mobile and web solutions, designed to impact and deliver results.'**
+  /// **'Based in Guatemala · Remote projects · Spanish & English'**
   String get homeValuePropShort;
 
   /// No description provided for @homeDifferentiator.
@@ -479,8 +485,32 @@ abstract class AppLocalizations {
   /// No description provided for @contactSend.
   ///
   /// In en, this message translates to:
-  /// **'Send message'**
+  /// **'Continue in WhatsApp'**
   String get contactSend;
+
+  /// No description provided for @contactWhatsAppUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open WhatsApp. You can also contact me by email.'**
+  String get contactWhatsAppUnavailable;
+
+  /// No description provided for @contactCalendarOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule a meeting (optional)'**
+  String get contactCalendarOptional;
+
+  /// No description provided for @contactFormIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about your project. The form prepares a WhatsApp message for you to send.'**
+  String get contactFormIntro;
+
+  /// No description provided for @contactWhatsAppPrefill.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi Jorge, I\'d like to talk about a project.'**
+  String get contactWhatsAppPrefill;
 
   /// No description provided for @contactErrorNameRequired.
   ///

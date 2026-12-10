@@ -18,8 +18,29 @@ import 'package:portafolio_app/utils/widgets/footer.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
 import 'package:portafolio_app/utils/widgets/tech_ticker.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _contactNameFocus = FocusNode();
+
+  void _openContact() {
+    final target = _contactNameFocus.context;
+    if (target == null) return;
+
+    _contactNameFocus.requestFocus();
+    Scrollable.ensureVisible(target, alignment: 0.1);
+  }
+
+  @override
+  void dispose() {
+    _contactNameFocus.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +48,7 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFF0B0D17),
-      appBar: const CustomAppBar(),
+      appBar: CustomAppBar(onContact: _openContact),
       body: Stack(
         children: [
           Positioned.fill(
@@ -55,23 +76,25 @@ class HomePage extends StatelessWidget {
                     minHeight:
                         MediaQuery.of(context).size.height - kToolbarHeight,
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20, vertical: 80),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: Responsive.isMobile(context) ? 28 : 80,
+                      ),
                       child: Column(
                         children: [
-                          _HeroSection(),
-                          SizedBox(height: 100),
-                          AboutPage(),
-                          SizedBox(height: 45),
-                          ProjectsPage(),
-                          SizedBox(height: 45),
-                          TestimonialsSection(),
-                          SizedBox(height: 45),
-                          ServicesPage(),
-                          SizedBox(height: 30),
-                          ContactPage(),
+                          _HeroSection(onContact: _openContact),
+                          const SizedBox(height: 100),
+                          const AboutPage(),
+                          const SizedBox(height: 45),
+                          const ProjectsPage(),
+                          const SizedBox(height: 45),
+                          const TestimonialsSection(),
+                          const SizedBox(height: 45),
+                          const ServicesPage(),
+                          const SizedBox(height: 30),
+                          ContactPage(nameFocus: _contactNameFocus),
                         ],
                       ),
                     ),
@@ -88,27 +111,31 @@ class HomePage extends StatelessWidget {
 }
 
 class _HeroSection extends StatelessWidget {
-  const _HeroSection();
+  const _HeroSection({required this.onContact});
+
+  final VoidCallback onContact;
 
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
 
     final content = isMobile
-        ? const Column(
+        ? Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _HeroText(isMobile: true),
-              SizedBox(height: 56),
-              _HeroShowcase(isMobile: true),
+              _HeroText(isMobile: true, onContact: onContact),
+              const SizedBox(height: 56),
+              const _HeroShowcase(isMobile: true),
             ],
           )
-        : const Row(
+        : Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(flex: 6, child: _HeroText(isMobile: false)),
-              SizedBox(width: 48),
-              Expanded(flex: 5, child: _HeroShowcase(isMobile: false)),
+              Expanded(
+                  flex: 6,
+                  child: _HeroText(isMobile: false, onContact: onContact)),
+              const SizedBox(width: 48),
+              const Expanded(flex: 5, child: _HeroShowcase(isMobile: false)),
             ],
           );
 
@@ -153,7 +180,9 @@ class _SiteBackgroundWatermark extends StatelessWidget {
 }
 
 class _HeroText extends StatelessWidget {
-  const _HeroText({required this.isMobile});
+  const _HeroText({required this.isMobile, required this.onContact});
+
+  final VoidCallback onContact;
 
   final bool isMobile;
 
@@ -165,13 +194,13 @@ class _HeroText extends StatelessWidget {
     final textAlign = isMobile ? TextAlign.center : TextAlign.start;
 
     final titleStyle = TextStyle(
-      fontSize: isMobile ? 38 : 56,
+      fontSize: isMobile ? 34 : 56,
       fontWeight: FontWeight.bold,
       color: Colors.white,
       height: 1.1,
     );
     final subtitleStyle = TextStyle(
-      fontSize: isMobile ? 18 : 22,
+      fontSize: isMobile ? 17 : 22,
       fontWeight: FontWeight.w400,
       color: const Color(0xFFA0A0A0),
     );
@@ -195,64 +224,31 @@ class _HeroText extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: crossAlign,
       children: [
-        Container(
-          width: 96,
-          height: 96,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFF7B61FF), width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF7B61FF).withValues(alpha: 0.3),
-                blurRadius: 40,
-                spreadRadius: 2,
+        if (!isMobile)
+          Container(
+            width: 96,
+            height: 96,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0xFF7B61FF), width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF7B61FF).withValues(alpha: 0.3),
+                  blurRadius: 40,
+                  spreadRadius: 2,
+                ),
+              ],
+            ),
+            child: const ClipOval(
+              child: CustomImage(
+                imagePath: ImageAssets.profile,
+                width: 96,
+                height: 96,
+                fit: BoxFit.cover,
               ),
-            ],
-          ),
-          child: const ClipOval(
-            child: CustomImage(
-              imagePath: ImageAssets.profile,
-              width: 96,
-              height: 96,
-              fit: BoxFit.cover,
             ),
           ),
-        ),
-        const SizedBox(height: 24),
-        // Available for work badge
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF10B981).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-                color: const Color(0xFF10B981).withValues(alpha: 0.2)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF10B981),
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                t.homeAvailableStatus.toUpperCase(),
-                style: const TextStyle(
-                  color: Color(0xFF10B981),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.6,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
+        if (!isMobile) const SizedBox(height: 24),
         Text(t.homeGreeting, style: titleStyle, textAlign: textAlign),
         const SizedBox(height: 16),
         Text(t.homeSubtitle, style: subtitleStyle, textAlign: textAlign),
@@ -263,37 +259,35 @@ class _HeroText extends StatelessWidget {
               color: Colors.white70,
             ),
             textAlign: textAlign),
-        const SizedBox(height: 32),
-        _MissionChecklist(isMobile: isMobile),
-        const SizedBox(height: 40),
+        const SizedBox(height: 24),
         Wrap(
           spacing: 16,
           runSpacing: 16,
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           children: [
             ElevatedButton(
-              onPressed: () => context
-                  .read<PortfolioLogic>()
-                  .launchURL('https://calendar.app.google/pa4CCPAQBonh5e5s7'),
+              onPressed: onContact,
               style: primaryButtonStyle,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(t.homeCtaSchedule),
+                  Flexible(child: Text(t.homeCtaContact)),
                   const SizedBox(width: 12),
                   const Icon(Icons.arrow_forward_rounded, size: 20),
                 ],
               ),
             ),
             OutlinedButton(
-              onPressed: () => context.read<PortfolioLogic>().downloadCV(),
+              onPressed: () => context.read<PortfolioLogic>().launchWhatsApp(
+                    t.contactWhatsAppPrefill,
+                  ),
               style: secondaryButtonStyle,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(t.btnDownloadCV),
+                  Text(t.contactBtnWhatsapp),
                   const SizedBox(width: 12),
-                  const Icon(Icons.download_rounded, size: 20),
+                  const FaIcon(FontAwesomeIcons.whatsapp, size: 20),
                 ],
               ),
             ),
@@ -326,71 +320,6 @@ class _HeroText extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-/// "Mission" checklist highlighting the value proposition as a mobile
-/// developer (performance, architecture, UI/UX).
-class _MissionChecklist extends StatelessWidget {
-  const _MissionChecklist({required this.isMobile});
-
-  final bool isMobile;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final items = [
-      t.homeMissionPerformance,
-      t.homeMissionArchitecture,
-      t.homeMissionUx,
-    ];
-
-    return Column(
-      crossAxisAlignment:
-          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-      children: [for (final item in items) _MissionItem(text: item)],
-    );
-  }
-}
-
-class _MissionItem extends StatelessWidget {
-  const _MissionItem({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(
-              color: const Color(0xFF7B61FF).withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(
-                  color: const Color(0xFF7B61FF).withValues(alpha: 0.4)),
-            ),
-            child: const Icon(Icons.check_rounded,
-                size: 14, color: Color(0xFF9D8CFF)),
-          ),
-          const SizedBox(width: 12),
-          Flexible(
-            child: Text(
-              text,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 15,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

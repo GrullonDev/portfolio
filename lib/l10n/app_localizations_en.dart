@@ -27,11 +27,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navContact => 'Contact';
 
   @override
-  String get homeGreeting => 'I\'m Jorge Grullón';
+  String get homeGreeting => 'I build iOS and Android apps for businesses.';
+
+  @override
+  String get homeCtaContact => 'Tell me about your project';
 
   @override
   String get homeSubtitle =>
-      'Flutter Developer | Results-oriented mobile and web apps';
+      'I can help you launch your first app, improve an existing one, or digitize a manual process.';
 
   @override
   String get homeCtaProjects => 'View my projects';
@@ -52,7 +55,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeValuePropShort =>
-      'Scalable mobile and web solutions, designed to impact and deliver results.';
+      'Based in Guatemala · Remote projects · Spanish & English';
 
   @override
   String get homeDifferentiator =>
@@ -220,7 +223,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactFormMessage => 'Message';
 
   @override
-  String get contactSend => 'Send message';
+  String get contactSend => 'Continue in WhatsApp';
+
+  @override
+  String get contactWhatsAppUnavailable =>
+      'Could not open WhatsApp. You can also contact me by email.';
+
+  @override
+  String get contactCalendarOptional => 'Schedule a meeting (optional)';
+
+  @override
+  String get contactFormIntro =>
+      'Tell me about your project. The form prepares a WhatsApp message for you to send.';
+
+  @override
+  String get contactWhatsAppPrefill =>
+      'Hi Jorge, I\'d like to talk about a project.';
 
   @override
   String get contactErrorNameRequired => 'Please enter your name';
