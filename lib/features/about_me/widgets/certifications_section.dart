@@ -60,11 +60,13 @@ class CertificationsSection extends StatelessWidget {
                 transform: Matrix4.rotationZ(0.785398), // 45 degrees
               ),
               const SizedBox(width: 16),
-              const Text(
-                'Certificado por Platzi',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+              const Flexible(
+                child: Text(
+                  'Certificado por Platzi',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
