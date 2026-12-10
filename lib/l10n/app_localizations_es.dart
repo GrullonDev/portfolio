@@ -225,22 +225,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get contactFormMessage => 'Mensaje';
 
   @override
-  String get contactSend => 'Continuar en WhatsApp';
+  String get contactSend => 'Abrir borrador de correo';
 
   @override
-  String get contactWhatsAppUnavailable =>
-      'No se pudo abrir WhatsApp. También puedes contactarme por correo.';
+  String get contactEmailUnavailable =>
+      'No se pudo abrir el borrador. Puedes copiar la dirección de correo de abajo.';
+
+  @override
+  String get contactEmailSubject => 'Consulta de proyecto desde el portafolio';
+
+  @override
+  String get contactCopyEmail => 'Copiar dirección de correo';
+
+  @override
+  String get contactEmailCopied => 'Dirección de correo copiada';
 
   @override
   String get contactCalendarOptional => 'Agendar una reunión (opcional)';
 
   @override
   String get contactFormIntro =>
-      'Cuéntame tu proyecto. El formulario prepara un mensaje de WhatsApp para que lo envíes.';
+      'Cuéntame tu proyecto. El formulario abre un borrador en tu aplicación de correo.';
 
   @override
   String get contactWhatsAppPrefill =>
       'Hola Jorge, me gustaría hablar de un proyecto.';
+
+  @override
+  String get contactEmailCopyUnavailable =>
+      'Selecciona la dirección de correo para copiarla manualmente.';
 
   @override
   String get contactErrorNameRequired => 'Por favor, ingresa tu nombre';

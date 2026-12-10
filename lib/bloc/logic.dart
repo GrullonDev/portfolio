@@ -132,6 +132,21 @@ class PortfolioLogic extends ChangeNotifier {
     return launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  static const contactEmail = 'prosystem155@gmail.com';
+
+  Future<bool> openEmailDraft({
+    required String subject,
+    required String body,
+  }) {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: contactEmail,
+      query: 'subject=${Uri.encodeComponent(subject)}'
+          '&body=${Uri.encodeComponent(body)}',
+    );
+    return launchUrl(uri, webOnlyWindowName: '_self');
+  }
+
   // Download CV method
   Future<void> downloadCV() async {
     const String assetPath = 'assets/docs/JorgeGrullon_CV.pdf';

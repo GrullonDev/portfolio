@@ -223,22 +223,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactFormMessage => 'Message';
 
   @override
-  String get contactSend => 'Continue in WhatsApp';
+  String get contactSend => 'Open email draft';
 
   @override
-  String get contactWhatsAppUnavailable =>
-      'Could not open WhatsApp. You can also contact me by email.';
+  String get contactEmailUnavailable =>
+      'Could not open an email draft. You can copy the address below.';
+
+  @override
+  String get contactEmailSubject => 'Portfolio project inquiry';
+
+  @override
+  String get contactCopyEmail => 'Copy email address';
+
+  @override
+  String get contactEmailCopied => 'Email address copied';
 
   @override
   String get contactCalendarOptional => 'Schedule a meeting (optional)';
 
   @override
   String get contactFormIntro =>
-      'Tell me about your project. The form prepares a WhatsApp message for you to send.';
+      'Tell me about your project. The form opens a draft in your email app.';
 
   @override
   String get contactWhatsAppPrefill =>
       'Hi Jorge, I\'d like to talk about a project.';
+
+  @override
+  String get contactEmailCopyUnavailable =>
+      'Select the email address to copy it manually.';
 
   @override
   String get contactErrorNameRequired => 'Please enter your name';

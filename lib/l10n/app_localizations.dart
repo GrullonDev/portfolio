@@ -485,14 +485,32 @@ abstract class AppLocalizations {
   /// No description provided for @contactSend.
   ///
   /// In en, this message translates to:
-  /// **'Continue in WhatsApp'**
+  /// **'Open email draft'**
   String get contactSend;
 
-  /// No description provided for @contactWhatsAppUnavailable.
+  /// No description provided for @contactEmailUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Could not open WhatsApp. You can also contact me by email.'**
-  String get contactWhatsAppUnavailable;
+  /// **'Could not open an email draft. You can copy the address below.'**
+  String get contactEmailUnavailable;
+
+  /// No description provided for @contactEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio project inquiry'**
+  String get contactEmailSubject;
+
+  /// No description provided for @contactCopyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy email address'**
+  String get contactCopyEmail;
+
+  /// No description provided for @contactEmailCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address copied'**
+  String get contactEmailCopied;
 
   /// No description provided for @contactCalendarOptional.
   ///
@@ -503,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactFormIntro.
   ///
   /// In en, this message translates to:
-  /// **'Tell me about your project. The form prepares a WhatsApp message for you to send.'**
+  /// **'Tell me about your project. The form opens a draft in your email app.'**
   String get contactFormIntro;
 
   /// No description provided for @contactWhatsAppPrefill.
@@ -511,6 +529,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hi Jorge, I\'d like to talk about a project.'**
   String get contactWhatsAppPrefill;
+
+  /// No description provided for @contactEmailCopyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the email address to copy it manually.'**
+  String get contactEmailCopyUnavailable;
 
   /// No description provided for @contactErrorNameRequired.
   ///

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:provider/provider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -22,7 +23,7 @@ class _ContactPageState extends State<ContactPage> {
   final _emailController = TextEditingController();
   final _messageController = TextEditingController();
 
-  Future<void> _continueInWhatsApp() async {
+  Future<void> _openEmailDraft() async {
     if (!_formKey.currentState!.validate()) return;
 
     final t = AppLocalizations.of(context);
@@ -30,11 +31,14 @@ class _ContactPageState extends State<ContactPage> {
       '${t.contactFormName}: ${_nameController.text.trim()}',
       '${t.contactFormEmail}: ${_emailController.text.trim()}',
       '${t.contactFormMessage}: ${_messageController.text.trim()}',
-    ].join('\n');
-    final opened = await context.read<PortfolioLogic>().launchWhatsApp(text);
+    ].join('\n').replaceAll(RegExp(r'\r\n?|\n'), '\r\n');
+    final opened = await context.read<PortfolioLogic>().openEmailDraft(
+          subject: t.contactEmailSubject,
+          body: text,
+        );
     if (!opened && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(t.contactWhatsAppUnavailable)),
+        SnackBar(content: Text(t.contactEmailUnavailable)),
       );
     }
   }
@@ -173,7 +177,7 @@ class _ContactPageState extends State<ContactPage> {
                               SizedBox(
                                 width: double.infinity,
                                 child: ElevatedButton(
-                                  onPressed: _continueInWhatsApp,
+                                  onPressed: _openEmailDraft,
                                   style: primaryButtonStyle,
                                   child: Text(t.contactSend),
                                 ),
@@ -184,20 +188,35 @@ class _ContactPageState extends State<ContactPage> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () =>
-                            context.read<PortfolioLogic>().launchURL(
-                                  'mailto:prosystem155@gmail.com',
-                                ),
-                        style: secondaryButtonStyle,
-                        icon: const Icon(Icons.email_outlined, size: 20),
-                        label: Text(
-                          '${t.contactBtnEmail}: prosystem155@gmail.com',
-                          textAlign: TextAlign.center,
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        const SelectableText(
+                          PortfolioLogic.contactEmail,
+                          style: TextStyle(color: Colors.white),
                         ),
-                      ),
+                        IconButton(
+                          tooltip: t.contactCopyEmail,
+                          color: Colors.white,
+                          icon: const Icon(Icons.copy_outlined, size: 20),
+                          onPressed: () async {
+                            var feedback = t.contactEmailCopied;
+                            try {
+                              await Clipboard.setData(
+                                const ClipboardData(
+                                    text: PortfolioLogic.contactEmail),
+                              );
+                            } on PlatformException {
+                              feedback = t.contactEmailCopyUnavailable;
+                            }
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(feedback)),
+                            );
+                          },
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 16),
                     SizedBox(
