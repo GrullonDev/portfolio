@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
 
-import 'package:portafolio_app/features/projects/widgets/beta_request_sheet.dart';
+import 'package:portafolio_app/features/catalog/data/portfolio_catalog.dart';
+import 'package:portafolio_app/features/catalog/domain/catalog_entry.dart';
+import 'package:portafolio_app/features/catalog/presentation/catalog_section.dart';
+import 'package:portafolio_app/features/catalog/presentation/catalog_strings.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/const/images_assets.dart';
 import 'package:portafolio_app/utils/widgets/app_screenshot.dart';
@@ -11,10 +14,11 @@ import 'package:portafolio_app/utils/widgets/focus_ring.dart';
 import 'package:portafolio_app/utils/widgets/section_header.dart';
 
 /// Content for one featured case. Every claim here must be checkable from the
-/// linked public repository or store page.
+/// linked public repository. The name and how to try the app come from the
+/// catalog entry, so the case and its product card cannot disagree.
 class FeaturedCase {
   const FeaturedCase({
-    required this.title,
+    required this.catalogId,
     required this.summary,
     required this.problem,
     required this.contribution,
@@ -24,7 +28,7 @@ class FeaturedCase {
     required this.technologies,
   });
 
-  final String title;
+  final CatalogId catalogId;
   final String summary;
   final String problem;
   final String contribution;
@@ -35,11 +39,14 @@ class FeaturedCase {
 }
 
 class FeaturedCasesSection extends StatelessWidget {
-  const FeaturedCasesSection({super.key});
+  const FeaturedCasesSection({super.key, required this.catalog});
+
+  /// Used to show each case's access and to jump to its catalog card.
+  final CatalogController catalog;
 
   static List<FeaturedCase> casesFor(AppLocalizations t) => [
         FeaturedCase(
-          title: t.projectFinanceName,
+          catalogId: CatalogId.finanzasMaestras,
           summary: t.projectFinanceDesc,
           problem: t.caseFinanceProblem,
           contribution: t.caseFinanceContribution,
@@ -49,7 +56,7 @@ class FeaturedCasesSection extends StatelessWidget {
           technologies: const ['Flutter', 'Firebase', 'BLoC', 'Hive'],
         ),
         FeaturedCase(
-          title: t.projectPomodoroName,
+          catalogId: CatalogId.pomodoroFocus,
           summary: t.projectPomodoroDesc,
           problem: t.casePomodoroProblem,
           contribution: t.casePomodoroContribution,
@@ -72,7 +79,7 @@ class FeaturedCasesSection extends StatelessWidget {
             SectionHeader(title: t.casesTitle, intro: t.casesIntro),
             const SizedBox(height: 32),
             for (final item in casesFor(t)) ...[
-              FeaturedCaseCard(item: item),
+              FeaturedCaseCard(item: item, catalog: catalog),
               const SizedBox(height: 24),
             ],
           ],
@@ -83,9 +90,14 @@ class FeaturedCasesSection extends StatelessWidget {
 }
 
 class FeaturedCaseCard extends StatelessWidget {
-  const FeaturedCaseCard({super.key, required this.item});
+  const FeaturedCaseCard({
+    super.key,
+    required this.item,
+    required this.catalog,
+  });
 
   final FeaturedCase item;
+  final CatalogController catalog;
 
   @override
   Widget build(BuildContext context) {
@@ -107,11 +119,11 @@ class FeaturedCaseCard extends StatelessWidget {
             width: wide ? 200 : 150,
             child: AppScreenshot(
               imagePath: item.imagePath,
-              semanticLabel: t.caseScreenshotLabel(item.title),
+              semanticLabel: t.caseScreenshotLabel(item.catalogId.name(t)),
               fallbackMessage: t.caseScreenshotFallback,
             ),
           );
-          final details = _CaseDetails(item: item);
+          final details = _CaseDetails(item: item, catalog: catalog);
 
           if (wide) {
             return Padding(
@@ -144,13 +156,18 @@ class FeaturedCaseCard extends StatelessWidget {
 }
 
 class _CaseDetails extends StatelessWidget {
-  const _CaseDetails({required this.item});
+  const _CaseDetails({required this.item, required this.catalog});
 
   final FeaturedCase item;
+  final CatalogController catalog;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final entry = catalogEntry(item.catalogId);
+    final access = entry.inDevelopment
+        ? t.catalogInDevelopment
+        : entry.links.map((link) => link.kind.label(t)).join(' · ');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,7 +175,7 @@ class _CaseDetails extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            item.title,
+            item.catalogId.name(t),
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -188,7 +205,8 @@ class _CaseDetails extends StatelessWidget {
             for (final tech in item.technologies) _TechTag(tech),
           ],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
+        _CaseBlock(label: t.caseAccessLabel, text: access),
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -198,25 +216,25 @@ class _CaseDetails extends StatelessWidget {
               label: t.caseActionCode,
               url: item.repoUrl,
             ),
-            FilledButton.icon(
-              onPressed: () => showBetaRequestSheet(
-                context,
-                projectName: item.title,
-              ),
-              icon: const Icon(Icons.rocket_launch, size: 18),
-              label: Text(t.btnJoinBeta),
-              style: withFocusRing(
-                FilledButton.styleFrom(
-                  backgroundColor: kCtaFill,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+            if (!entry.inDevelopment)
+              FilledButton.icon(
+                onPressed: () => catalog.reveal(item.catalogId),
+                icon: const Icon(Icons.arrow_downward, size: 18),
+                label: Text(t.caseTryCta),
+                style: withFocusRing(
+                  FilledButton.styleFrom(
+                    backgroundColor: kCtaFill,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
                   ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
               ),
-            ),
           ],
         ),
       ],

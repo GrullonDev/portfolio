@@ -75,14 +75,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsPersonal => 'Personal / Experimental';
 
   @override
-  String get projectFinanceName => 'Personal Finance';
-
-  @override
   String get projectFinanceDesc =>
       'Helps users control their monthly budget with clear reports and achievable goals.';
-
-  @override
-  String get projectPomodoroName => 'Pomodoro App (Focus)';
 
   @override
   String get projectPomodoroDesc =>
@@ -94,13 +88,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projectTropigasDesc =>
       'Internal platform to digitize processes and cut manual work. Demo under NDA — request controlled access.';
-
-  @override
-  String get projectYellowFlowersName => 'Yellow Flowers (Motivation)';
-
-  @override
-  String get projectYellowFlowersDesc =>
-      'Small motivation app to experiment with onboarding and animations.';
 
   @override
   String get projectATSTitle => 'ATS - Applicant Tracking System';
@@ -421,20 +408,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Modern full-stack architecture with NestJS/Angular and PostgreSQL database.';
 
   @override
-  String get eduPlayTitle => 'Educational Management System | EduPlay';
-
-  @override
-  String get eduPlayDesc =>
-      'I developed a comprehensive web platform for the administration of educational processes, including student, course, and assessment management.';
-
-  @override
-  String get projectFitmotivName => 'Fitmotiv App';
-
-  @override
-  String get projectFitmotivDesc =>
-      'Fitness app with personalized plans and social tracking.';
-
-  @override
   String get projectLunaHubName => 'LUNA HUB';
 
   @override
@@ -720,31 +693,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labsFootnote => 'No hidden costs · Fast delivery';
 
   @override
-  String get prosystemBadgeEnterprise => 'Corporate system';
-
-  @override
-  String get prosystemDescription =>
-      'Corporate security system built to protect critical information and control each user\'s access.';
-
-  @override
-  String get prosystemFeatureAccess =>
-      'Role-based access control and secure authentication';
-
-  @override
-  String get prosystemFeatureAudit => 'Audit log of every action';
-
-  @override
-  String get prosystemFeatureEncryption =>
-      'Data encrypted in transit and at rest';
-
-  @override
-  String get prosystemCta => 'Request a demo';
-
-  @override
-  String get prosystemDemoMessage =>
-      'Hi Jorge, I am interested in a demo of Prosystem Security.';
-
-  @override
   String get reviewTitle => 'Share your experience';
 
   @override
@@ -795,15 +743,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'I start with the app your customers or team use, then connect it to your data, hardware and internal tools.';
 
   @override
-  String get heroScreenshotCaption => 'Personal Finance · demo data';
+  String get heroScreenshotCaption => 'Finanzas Maestras · demo data';
 
   @override
   String get heroScreenshotLabel =>
-      'Screenshot of the Personal Finance app showing demo data';
+      'Screenshot of the Finanzas Maestras app showing demo data';
 
   @override
   String get heroScreenshotFallback =>
-      'Personal Finance preview is not available right now.';
+      'The Finanzas Maestras preview is not available right now.';
 
   @override
   String get casesTitle => 'Featured cases';
@@ -842,7 +790,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseFinanceResult =>
-      'The full source code is public on GitHub, so you can check each feature listed above.';
+      'The source code is public on GitHub, and iPhone testers can join the TestFlight beta.';
 
   @override
   String get casePomodoroProblem =>
@@ -914,13 +862,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serviceTechTesting => 'Testing';
 
   @override
-  String get productsTitle => 'Products and betas';
-
-  @override
-  String get productsIntro =>
-      'Apps I build and maintain on my own. Request beta access and I will add you as a tester.';
-
-  @override
   String get productsGithubNote =>
       'These are a few examples. My GitHub has more projects and source code.';
 
@@ -933,13 +874,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get labsSectionIntro =>
       'A separate fixed-price offer for small businesses that need a simple website.';
-
-  @override
-  String get btnViewCode => 'View code';
-
-  @override
-  String get prosystemPrivateNote =>
-      'The source code is private, so I show it in a guided demo.';
 
   @override
   String get clientWorkTitle => 'Client projects';
@@ -971,4 +905,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTitle => 'About me';
+
+  @override
+  String get catalogTitle => 'Projects to try';
+
+  @override
+  String get catalogIntro =>
+      'Apps and sites you can open today. Each button says where it takes you.';
+
+  @override
+  String get catalogViewAll => 'View all';
+
+  @override
+  String get catalogViewLess => 'Show less';
+
+  @override
+  String get catalogInDevelopment => 'In development';
+
+  @override
+  String get catalogLinkWebApp => 'Open web app';
+
+  @override
+  String get catalogLinkTestFlight => 'Join on TestFlight (iOS)';
+
+  @override
+  String get catalogLinkGooglePlay => 'Get it on Google Play';
+
+  @override
+  String get catalogLinkWebsite => 'Visit website';
+
+  @override
+  String get catalogLinkBeta => 'Request beta access';
+
+  @override
+  String get catalogNameAmarillas => 'Amarillas';
+
+  @override
+  String get catalogNameFinanzas => 'Finanzas Maestras';
+
+  @override
+  String get catalogNameEduPlay => 'EduPlay';
+
+  @override
+  String get catalogNamePomodoro => 'Pomodoro Focus';
+
+  @override
+  String get catalogNameFitMotiv => 'FitMotiv';
+
+  @override
+  String get catalogNameProSystem => 'ProSystem Security';
+
+  @override
+  String get catalogBenefitAmarillas =>
+      'Create and share a personalized yellow-flowers card.';
+
+  @override
+  String get catalogBenefitFinanzas =>
+      'Track income and expenses and see where your money goes.';
+
+  @override
+  String get catalogBenefitEduPlay =>
+      'Educational games for kids and teens, right in the browser.';
+
+  @override
+  String get catalogBenefitPomodoro =>
+      'Focus sessions with breaks, tasks and history.';
+
+  @override
+  String get catalogBenefitFitMotiv =>
+      'Exercise routines, nutrition and daily motivation.';
+
+  @override
+  String get catalogBenefitProSystem =>
+      'Website for a security services business: cameras, alarms and access control.';
+
+  @override
+  String get caseAccessLabel => 'How to try it';
+
+  @override
+  String get caseTryCta => 'See in Projects to try';
 }

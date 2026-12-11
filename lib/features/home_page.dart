@@ -6,8 +6,8 @@ import 'package:provider/provider.dart';
 import 'package:portafolio_app/bloc/logic.dart';
 import 'package:portafolio_app/features/about_me/page/about_page.dart';
 import 'package:portafolio_app/features/cases/featured_cases_section.dart';
+import 'package:portafolio_app/features/catalog/presentation/catalog_section.dart';
 import 'package:portafolio_app/features/contact/contact_page.dart';
-import 'package:portafolio_app/features/projects/page/projects_page.dart';
 import 'package:portafolio_app/features/projects/widgets/labs_section.dart';
 import 'package:portafolio_app/features/services/page/services_page.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
@@ -33,6 +33,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _contactNameFocus = FocusNode();
+  final _catalog = CatalogController();
 
   void _openContact() {
     final target = _contactNameFocus.context;
@@ -45,6 +46,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void dispose() {
     _contactNameFocus.dispose();
+    _catalog.dispose();
     super.dispose();
   }
 
@@ -89,13 +91,13 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         HeroSection(onContact: _openContact),
                         SizedBox(height: sectionGap),
-                        const FeaturedCasesSection(),
+                        FeaturedCasesSection(catalog: _catalog),
                         SizedBox(height: sectionGap),
                         const ServicesPage(),
                         SizedBox(height: sectionGap),
                         ContactPage(nameFocus: _contactNameFocus),
                         SizedBox(height: sectionGap),
-                        const ProjectsPage(),
+                        CatalogSection(controller: _catalog),
                         SizedBox(height: sectionGap),
                         const LabsSection(),
                         SizedBox(height: sectionGap),

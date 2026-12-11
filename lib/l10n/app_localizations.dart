@@ -218,23 +218,11 @@ abstract class AppLocalizations {
   /// **'Personal / Experimental'**
   String get projectsPersonal;
 
-  /// No description provided for @projectFinanceName.
-  ///
-  /// In en, this message translates to:
-  /// **'Personal Finance'**
-  String get projectFinanceName;
-
   /// No description provided for @projectFinanceDesc.
   ///
   /// In en, this message translates to:
   /// **'Helps users control their monthly budget with clear reports and achievable goals.'**
   String get projectFinanceDesc;
-
-  /// No description provided for @projectPomodoroName.
-  ///
-  /// In en, this message translates to:
-  /// **'Pomodoro App (Focus)'**
-  String get projectPomodoroName;
 
   /// No description provided for @projectPomodoroDesc.
   ///
@@ -253,18 +241,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Internal platform to digitize processes and cut manual work. Demo under NDA — request controlled access.'**
   String get projectTropigasDesc;
-
-  /// No description provided for @projectYellowFlowersName.
-  ///
-  /// In en, this message translates to:
-  /// **'Yellow Flowers (Motivation)'**
-  String get projectYellowFlowersName;
-
-  /// No description provided for @projectYellowFlowersDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Small motivation app to experiment with onboarding and animations.'**
-  String get projectYellowFlowersDesc;
 
   /// No description provided for @projectATSTitle.
   ///
@@ -854,30 +830,6 @@ abstract class AppLocalizations {
   /// **'Modern full-stack architecture with NestJS/Angular and PostgreSQL database.'**
   String get projectParroquiaSolution;
 
-  /// No description provided for @eduPlayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Educational Management System | EduPlay'**
-  String get eduPlayTitle;
-
-  /// No description provided for @eduPlayDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'I developed a comprehensive web platform for the administration of educational processes, including student, course, and assessment management.'**
-  String get eduPlayDesc;
-
-  /// No description provided for @projectFitmotivName.
-  ///
-  /// In en, this message translates to:
-  /// **'Fitmotiv App'**
-  String get projectFitmotivName;
-
-  /// No description provided for @projectFitmotivDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Fitness app with personalized plans and social tracking.'**
-  String get projectFitmotivDesc;
-
   /// No description provided for @projectLunaHubName.
   ///
   /// In en, this message translates to:
@@ -1382,48 +1334,6 @@ abstract class AppLocalizations {
   /// **'No hidden costs · Fast delivery'**
   String get labsFootnote;
 
-  /// No description provided for @prosystemBadgeEnterprise.
-  ///
-  /// In en, this message translates to:
-  /// **'Corporate system'**
-  String get prosystemBadgeEnterprise;
-
-  /// No description provided for @prosystemDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Corporate security system built to protect critical information and control each user\'s access.'**
-  String get prosystemDescription;
-
-  /// No description provided for @prosystemFeatureAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Role-based access control and secure authentication'**
-  String get prosystemFeatureAccess;
-
-  /// No description provided for @prosystemFeatureAudit.
-  ///
-  /// In en, this message translates to:
-  /// **'Audit log of every action'**
-  String get prosystemFeatureAudit;
-
-  /// No description provided for @prosystemFeatureEncryption.
-  ///
-  /// In en, this message translates to:
-  /// **'Data encrypted in transit and at rest'**
-  String get prosystemFeatureEncryption;
-
-  /// No description provided for @prosystemCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Request a demo'**
-  String get prosystemCta;
-
-  /// No description provided for @prosystemDemoMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi Jorge, I am interested in a demo of Prosystem Security.'**
-  String get prosystemDemoMessage;
-
   /// No description provided for @reviewTitle.
   ///
   /// In en, this message translates to:
@@ -1517,19 +1427,19 @@ abstract class AppLocalizations {
   /// No description provided for @heroScreenshotCaption.
   ///
   /// In en, this message translates to:
-  /// **'Personal Finance · demo data'**
+  /// **'Finanzas Maestras · demo data'**
   String get heroScreenshotCaption;
 
   /// No description provided for @heroScreenshotLabel.
   ///
   /// In en, this message translates to:
-  /// **'Screenshot of the Personal Finance app showing demo data'**
+  /// **'Screenshot of the Finanzas Maestras app showing demo data'**
   String get heroScreenshotLabel;
 
   /// No description provided for @heroScreenshotFallback.
   ///
   /// In en, this message translates to:
-  /// **'Personal Finance preview is not available right now.'**
+  /// **'The Finanzas Maestras preview is not available right now.'**
   String get heroScreenshotFallback;
 
   /// No description provided for @casesTitle.
@@ -1595,7 +1505,7 @@ abstract class AppLocalizations {
   /// No description provided for @caseFinanceResult.
   ///
   /// In en, this message translates to:
-  /// **'The full source code is public on GitHub, so you can check each feature listed above.'**
+  /// **'The source code is public on GitHub, and iPhone testers can join the TestFlight beta.'**
   String get caseFinanceResult;
 
   /// No description provided for @casePomodoroProblem.
@@ -1712,18 +1622,6 @@ abstract class AppLocalizations {
   /// **'Testing'**
   String get serviceTechTesting;
 
-  /// No description provided for @productsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Products and betas'**
-  String get productsTitle;
-
-  /// No description provided for @productsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Apps I build and maintain on my own. Request beta access and I will add you as a tester.'**
-  String get productsIntro;
-
   /// No description provided for @productsGithubNote.
   ///
   /// In en, this message translates to:
@@ -1747,18 +1645,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A separate fixed-price offer for small businesses that need a simple website.'**
   String get labsSectionIntro;
-
-  /// No description provided for @btnViewCode.
-  ///
-  /// In en, this message translates to:
-  /// **'View code'**
-  String get btnViewCode;
-
-  /// No description provided for @prosystemPrivateNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The source code is private, so I show it in a guided demo.'**
-  String get prosystemPrivateNote;
 
   /// No description provided for @clientWorkTitle.
   ///
@@ -1813,6 +1699,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About me'**
   String get aboutTitle;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects to try'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps and sites you can open today. Each button says where it takes you.'**
+  String get catalogIntro;
+
+  /// No description provided for @catalogViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get catalogViewAll;
+
+  /// No description provided for @catalogViewLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get catalogViewLess;
+
+  /// No description provided for @catalogInDevelopment.
+  ///
+  /// In en, this message translates to:
+  /// **'In development'**
+  String get catalogInDevelopment;
+
+  /// No description provided for @catalogLinkWebApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open web app'**
+  String get catalogLinkWebApp;
+
+  /// No description provided for @catalogLinkTestFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Join on TestFlight (iOS)'**
+  String get catalogLinkTestFlight;
+
+  /// No description provided for @catalogLinkGooglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it on Google Play'**
+  String get catalogLinkGooglePlay;
+
+  /// No description provided for @catalogLinkWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit website'**
+  String get catalogLinkWebsite;
+
+  /// No description provided for @catalogLinkBeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Request beta access'**
+  String get catalogLinkBeta;
+
+  /// No description provided for @catalogNameAmarillas.
+  ///
+  /// In en, this message translates to:
+  /// **'Amarillas'**
+  String get catalogNameAmarillas;
+
+  /// No description provided for @catalogNameFinanzas.
+  ///
+  /// In en, this message translates to:
+  /// **'Finanzas Maestras'**
+  String get catalogNameFinanzas;
+
+  /// No description provided for @catalogNameEduPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'EduPlay'**
+  String get catalogNameEduPlay;
+
+  /// No description provided for @catalogNamePomodoro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro Focus'**
+  String get catalogNamePomodoro;
+
+  /// No description provided for @catalogNameFitMotiv.
+  ///
+  /// In en, this message translates to:
+  /// **'FitMotiv'**
+  String get catalogNameFitMotiv;
+
+  /// No description provided for @catalogNameProSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'ProSystem Security'**
+  String get catalogNameProSystem;
+
+  /// No description provided for @catalogBenefitAmarillas.
+  ///
+  /// In en, this message translates to:
+  /// **'Create and share a personalized yellow-flowers card.'**
+  String get catalogBenefitAmarillas;
+
+  /// No description provided for @catalogBenefitFinanzas.
+  ///
+  /// In en, this message translates to:
+  /// **'Track income and expenses and see where your money goes.'**
+  String get catalogBenefitFinanzas;
+
+  /// No description provided for @catalogBenefitEduPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational games for kids and teens, right in the browser.'**
+  String get catalogBenefitEduPlay;
+
+  /// No description provided for @catalogBenefitPomodoro.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions with breaks, tasks and history.'**
+  String get catalogBenefitPomodoro;
+
+  /// No description provided for @catalogBenefitFitMotiv.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise routines, nutrition and daily motivation.'**
+  String get catalogBenefitFitMotiv;
+
+  /// No description provided for @catalogBenefitProSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Website for a security services business: cameras, alarms and access control.'**
+  String get catalogBenefitProSystem;
+
+  /// No description provided for @caseAccessLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How to try it'**
+  String get caseAccessLabel;
+
+  /// No description provided for @caseTryCta.
+  ///
+  /// In en, this message translates to:
+  /// **'See in Projects to try'**
+  String get caseTryCta;
 }
 
 class _AppLocalizationsDelegate
