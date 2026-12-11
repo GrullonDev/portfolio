@@ -7,6 +7,7 @@ import 'package:portafolio_app/features/projects/widgets/beta_request_sheet.dart
 import 'package:portafolio_app/features/projects/widgets/mini_project_card.dart';
 import 'package:portafolio_app/features/projects/widgets/success_case_card.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
+import 'package:portafolio_app/utils/widgets/focus_ring.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
 import 'package:portafolio_app/utils/widgets/section_header.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
@@ -76,7 +77,7 @@ class ProjectsPage extends StatelessWidget {
                   .read<PortfolioLogic>()
                   .launchURL('https://github.com/GrullonDev'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF7B61FF),
+                backgroundColor: kCtaFill,
                 foregroundColor: Colors.white,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 28, vertical: 16),

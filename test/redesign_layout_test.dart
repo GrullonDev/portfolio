@@ -40,9 +40,10 @@ class _EmptyTestimonials implements TestimonialRepository {
       throw UnsupportedError('Read-only test repository');
 }
 
-/// Viewport sizes from the QA plan (width → height). 600 px is the
-/// breakpoint where cards switch to the tablet layout; it reproduces the
-/// earlier "Proyecto confidencial" overflow at 1.3× text in Spanish.
+/// Viewport sizes from the QA plan (width → height). 600 px is the tablet
+/// breakpoint where the Spanish "Proyecto confidencial" label used to
+/// overflow at 1.3× text; client cards now stack, and the label is checked
+/// at every width.
 final _viewports = <double, double>{
   320: 568,
   390: 844,
@@ -347,7 +348,8 @@ void main() {
       final t = _strings(tester, AppScreenshot);
 
       expect(find.text(t.heroScreenshotFallback), findsOneWidget);
-      expect(find.bySemanticsLabel(t.heroScreenshotLabel), findsOneWidget);
+      expect(find.bySemanticsLabel(t.heroScreenshotFallback), findsOneWidget);
+      expect(find.bySemanticsLabel(t.heroScreenshotLabel), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

@@ -825,9 +825,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get caseActionCode => 'View code on GitHub';
 
   @override
-  String get caseActionPlay => 'Google Play testing';
-
-  @override
   String caseScreenshotLabel(Object app) {
     return 'Screenshot of $app';
   }
@@ -845,7 +842,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseFinanceResult =>
-      'The source code is public on GitHub, and Android testers can join through Google Play testing.';
+      'The full source code is public on GitHub, so you can check each feature listed above.';
 
   @override
   String get casePomodoroProblem =>
@@ -856,8 +853,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Designed and built the Flutter app: configurable work and break timer, tasks linked to focus sessions, local session history, a persistent timer notification and a biometric lock, using BLoC and Clean Architecture.';
 
   @override
-  String get casePomodoroResult =>
-      'You can review the full source on GitHub and join the Android test on Google Play.';
+  String get casePomodoroResult => 'You can review the full source on GitHub.';
 
   @override
   String get serviceLaunchTitle => 'Launch an app';

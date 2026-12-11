@@ -21,7 +21,6 @@ class FeaturedCase {
     required this.result,
     required this.imagePath,
     required this.repoUrl,
-    required this.testingUrl,
     required this.technologies,
   });
 
@@ -32,7 +31,6 @@ class FeaturedCase {
   final String result;
   final String imagePath;
   final String repoUrl;
-  final String testingUrl;
   final List<String> technologies;
 }
 
@@ -48,8 +46,6 @@ class FeaturedCasesSection extends StatelessWidget {
           result: t.caseFinanceResult,
           imagePath: ImageAssets.reports,
           repoUrl: 'https://github.com/GrullonDev/PersonalFinance',
-          testingUrl:
-              'https://play.google.com/apps/testing/com.grullondev.personal_finance',
           technologies: const ['Flutter', 'Firebase', 'BLoC', 'Hive'],
         ),
         FeaturedCase(
@@ -60,8 +56,6 @@ class FeaturedCasesSection extends StatelessWidget {
           result: t.casePomodoroResult,
           imagePath: ImageAssets.pomodoroSession,
           repoUrl: 'https://github.com/GrullonDev/pomodoro',
-          testingUrl:
-              'https://play.google.com/apps/testing/com.grullondev.pomodorofocus',
           technologies: const ['Flutter', 'BLoC', 'Firebase Auth'],
         ),
       ];
@@ -204,11 +198,6 @@ class _CaseDetails extends StatelessWidget {
               label: t.caseActionCode,
               url: item.repoUrl,
             ),
-            _LinkButton(
-              icon: const FaIcon(FontAwesomeIcons.googlePlay, size: 16),
-              label: t.caseActionPlay,
-              url: item.testingUrl,
-            ),
             FilledButton.icon(
               onPressed: () => showBetaRequestSheet(
                 context,
@@ -218,7 +207,7 @@ class _CaseDetails extends StatelessWidget {
               label: Text(t.btnJoinBeta),
               style: withFocusRing(
                 FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF7B61FF),
+                  backgroundColor: kCtaFill,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),

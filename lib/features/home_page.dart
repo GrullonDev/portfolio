@@ -295,7 +295,7 @@ class _HeroActions extends StatelessWidget {
       onPressed: onContact,
       style: withFocusRing(
         ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF7B61FF),
+          backgroundColor: kCtaFill,
           foregroundColor: Colors.white,
           padding: padding,
           shape: shape,

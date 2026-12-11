@@ -4,7 +4,7 @@ import 'package:portafolio_app/utils/widgets/device_mockups.dart';
 
 /// A real app screenshot inside a phone frame. If the asset cannot be loaded,
 /// it shows a localized fallback message instead of a broken image.
-class AppScreenshot extends StatelessWidget {
+class AppScreenshot extends StatefulWidget {
   const AppScreenshot({
     super.key,
     required this.imagePath,
@@ -19,22 +19,39 @@ class AppScreenshot extends StatelessWidget {
   final PhonePlatform platform;
 
   @override
+  State<AppScreenshot> createState() => _AppScreenshotState();
+}
+
+class _AppScreenshotState extends State<AppScreenshot> {
+  bool _failed = false;
+
+  void _markFailed() {
+    if (_failed) return;
+    // errorBuilder runs during build; update semantics on the next frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _failed = true);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Semantics(
-      image: true,
-      label: semanticLabel,
+      image: !_failed,
+      label: _failed ? widget.fallbackMessage : widget.semanticLabel,
       child: ExcludeSemantics(
         child: PhoneMockup(
-          platform: platform,
+          platform: widget.platform,
           // Fill the frame so it keeps the phone's proportions even when
           // the screenshot is slightly shorter.
           child: SizedBox.expand(
             child: Image.asset(
-              imagePath,
+              widget.imagePath,
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
-              errorBuilder: (context, error, stackTrace) =>
-                  ScreenshotFallback(message: fallbackMessage),
+              errorBuilder: (context, error, stackTrace) {
+                _markFailed();
+                return ScreenshotFallback(message: widget.fallbackMessage);
+              },
             ),
           ),
         ),

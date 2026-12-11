@@ -1568,12 +1568,6 @@ abstract class AppLocalizations {
   /// **'View code on GitHub'**
   String get caseActionCode;
 
-  /// No description provided for @caseActionPlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Play testing'**
-  String get caseActionPlay;
-
   /// No description provided for @caseScreenshotLabel.
   ///
   /// In en, this message translates to:
@@ -1601,7 +1595,7 @@ abstract class AppLocalizations {
   /// No description provided for @caseFinanceResult.
   ///
   /// In en, this message translates to:
-  /// **'The source code is public on GitHub, and Android testers can join through Google Play testing.'**
+  /// **'The full source code is public on GitHub, so you can check each feature listed above.'**
   String get caseFinanceResult;
 
   /// No description provided for @casePomodoroProblem.
@@ -1619,7 +1613,7 @@ abstract class AppLocalizations {
   /// No description provided for @casePomodoroResult.
   ///
   /// In en, this message translates to:
-  /// **'You can review the full source on GitHub and join the Android test on Google Play.'**
+  /// **'You can review the full source on GitHub.'**
   String get casePomodoroResult;
 
   /// No description provided for @serviceLaunchTitle.
