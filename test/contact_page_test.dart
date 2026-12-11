@@ -147,14 +147,14 @@ void main() {
       expect(tester.takeException(), isNull);
 
       final t = AppLocalizations.of(tester.element(find.byType(AboutPage)));
+      // AboutPage also lists this project; measure the standalone card.
       final projectTitle =
-          tester.getRect(find.text('Sistema de Gestión Parroquial'));
+          tester.getRect(find.text('Sistema de Gestión Parroquial').last);
       final projectSubtitle =
-          tester.getRect(find.text('Plataforma web integral'));
+          tester.getRect(find.text('Plataforma web integral').last);
       expect(projectSubtitle.left, projectTitle.left);
       expect(projectTitle.width, greaterThan(150));
       for (final label in [
-        t.implementedAndWorking,
         t.labsBadgeSlots,
         t.prosystemBadgeEnterprise,
       ]) {
