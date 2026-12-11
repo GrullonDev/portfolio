@@ -180,10 +180,30 @@ void main() {
             lessThanOrEqualTo(tester.getTopLeft(_whatsAppAction(t)).dy),
           );
 
-          // Confidential client work and the localized repo link render
-          // inside the measured sections.
-          expect(find.text(t.clientConfidential), findsNWidgets(2));
           expect(find.byType(CatalogCard), findsNWidgets(6));
+
+          // About me: three roles and the two stack lines, inside the gutter.
+          final roles = AboutPage.rolesFor(t);
+          expect(roles, hasLength(3));
+          for (final role in roles) {
+            for (final text in [role.title, role.summary]) {
+              final rect = tester.getRect(find.text(text));
+              expect(rect.left, greaterThanOrEqualTo(20), reason: text);
+              expect(rect.right, lessThanOrEqualTo(width - 20), reason: text);
+            }
+          }
+          expect(find.textContaining(t.aboutStackMobile), findsOneWidget);
+          expect(find.textContaining(t.aboutStackBackend), findsOneWidget);
+
+          // No decorative emoji in any visible text.
+          final emoji = RegExp(
+            '[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]',
+            unicode: true,
+          );
+          for (final text in tester.widgetList<Text>(find.byType(Text))) {
+            final value = text.data ?? text.textSpan?.toPlainText() ?? '';
+            expect(emoji.hasMatch(value), isFalse, reason: value);
+          }
 
           // Unsupported metrics stay removed.
           for (final claim in ['90+', '99.9%', '+50', '24/7', '100%']) {

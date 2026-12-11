@@ -194,8 +194,8 @@ class _CaseDetails extends StatelessWidget {
         _CaseBlock(
           label: t.caseLabelResult,
           text: item.result,
-          icon: Icons.verified_outlined,
-          accent: const Color(0xFF4ADE80),
+          icon: Icons.check_circle_outline,
+          accent: const Color(0xFFC4B5FD),
         ),
         const SizedBox(height: 4),
         Wrap(

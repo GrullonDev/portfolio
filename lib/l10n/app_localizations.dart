@@ -242,34 +242,10 @@ abstract class AppLocalizations {
   /// **'Internal platform to digitize processes and cut manual work. Demo under NDA — request controlled access.'**
   String get projectTropigasDesc;
 
-  /// No description provided for @projectATSTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'ATS - Applicant Tracking System'**
-  String get projectATSTitle;
-
-  /// No description provided for @projectATSDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Applicant tracking system for recruiters and HR professionals.'**
-  String get projectATSDesc;
-
-  /// No description provided for @projectATSO.
-  ///
-  /// In en, this message translates to:
-  /// **'Develop a mobile platform for tracking candidates for recruiters and HR professionals.'**
-  String get projectATSO;
-
-  /// No description provided for @projectATSC.
-  ///
-  /// In en, this message translates to:
-  /// **'A key challenge was designing an intuitive and efficient interface that allowed recruiters to manage multiple candidates and selection processes simultaneously.'**
-  String get projectATSC;
-
   /// No description provided for @aboutBio.
   ///
   /// In en, this message translates to:
-  /// **'Software Developer with over 6 years of experience, specializing in creating high-impact mobile and web applications. My focus is on clean architecture, scalability, and delivering real business value through innovative technological solutions. Passionate about the Flutter ecosystem and full-stack development.'**
+  /// **'I build iOS and Android apps, mostly with Flutter, plus the APIs, dashboards and integrations they depend on. I have been building software since 2020.'**
   String get aboutBio;
 
   /// No description provided for @tech.
@@ -277,30 +253,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Technologies'**
   String get tech;
-
-  /// No description provided for @projectObjective.
-  ///
-  /// In en, this message translates to:
-  /// **'Objective'**
-  String get projectObjective;
-
-  /// No description provided for @projectChallenges.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenges'**
-  String get projectChallenges;
-
-  /// No description provided for @projectSolution.
-  ///
-  /// In en, this message translates to:
-  /// **'Solution'**
-  String get projectSolution;
-
-  /// No description provided for @projectLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Learning'**
-  String get projectLearning;
 
   /// No description provided for @btnGooglePlay.
   ///
@@ -355,12 +307,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UI/UX design and performance optimization.'**
   String get whatIDoBullet3;
-
-  /// No description provided for @whatIDoCtaTalk.
-  ///
-  /// In en, this message translates to:
-  /// **'Let\'s talk about your project 🚀'**
-  String get whatIDoCtaTalk;
 
   /// No description provided for @whatIDoResponseSla.
   ///
@@ -527,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactSla.
   ///
   /// In en, this message translates to:
-  /// **'Reply within 24h 🚀  |  Spanish & English 🌍'**
+  /// **'I reply within 24 hours · Spanish and English'**
   String get contactSla;
 
   /// No description provided for @contactBtnCalendarLong.
@@ -614,30 +560,6 @@ abstract class AppLocalizations {
   /// **'Contact me to discuss your idea and make it real.'**
   String get ctaInvite;
 
-  /// No description provided for @aboutTrajectoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'🎓 Journey'**
-  String get aboutTrajectoryTitle;
-
-  /// No description provided for @aboutImpact1.
-  ///
-  /// In en, this message translates to:
-  /// **'6+ years building software.'**
-  String get aboutImpact1;
-
-  /// No description provided for @aboutImpact2.
-  ///
-  /// In en, this message translates to:
-  /// **'Expert in Flutter, Firebase, REST/GraphQL APIs.'**
-  String get aboutImpact2;
-
-  /// No description provided for @aboutImpact3.
-  ///
-  /// In en, this message translates to:
-  /// **'Backend experience with Node.js, NestJS, and Python.'**
-  String get aboutImpact3;
-
   /// No description provided for @aboutCertificationsTitle.
   ///
   /// In en, this message translates to:
@@ -649,12 +571,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See more certifications on LinkedIn'**
   String get aboutMoreCertsLinkedIn;
-
-  /// No description provided for @aboutConnectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'🌎 Connect with me'**
-  String get aboutConnectTitle;
 
   /// No description provided for @navMenu.
   ///
@@ -758,12 +674,6 @@ abstract class AppLocalizations {
   /// **'Web'**
   String get platformWeb;
 
-  /// No description provided for @btnJoinBeta.
-  ///
-  /// In en, this message translates to:
-  /// **'Join the Beta'**
-  String get btnJoinBeta;
-
   /// No description provided for @betaFieldName.
   ///
   /// In en, this message translates to:
@@ -788,76 +698,16 @@ abstract class AppLocalizations {
   /// **'Enter a valid email'**
   String get betaErrorEmail;
 
-  /// No description provided for @contactSlaLanguages.
-  ///
-  /// In en, this message translates to:
-  /// **'Reply within 24h ⏱️ | Spanish & English 🌍'**
-  String get contactSlaLanguages;
-
   /// No description provided for @contactClassicFormTitle.
   ///
   /// In en, this message translates to:
   /// **'Classic form'**
   String get contactClassicFormTitle;
 
-  /// No description provided for @projectParroquiaName.
-  ///
-  /// In en, this message translates to:
-  /// **'Parish Management System'**
-  String get projectParroquiaName;
-
-  /// No description provided for @projectParroquiaDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Comprehensive web platform for ecclesiastical administration.'**
-  String get projectParroquiaDesc;
-
-  /// No description provided for @projectParroquiaObjective.
-  ///
-  /// In en, this message translates to:
-  /// **'Digitize the management of sacraments and historical documents.'**
-  String get projectParroquiaObjective;
-
-  /// No description provided for @projectParroquiaChallenges.
-  ///
-  /// In en, this message translates to:
-  /// **'Migration of legacy data and the need for a simplified interface for administration.'**
-  String get projectParroquiaChallenges;
-
-  /// No description provided for @projectParroquiaSolution.
-  ///
-  /// In en, this message translates to:
-  /// **'Modern full-stack architecture with NestJS/Angular and PostgreSQL database.'**
-  String get projectParroquiaSolution;
-
-  /// No description provided for @projectLunaHubName.
-  ///
-  /// In en, this message translates to:
-  /// **'LUNA HUB'**
-  String get projectLunaHubName;
-
-  /// No description provided for @projectLunaHubDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete e-commerce platform with payment integration and inventory management.'**
-  String get projectLunaHubDesc;
-
-  /// No description provided for @projectLunaHubObjective.
-  ///
-  /// In en, this message translates to:
-  /// **'Launch a robust marketplace for curated products.'**
-  String get projectLunaHubObjective;
-
-  /// No description provided for @projectLunaHubChallenges.
-  ///
-  /// In en, this message translates to:
-  /// **'Complex integration of payment gateways and real-time stock synchronization.'**
-  String get projectLunaHubChallenges;
-
   /// No description provided for @expSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Professional Experience'**
+  /// **'Experience'**
   String get expSectionTitle;
 
   /// No description provided for @skillsSectionTitle.
@@ -881,38 +731,8 @@ abstract class AppLocalizations {
   /// No description provided for @expTropigasPeriod.
   ///
   /// In en, this message translates to:
-  /// **'Jun 2025 - Present'**
+  /// **'Jun 2025 – present'**
   String get expTropigasPeriod;
-
-  /// No description provided for @expTropigasBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Corporate'**
-  String get expTropigasBadge;
-
-  /// No description provided for @expTropigasBullet1.
-  ///
-  /// In en, this message translates to:
-  /// **'Development and evolution of corporate mobile applications for operations and sales across multiple countries.'**
-  String get expTropigasBullet1;
-
-  /// No description provided for @expTropigasBullet2.
-  ///
-  /// In en, this message translates to:
-  /// **'Implementation of hardware integrations (Bixolon thermal printers) and backend services.'**
-  String get expTropigasBullet2;
-
-  /// No description provided for @expTropigasBullet3.
-  ///
-  /// In en, this message translates to:
-  /// **'Automation of supervision and control processes with real-time validations for data quality.'**
-  String get expTropigasBullet3;
-
-  /// No description provided for @expTropigasBullet4.
-  ///
-  /// In en, this message translates to:
-  /// **'Participation in technical design and best practices for maintainable and scalable apps.'**
-  String get expTropigasBullet4;
 
   /// No description provided for @expFreelanceRole.
   ///
@@ -929,32 +749,8 @@ abstract class AppLocalizations {
   /// No description provided for @expFreelancePeriod.
   ///
   /// In en, this message translates to:
-  /// **'2024 - Present'**
+  /// **'2024 – present'**
   String get expFreelancePeriod;
-
-  /// No description provided for @expFreelanceBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Freelance'**
-  String get expFreelanceBadge;
-
-  /// No description provided for @expFreelanceBullet1.
-  ///
-  /// In en, this message translates to:
-  /// **'Development of high-impact mobile and web applications for international clients.'**
-  String get expFreelanceBullet1;
-
-  /// No description provided for @expFreelanceBullet2.
-  ///
-  /// In en, this message translates to:
-  /// **'Specialization in clean architecture, performance optimization, and UI/UX design.'**
-  String get expFreelanceBullet2;
-
-  /// No description provided for @expFreelanceBullet3.
-  ///
-  /// In en, this message translates to:
-  /// **'Implementation of tailored solutions using Flutter, Firebase, and Node.js.'**
-  String get expFreelanceBullet3;
 
   /// No description provided for @expIndieRole.
   ///
@@ -965,146 +761,14 @@ abstract class AppLocalizations {
   /// No description provided for @expIndieCompany.
   ///
   /// In en, this message translates to:
-  /// **'Independent Projects'**
+  /// **'Independent projects'**
   String get expIndieCompany;
 
   /// No description provided for @expIndiePeriod.
   ///
   /// In en, this message translates to:
-  /// **'2020 - 2024'**
+  /// **'2020 – 2024'**
   String get expIndiePeriod;
-
-  /// No description provided for @expIndieBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Foundations'**
-  String get expIndieBadge;
-
-  /// No description provided for @expIndieBullet1.
-  ///
-  /// In en, this message translates to:
-  /// **'Web development with PHP and related technologies.'**
-  String get expIndieBullet1;
-
-  /// No description provided for @expIndieBullet2.
-  ///
-  /// In en, this message translates to:
-  /// **'Administrative systems and business management.'**
-  String get expIndieBullet2;
-
-  /// No description provided for @expIndieBullet3.
-  ///
-  /// In en, this message translates to:
-  /// **'Optimization and maintenance of relational databases.'**
-  String get expIndieBullet3;
-
-  /// No description provided for @techStackTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Technical Stack'**
-  String get techStackTitle;
-
-  /// No description provided for @techStackMobileDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'(Mobile & Backend)'**
-  String get techStackMobileDescription;
-
-  /// No description provided for @skillMobileMultiTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cross-Platform Mobile'**
-  String get skillMobileMultiTitle;
-
-  /// No description provided for @skillMobileMultiDesc1.
-  ///
-  /// In en, this message translates to:
-  /// **'Flutter (Dart) – production app development, REST/GraphQL API consumption, state management, navigation, theming.'**
-  String get skillMobileMultiDesc1;
-
-  /// No description provided for @skillMobileMultiDesc2.
-  ///
-  /// In en, this message translates to:
-  /// **'React Native – view development, reusable components, API and backend service integration.'**
-  String get skillMobileMultiDesc2;
-
-  /// No description provided for @skillMobileNativeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Native Mobile'**
-  String get skillMobileNativeTitle;
-
-  /// No description provided for @skillMobileNativeDesc1.
-  ///
-  /// In en, this message translates to:
-  /// **'Android: Kotlin, Jetpack Compose, Android SDK, REST/GraphQL service consumption.'**
-  String get skillMobileNativeDesc1;
-
-  /// No description provided for @skillMobileNativeDesc2.
-  ///
-  /// In en, this message translates to:
-  /// **'iOS: SwiftUI, basic design patterns and remote service consumption.'**
-  String get skillMobileNativeDesc2;
-
-  /// No description provided for @skillBackendTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Backend / APIs'**
-  String get skillBackendTitle;
-
-  /// No description provided for @skillBackendDesc1.
-  ///
-  /// In en, this message translates to:
-  /// **'NestJS, GraphQL, API design and implementation for mobile consumption.'**
-  String get skillBackendDesc1;
-
-  /// No description provided for @skillBackendDesc2.
-  ///
-  /// In en, this message translates to:
-  /// **'Python – Script development, automation, and basic backend.'**
-  String get skillBackendDesc2;
-
-  /// No description provided for @skillCloudTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cloud / BaaS & Low-Code'**
-  String get skillCloudTitle;
-
-  /// No description provided for @skillCloudDesc1.
-  ///
-  /// In en, this message translates to:
-  /// **'Firebase (Auth, Firestore), notifications.'**
-  String get skillCloudDesc1;
-
-  /// No description provided for @skillCloudDesc2.
-  ///
-  /// In en, this message translates to:
-  /// **'WordPress, Microsoft Power Apps for support and backoffice solutions.'**
-  String get skillCloudDesc2;
-
-  /// No description provided for @skillBestPracticesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Best Practices'**
-  String get skillBestPracticesTitle;
-
-  /// No description provided for @skillBestPracticesDesc1.
-  ///
-  /// In en, this message translates to:
-  /// **'Clean Code, SOLID principles.'**
-  String get skillBestPracticesDesc1;
-
-  /// No description provided for @skillBestPracticesDesc2.
-  ///
-  /// In en, this message translates to:
-  /// **'Unit Testing.'**
-  String get skillBestPracticesDesc2;
-
-  /// No description provided for @skillBestPracticesDesc3.
-  ///
-  /// In en, this message translates to:
-  /// **'Git versioning and collaborative work.'**
-  String get skillBestPracticesDesc3;
 
   /// No description provided for @expPopoyanRole.
   ///
@@ -1646,54 +1310,6 @@ abstract class AppLocalizations {
   /// **'A separate fixed-price offer for small businesses that need a simple website.'**
   String get labsSectionIntro;
 
-  /// No description provided for @clientWorkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Client projects'**
-  String get clientWorkTitle;
-
-  /// No description provided for @clientWorkIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Work done for clients. Some details stay private.'**
-  String get clientWorkIntro;
-
-  /// No description provided for @clientConfidential.
-  ///
-  /// In en, this message translates to:
-  /// **'Confidential project'**
-  String get clientConfidential;
-
-  /// No description provided for @projectContributionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'My contribution'**
-  String get projectContributionLabel;
-
-  /// No description provided for @projectResultLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Result'**
-  String get projectResultLabel;
-
-  /// No description provided for @projectParroquiaContribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Architecture and development of the web platform with NestJS, Angular and PostgreSQL.'**
-  String get projectParroquiaContribution;
-
-  /// No description provided for @projectATSContribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Development of a mobile app for recruiters and HR teams to track candidates.'**
-  String get projectATSContribution;
-
-  /// No description provided for @projectLunaHubContribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Led the mobile front-end, focused on the shopping experience.'**
-  String get projectLunaHubContribution;
-
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
@@ -1843,6 +1459,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See in Projects to try'**
   String get caseTryCta;
+
+  /// No description provided for @aboutStackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tech stack'**
+  String get aboutStackTitle;
+
+  /// No description provided for @aboutStackMobileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get aboutStackMobileLabel;
+
+  /// No description provided for @aboutStackMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter (Dart), Kotlin with Jetpack Compose, SwiftUI, React Native.'**
+  String get aboutStackMobile;
+
+  /// No description provided for @aboutStackBackendLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backend & Data'**
+  String get aboutStackBackendLabel;
+
+  /// No description provided for @aboutStackBackend.
+  ///
+  /// In en, this message translates to:
+  /// **'Node.js, NestJS, GraphQL and REST APIs, Python, Firebase, PostgreSQL, MySQL.'**
+  String get aboutStackBackend;
+
+  /// No description provided for @expTropigasSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'I build and maintain the company\'s mobile apps for operations and sales, including thermal-printer support and the backend services behind them.'**
+  String get expTropigasSummary;
+
+  /// No description provided for @expFreelanceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'I build mobile and web apps for clients with Flutter, Firebase and Node.js.'**
+  String get expFreelanceSummary;
+
+  /// No description provided for @expIndieSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'I built PHP web systems for administration and business management, backed by MySQL and PostgreSQL.'**
+  String get expIndieSummary;
 }
 
 class _AppLocalizationsDelegate

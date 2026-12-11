@@ -90,38 +90,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Internal platform to digitize processes and cut manual work. Demo under NDA — request controlled access.';
 
   @override
-  String get projectATSTitle => 'ATS - Applicant Tracking System';
-
-  @override
-  String get projectATSDesc =>
-      'Applicant tracking system for recruiters and HR professionals.';
-
-  @override
-  String get projectATSO =>
-      'Develop a mobile platform for tracking candidates for recruiters and HR professionals.';
-
-  @override
-  String get projectATSC =>
-      'A key challenge was designing an intuitive and efficient interface that allowed recruiters to manage multiple candidates and selection processes simultaneously.';
-
-  @override
   String get aboutBio =>
-      'Software Developer with over 6 years of experience, specializing in creating high-impact mobile and web applications. My focus is on clean architecture, scalability, and delivering real business value through innovative technological solutions. Passionate about the Flutter ecosystem and full-stack development.';
+      'I build iOS and Android apps, mostly with Flutter, plus the APIs, dashboards and integrations they depend on. I have been building software since 2020.';
 
   @override
   String get tech => 'Technologies';
-
-  @override
-  String get projectObjective => 'Objective';
-
-  @override
-  String get projectChallenges => 'Challenges';
-
-  @override
-  String get projectSolution => 'Solution';
-
-  @override
-  String get projectLearning => 'Learning';
 
   @override
   String get btnGooglePlay => 'Google Play';
@@ -151,9 +124,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatIDoBullet3 => 'UI/UX design and performance optimization.';
-
-  @override
-  String get whatIDoCtaTalk => 'Let\'s talk about your project 🚀';
 
   @override
   String get whatIDoResponseSla => 'Reply within 24h · Free quote';
@@ -244,7 +214,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose a quick option or send me a message using the form.';
 
   @override
-  String get contactSla => 'Reply within 24h 🚀  |  Spanish & English 🌍';
+  String get contactSla => 'I reply within 24 hours · Spanish and English';
 
   @override
   String get contactBtnCalendarLong => 'Schedule on Google Calendar';
@@ -292,26 +262,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ctaInvite => 'Contact me to discuss your idea and make it real.';
 
   @override
-  String get aboutTrajectoryTitle => '🎓 Journey';
-
-  @override
-  String get aboutImpact1 => '6+ years building software.';
-
-  @override
-  String get aboutImpact2 => 'Expert in Flutter, Firebase, REST/GraphQL APIs.';
-
-  @override
-  String get aboutImpact3 =>
-      'Backend experience with Node.js, NestJS, and Python.';
-
-  @override
   String get aboutCertificationsTitle => '🏆 Certifications';
 
   @override
   String get aboutMoreCertsLinkedIn => 'See more certifications on LinkedIn';
-
-  @override
-  String get aboutConnectTitle => '🌎 Connect with me';
 
   @override
   String get navMenu => 'Menu';
@@ -367,9 +321,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get platformWeb => 'Web';
 
   @override
-  String get btnJoinBeta => 'Join the Beta';
-
-  @override
   String get betaFieldName => 'Full name';
 
   @override
@@ -382,48 +333,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get betaErrorEmail => 'Enter a valid email';
 
   @override
-  String get contactSlaLanguages =>
-      'Reply within 24h ⏱️ | Spanish & English 🌍';
-
-  @override
   String get contactClassicFormTitle => 'Classic form';
 
   @override
-  String get projectParroquiaName => 'Parish Management System';
-
-  @override
-  String get projectParroquiaDesc =>
-      'Comprehensive web platform for ecclesiastical administration.';
-
-  @override
-  String get projectParroquiaObjective =>
-      'Digitize the management of sacraments and historical documents.';
-
-  @override
-  String get projectParroquiaChallenges =>
-      'Migration of legacy data and the need for a simplified interface for administration.';
-
-  @override
-  String get projectParroquiaSolution =>
-      'Modern full-stack architecture with NestJS/Angular and PostgreSQL database.';
-
-  @override
-  String get projectLunaHubName => 'LUNA HUB';
-
-  @override
-  String get projectLunaHubDesc =>
-      'Complete e-commerce platform with payment integration and inventory management.';
-
-  @override
-  String get projectLunaHubObjective =>
-      'Launch a robust marketplace for curated products.';
-
-  @override
-  String get projectLunaHubChallenges =>
-      'Complex integration of payment gateways and real-time stock synchronization.';
-
-  @override
-  String get expSectionTitle => 'Professional Experience';
+  String get expSectionTitle => 'Experience';
 
   @override
   String get skillsSectionTitle => 'Technical Skills';
@@ -435,26 +348,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expTropigasCompany => 'Tropigas de Guatemala';
 
   @override
-  String get expTropigasPeriod => 'Jun 2025 - Present';
-
-  @override
-  String get expTropigasBadge => 'Corporate';
-
-  @override
-  String get expTropigasBullet1 =>
-      'Development and evolution of corporate mobile applications for operations and sales across multiple countries.';
-
-  @override
-  String get expTropigasBullet2 =>
-      'Implementation of hardware integrations (Bixolon thermal printers) and backend services.';
-
-  @override
-  String get expTropigasBullet3 =>
-      'Automation of supervision and control processes with real-time validations for data quality.';
-
-  @override
-  String get expTropigasBullet4 =>
-      'Participation in technical design and best practices for maintainable and scalable apps.';
+  String get expTropigasPeriod => 'Jun 2025 – present';
 
   @override
   String get expFreelanceRole => 'Flutter Developer';
@@ -463,108 +357,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expFreelanceCompany => 'Freelance';
 
   @override
-  String get expFreelancePeriod => '2024 - Present';
-
-  @override
-  String get expFreelanceBadge => 'Freelance';
-
-  @override
-  String get expFreelanceBullet1 =>
-      'Development of high-impact mobile and web applications for international clients.';
-
-  @override
-  String get expFreelanceBullet2 =>
-      'Specialization in clean architecture, performance optimization, and UI/UX design.';
-
-  @override
-  String get expFreelanceBullet3 =>
-      'Implementation of tailored solutions using Flutter, Firebase, and Node.js.';
+  String get expFreelancePeriod => '2024 – present';
 
   @override
   String get expIndieRole => 'Full Stack Developer';
 
   @override
-  String get expIndieCompany => 'Independent Projects';
+  String get expIndieCompany => 'Independent projects';
 
   @override
-  String get expIndiePeriod => '2020 - 2024';
-
-  @override
-  String get expIndieBadge => 'Foundations';
-
-  @override
-  String get expIndieBullet1 =>
-      'Web development with PHP and related technologies.';
-
-  @override
-  String get expIndieBullet2 =>
-      'Administrative systems and business management.';
-
-  @override
-  String get expIndieBullet3 =>
-      'Optimization and maintenance of relational databases.';
-
-  @override
-  String get techStackTitle => 'Technical Stack';
-
-  @override
-  String get techStackMobileDescription => '(Mobile & Backend)';
-
-  @override
-  String get skillMobileMultiTitle => 'Cross-Platform Mobile';
-
-  @override
-  String get skillMobileMultiDesc1 =>
-      'Flutter (Dart) – production app development, REST/GraphQL API consumption, state management, navigation, theming.';
-
-  @override
-  String get skillMobileMultiDesc2 =>
-      'React Native – view development, reusable components, API and backend service integration.';
-
-  @override
-  String get skillMobileNativeTitle => 'Native Mobile';
-
-  @override
-  String get skillMobileNativeDesc1 =>
-      'Android: Kotlin, Jetpack Compose, Android SDK, REST/GraphQL service consumption.';
-
-  @override
-  String get skillMobileNativeDesc2 =>
-      'iOS: SwiftUI, basic design patterns and remote service consumption.';
-
-  @override
-  String get skillBackendTitle => 'Backend / APIs';
-
-  @override
-  String get skillBackendDesc1 =>
-      'NestJS, GraphQL, API design and implementation for mobile consumption.';
-
-  @override
-  String get skillBackendDesc2 =>
-      'Python – Script development, automation, and basic backend.';
-
-  @override
-  String get skillCloudTitle => 'Cloud / BaaS & Low-Code';
-
-  @override
-  String get skillCloudDesc1 => 'Firebase (Auth, Firestore), notifications.';
-
-  @override
-  String get skillCloudDesc2 =>
-      'WordPress, Microsoft Power Apps for support and backoffice solutions.';
-
-  @override
-  String get skillBestPracticesTitle => 'Best Practices';
-
-  @override
-  String get skillBestPracticesDesc1 => 'Clean Code, SOLID principles.';
-
-  @override
-  String get skillBestPracticesDesc2 => 'Unit Testing.';
-
-  @override
-  String get skillBestPracticesDesc3 =>
-      'Git versioning and collaborative work.';
+  String get expIndiePeriod => '2020 – 2024';
 
   @override
   String get expPopoyanRole => 'Mobile Developer (Jr.)';
@@ -876,34 +678,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A separate fixed-price offer for small businesses that need a simple website.';
 
   @override
-  String get clientWorkTitle => 'Client projects';
-
-  @override
-  String get clientWorkIntro =>
-      'Work done for clients. Some details stay private.';
-
-  @override
-  String get clientConfidential => 'Confidential project';
-
-  @override
-  String get projectContributionLabel => 'My contribution';
-
-  @override
-  String get projectResultLabel => 'Result';
-
-  @override
-  String get projectParroquiaContribution =>
-      'Architecture and development of the web platform with NestJS, Angular and PostgreSQL.';
-
-  @override
-  String get projectATSContribution =>
-      'Development of a mobile app for recruiters and HR teams to track candidates.';
-
-  @override
-  String get projectLunaHubContribution =>
-      'Led the mobile front-end, focused on the shopping experience.';
-
-  @override
   String get aboutTitle => 'About me';
 
   @override
@@ -984,4 +758,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseTryCta => 'See in Projects to try';
+
+  @override
+  String get aboutStackTitle => 'Tech stack';
+
+  @override
+  String get aboutStackMobileLabel => 'Mobile';
+
+  @override
+  String get aboutStackMobile =>
+      'Flutter (Dart), Kotlin with Jetpack Compose, SwiftUI, React Native.';
+
+  @override
+  String get aboutStackBackendLabel => 'Backend & Data';
+
+  @override
+  String get aboutStackBackend =>
+      'Node.js, NestJS, GraphQL and REST APIs, Python, Firebase, PostgreSQL, MySQL.';
+
+  @override
+  String get expTropigasSummary =>
+      'I build and maintain the company\'s mobile apps for operations and sales, including thermal-printer support and the backend services behind them.';
+
+  @override
+  String get expFreelanceSummary =>
+      'I build mobile and web apps for clients with Flutter, Firebase and Node.js.';
+
+  @override
+  String get expIndieSummary =>
+      'I built PHP web systems for administration and business management, backed by MySQL and PostgreSQL.';
 }
