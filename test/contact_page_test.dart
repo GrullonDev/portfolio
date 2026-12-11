@@ -8,7 +8,6 @@ import 'package:portafolio_app/features/about_me/widgets/experience_timeline.dar
 import 'package:portafolio_app/features/contact/contact_page.dart';
 import 'package:portafolio_app/features/projects/widgets/enterprise_project_card.dart';
 import 'package:portafolio_app/features/projects/widgets/featured_labs_card.dart';
-import 'package:portafolio_app/features/projects/widgets/success_case_card.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
 import 'package:portafolio_app/features/testimonials/testimonials_section.dart';
@@ -123,7 +122,6 @@ void main() {
                         child: Column(
                           children: [
                             FeaturedLabsCard(),
-                            SuccessCaseCard(),
                             EnterpriseProjectCard(
                               title: 'Sistema de Gestión Parroquial',
                               subtitle: 'Plataforma web integral',
@@ -156,7 +154,6 @@ void main() {
       expect(projectTitle.width, greaterThan(150));
       for (final label in [
         t.labsBadgeSlots,
-        t.prosystemBadgeEnterprise,
       ]) {
         final bounds = tester.getRect(find.text(label).first);
         expect(bounds.left, greaterThanOrEqualTo(24), reason: label);

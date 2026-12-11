@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:portafolio_app/bloc/logic.dart';
 import 'package:portafolio_app/features/about_me/page/about_page.dart';
 import 'package:portafolio_app/features/cases/featured_cases_section.dart';
+import 'package:portafolio_app/features/catalog/presentation/catalog_section.dart';
 import 'package:portafolio_app/features/home_page.dart';
-import 'package:portafolio_app/features/projects/page/projects_page.dart';
 import 'package:portafolio_app/features/projects/widgets/labs_section.dart';
 import 'package:portafolio_app/features/services/page/services_page.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial.dart';
@@ -136,6 +136,9 @@ void main() {
           _setView(tester, Size(width, height));
           final logic = _RecordingLogic();
           addTearDown(logic.dispose);
+          // Expanded, so every catalog card is measured.
+          final catalog = CatalogController()..toggle();
+          addTearDown(catalog.dispose);
 
           await tester.pumpWidget(
             _app(
@@ -148,9 +151,9 @@ void main() {
                   child: Column(
                     children: [
                       HeroSection(onContact: () {}),
-                      const FeaturedCasesSection(),
+                      FeaturedCasesSection(catalog: catalog),
                       const ServicesPage(),
-                      const ProjectsPage(),
+                      CatalogSection(controller: catalog),
                       const LabsSection(),
                       const AboutPage(),
                     ],
@@ -180,7 +183,7 @@ void main() {
           // Confidential client work and the localized repo link render
           // inside the measured sections.
           expect(find.text(t.clientConfidential), findsNWidgets(2));
-          expect(find.text(t.btnViewCode), findsOneWidget);
+          expect(find.byType(CatalogCard), findsNWidgets(6));
 
           // Unsupported metrics stay removed.
           for (final claim in ['90+', '99.9%', '+50', '24/7', '100%']) {
@@ -204,7 +207,7 @@ void main() {
           t.casesTitle,
           t.servicesTitle,
           t.contactFormIntro,
-          t.productsTitle,
+          t.catalogTitle,
           t.labsSectionTitle,
           t.testimonialsTitle,
           t.aboutTitle,
@@ -294,8 +297,8 @@ void main() {
 
     expect(find.byType(FeaturedCaseCard), findsNWidgets(2));
     for (final text in [
-      t.projectFinanceName,
-      t.projectPomodoroName,
+      t.catalogNameFinanzas,
+      t.catalogNamePomodoro,
       t.caseFinanceProblem,
       t.caseFinanceContribution,
       t.caseFinanceResult,
