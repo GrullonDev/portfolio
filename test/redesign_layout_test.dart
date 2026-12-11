@@ -356,10 +356,13 @@ void main() {
               return Center(
                 child: SizedBox(
                   width: 210,
-                  child: AppScreenshot(
-                    imagePath: 'assets/images/does-not-exist.webp',
-                    semanticLabel: t.heroScreenshotLabel,
-                    fallbackMessage: t.heroScreenshotFallback,
+                  child: DefaultAssetBundle(
+                    bundle: _MissingAssetBundle(),
+                    child: AppScreenshot(
+                      imagePath: 'assets/images/does-not-exist.webp',
+                      semanticLabel: t.heroScreenshotLabel,
+                      fallbackMessage: t.heroScreenshotFallback,
+                    ),
                   ),
                 ),
               );
@@ -376,4 +379,12 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+}
+
+/// Fails every asset load at once. In the Chrome test runner a request for
+/// a missing asset never completes, so the test injects the failure instead.
+class _MissingAssetBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) =>
+      Future.error(FlutterError('Unable to load asset: "$key".'));
 }
