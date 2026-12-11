@@ -7,7 +7,7 @@ class MiniProjectCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final List<String> technologies;
-  final VoidCallback onCodePressed;
+  final VoidCallback? onCodePressed;
   final List<BetaPlatform>? betaPlatforms;
 
   const MiniProjectCard({
@@ -15,7 +15,7 @@ class MiniProjectCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.technologies,
-    required this.onCodePressed,
+    this.onCodePressed,
     this.betaPlatforms,
   });
 
@@ -77,30 +77,33 @@ class MiniProjectCard extends StatelessWidget {
                 .toList(),
           ),
           const SizedBox(height: 24),
-          InkWell(
-            onTap: onCodePressed,
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.code,
-                  color: Color(0xFF9D5CFF),
-                  size: 16,
-                ),
-                SizedBox(width: 8),
-                Text(
-                  'Ver código',
-                  style: TextStyle(
-                    color: Color(0xFF9D5CFF),
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
+          if (onCodePressed != null)
+            InkWell(
+              onTap: onCodePressed,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.code,
+                    color: Color(0xFFC4B5FD),
+                    size: 16,
                   ),
-                ),
-              ],
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      AppLocalizations.of(context).btnViewCode,
+                      style: const TextStyle(
+                        color: Color(0xFFC4B5FD),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
           if (betaPlatforms != null) ...[
-            const SizedBox(height: 12),
+            if (onCodePressed != null) const SizedBox(height: 12),
             InkWell(
               onTap: () => showBetaRequestSheet(
                 context,

@@ -5,21 +5,27 @@ import 'package:provider/provider.dart';
 
 import 'package:portafolio_app/bloc/logic.dart';
 import 'package:portafolio_app/features/about_me/page/about_page.dart';
+import 'package:portafolio_app/features/cases/featured_cases_section.dart';
 import 'package:portafolio_app/features/contact/contact_page.dart';
 import 'package:portafolio_app/features/projects/page/projects_page.dart';
+import 'package:portafolio_app/features/projects/widgets/labs_section.dart';
 import 'package:portafolio_app/features/services/page/services_page.dart';
+import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
 import 'package:portafolio_app/features/testimonials/testimonials_section.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/app_bar/custom_app_bar.dart';
 import 'package:portafolio_app/utils/const/images_assets.dart';
 import 'package:portafolio_app/utils/image/asset_image.dart';
-import 'package:portafolio_app/utils/widgets/device_mockups.dart';
+import 'package:portafolio_app/utils/widgets/app_screenshot.dart';
+import 'package:portafolio_app/utils/widgets/focus_ring.dart';
 import 'package:portafolio_app/utils/widgets/footer.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
-import 'package:portafolio_app/utils/widgets/tech_ticker.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.testimonialRepository});
+
+  /// Injected in tests; defaults to Firestore inside [TestimonialsSection].
+  final TestimonialRepository? testimonialRepository;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -44,7 +50,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isMobile = Responsive.isMobile(context);
+    final sectionGap = isMobile ? 56.0 : 80.0;
 
     return Scaffold(
       backgroundColor: const Color(0xFF0B0D17),
@@ -71,32 +79,32 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               children: [
                 ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: screenWidth,
-                    minHeight:
-                        MediaQuery.of(context).size.height - kToolbarHeight,
-                  ),
-                  child: Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: Responsive.isMobile(context) ? 28 : 80,
-                      ),
-                      child: Column(
-                        children: [
-                          _HeroSection(onContact: _openContact),
-                          const SizedBox(height: 100),
-                          const AboutPage(),
-                          const SizedBox(height: 45),
-                          const ProjectsPage(),
-                          const SizedBox(height: 45),
-                          const TestimonialsSection(),
-                          const SizedBox(height: 45),
-                          const ServicesPage(),
-                          const SizedBox(height: 30),
-                          ContactPage(nameFocus: _contactNameFocus),
-                        ],
-                      ),
+                  constraints: BoxConstraints(maxWidth: screenWidth),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: isMobile ? 24 : 64,
+                    ),
+                    child: Column(
+                      children: [
+                        HeroSection(onContact: _openContact),
+                        SizedBox(height: sectionGap),
+                        const FeaturedCasesSection(),
+                        SizedBox(height: sectionGap),
+                        const ServicesPage(),
+                        SizedBox(height: sectionGap),
+                        ContactPage(nameFocus: _contactNameFocus),
+                        SizedBox(height: sectionGap),
+                        const ProjectsPage(),
+                        SizedBox(height: sectionGap),
+                        const LabsSection(),
+                        SizedBox(height: sectionGap),
+                        TestimonialsSection(
+                          repository: widget.testimonialRepository,
+                        ),
+                        SizedBox(height: sectionGap),
+                        const AboutPage(),
+                      ],
                     ),
                   ),
                 ),
@@ -110,49 +118,282 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-class _HeroSection extends StatelessWidget {
-  const _HeroSection({required this.onContact});
+/// First screen: who Jorge is, what he builds, one real app screenshot and
+/// the two contact actions.
+class HeroSection extends StatelessWidget {
+  const HeroSection({super.key, required this.onContact});
 
   final VoidCallback onContact;
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = Responsive.isMobile(context);
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        LayoutBuilder(
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1100),
+        child: LayoutBuilder(
           builder: (context, constraints) {
-            if (constraints.maxWidth < 800) {
+            final width = constraints.maxWidth;
+            if (width < 700) {
               return Column(
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _HeroText(isMobile: isMobile, onContact: onContact),
-                  const SizedBox(height: 56),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 400),
-                    child: const _HeroShowcase(isMobile: true),
-                  ),
+                  _HeroText(width: width, onContact: onContact),
+                  const SizedBox(height: 40),
+                  const Center(child: _HeroScreenshot(width: 210)),
                 ],
               );
             }
             return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  flex: 6,
-                  child: _HeroText(isMobile: false, onContact: onContact),
+                  child: _HeroText(width: width, onContact: onContact),
                 ),
-                const SizedBox(width: 48),
-                const Expanded(flex: 5, child: _HeroShowcase(isMobile: false)),
+                SizedBox(width: width < 1000 ? 40 : 72),
+                _HeroScreenshot(width: width < 1000 ? 230 : 280),
               ],
             );
           },
         ),
-        const SizedBox(height: 72),
-        const TechTicker(),
+      ),
+    );
+  }
+}
+
+class _HeroText extends StatelessWidget {
+  const _HeroText({required this.width, required this.onContact});
+
+  final double width;
+  final VoidCallback onContact;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final compact = width < 360;
+    final headlineSize = compact
+        ? 25.0
+        : width < 700
+            ? 32.0
+            : width < 1000
+                ? 38.0
+                : 50.0;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Identity(avatarSize: compact ? 44 : 52),
+        SizedBox(height: compact ? 14 : 20),
+        Semantics(
+          header: true,
+          child: Text(
+            t.heroHeadline,
+            style: TextStyle(
+              fontSize: headlineSize,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              height: 1.15,
+            ),
+          ),
+        ),
+        SizedBox(height: compact ? 12 : 16),
+        Text(
+          t.heroSupport,
+          style: TextStyle(
+            fontSize: compact
+                ? 15
+                : width < 700
+                    ? 16
+                    : 19,
+            color: const Color(0xFFB4B4C0),
+            height: 1.5,
+          ),
+        ),
+        SizedBox(height: compact ? 18 : 24),
+        _HeroActions(onContact: onContact),
+        const SizedBox(height: 16),
+        Text(
+          t.homeValuePropShort,
+          style: const TextStyle(fontSize: 14, color: Colors.white60),
+        ),
       ],
+    );
+  }
+}
+
+class _Identity extends StatelessWidget {
+  const _Identity({required this.avatarSize});
+
+  final double avatarSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+
+    return Row(
+      children: [
+        Container(
+          width: avatarSize,
+          height: avatarSize,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: const Color(0xFF7B61FF), width: 2),
+          ),
+          child: ClipOval(
+            child: CustomImage(
+              imagePath: ImageAssets.profile,
+              width: avatarSize,
+              height: avatarSize,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Jorge Grullón',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                t.heroRole,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFFB9A7FF),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HeroActions extends StatelessWidget {
+  const _HeroActions({required this.onContact});
+
+  final VoidCallback onContact;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    const padding = EdgeInsets.symmetric(horizontal: 24, vertical: 16);
+    final shape =
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+    const textStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.bold);
+
+    final primary = ElevatedButton(
+      onPressed: onContact,
+      style: withFocusRing(
+        ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF7B61FF),
+          foregroundColor: Colors.white,
+          padding: padding,
+          shape: shape,
+          textStyle: textStyle,
+          elevation: 0,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text(t.homeCtaContact, textAlign: TextAlign.center)),
+          const SizedBox(width: 12),
+          const Icon(Icons.arrow_forward_rounded, size: 20),
+        ],
+      ),
+    );
+    final secondary = OutlinedButton(
+      onPressed: () => context.read<PortfolioLogic>().launchWhatsApp(
+            t.contactWhatsAppPrefill,
+          ),
+      style: withFocusRing(
+        OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          padding: padding,
+          shape: shape,
+          textStyle: textStyle,
+        ),
+        idle: const BorderSide(color: Colors.white38, width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text(t.contactBtnWhatsapp)),
+          const SizedBox(width: 12),
+          const FaIcon(FontAwesomeIcons.whatsapp, size: 20),
+        ],
+      ),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 480) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [primary, const SizedBox(height: 12), secondary],
+          );
+        }
+        return Wrap(
+          spacing: 16,
+          runSpacing: 12,
+          children: [primary, secondary],
+        );
+      },
+    );
+  }
+}
+
+class _HeroScreenshot extends StatelessWidget {
+  const _HeroScreenshot({required this.width});
+
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+
+    return SizedBox(
+      width: width,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF7B61FF).withValues(alpha: 0.35),
+                  blurRadius: 60,
+                  spreadRadius: 4,
+                ),
+              ],
+            ),
+            child: AppScreenshot(
+              imagePath: ImageAssets.homeData,
+              semanticLabel: t.heroScreenshotLabel,
+              fallbackMessage: t.heroScreenshotFallback,
+            ),
+          ),
+          const SizedBox(height: 12),
+          ExcludeSemantics(
+            child: Text(
+              t.heroScreenshotCaption,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 13, color: Colors.white60),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -181,311 +422,6 @@ class _SiteBackgroundWatermark extends StatelessWidget {
             fit: BoxFit.cover,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _HeroText extends StatelessWidget {
-  const _HeroText({required this.isMobile, required this.onContact});
-
-  final VoidCallback onContact;
-
-  final bool isMobile;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final crossAlign =
-        isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start;
-    final textAlign = isMobile ? TextAlign.center : TextAlign.start;
-
-    final titleStyle = TextStyle(
-      fontSize: isMobile ? 34 : 56,
-      fontWeight: FontWeight.bold,
-      color: Colors.white,
-      height: 1.1,
-    );
-    final subtitleStyle = TextStyle(
-      fontSize: isMobile ? 17 : 22,
-      fontWeight: FontWeight.w400,
-      color: const Color(0xFFA0A0A0),
-    );
-    final primaryButtonStyle = ElevatedButton.styleFrom(
-      backgroundColor: const Color(0xFF7B61FF),
-      foregroundColor: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      elevation: 0,
-    );
-    final secondaryButtonStyle = OutlinedButton.styleFrom(
-      foregroundColor: Colors.white,
-      side: const BorderSide(color: Colors.white30, width: 1.5),
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-    );
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: crossAlign,
-      children: [
-        if (!isMobile)
-          Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFF7B61FF), width: 3),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF7B61FF).withValues(alpha: 0.3),
-                  blurRadius: 40,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: const ClipOval(
-              child: CustomImage(
-                imagePath: ImageAssets.profile,
-                width: 96,
-                height: 96,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        if (!isMobile) const SizedBox(height: 24),
-        Text(t.homeGreeting, style: titleStyle, textAlign: textAlign),
-        const SizedBox(height: 16),
-        Text(t.homeSubtitle, style: subtitleStyle, textAlign: textAlign),
-        const SizedBox(height: 24),
-        Text(t.homeValuePropShort,
-            style: subtitleStyle.copyWith(
-              fontSize: isMobile ? 16 : 18,
-              color: Colors.white70,
-            ),
-            textAlign: textAlign),
-        const SizedBox(height: 24),
-        Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
-          children: [
-            ElevatedButton(
-              onPressed: onContact,
-              style: primaryButtonStyle,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(child: Text(t.homeCtaContact)),
-                  const SizedBox(width: 12),
-                  const Icon(Icons.arrow_forward_rounded, size: 20),
-                ],
-              ),
-            ),
-            OutlinedButton(
-              onPressed: () => context.read<PortfolioLogic>().launchWhatsApp(
-                    t.contactWhatsAppPrefill,
-                  ),
-              style: secondaryButtonStyle,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(t.contactBtnWhatsapp),
-                  const SizedBox(width: 12),
-                  const FaIcon(FontAwesomeIcons.whatsapp, size: 20),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 48),
-        Row(
-          mainAxisAlignment:
-              isMobile ? MainAxisAlignment.center : MainAxisAlignment.start,
-          children: [
-            _SocialIconMinimal(
-              icon: FontAwesomeIcons.linkedinIn,
-              onPressed: () => context.read<PortfolioLogic>().launchURL(
-                  'https://www.linkedin.com/in/jorgeluisgrullonmarroquin/'),
-            ),
-            const SizedBox(width: 32),
-            _SocialIconMinimal(
-              icon: FontAwesomeIcons.github,
-              onPressed: () => context
-                  .read<PortfolioLogic>()
-                  .launchURL('https://github.com/GrullonDev'),
-            ),
-            const SizedBox(width: 32),
-            _SocialIconMinimal(
-              icon: FontAwesomeIcons.instagram,
-              onPressed: () => context
-                  .read<PortfolioLogic>()
-                  .launchURL('https://www.instagram.com/jorgegrullondev'),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-/// Right-hand showcase: two overlapping phone mockups with floating
-/// stat cards, evoking a polished mobile-dev product shot.
-class _HeroShowcase extends StatelessWidget {
-  const _HeroShowcase({required this.isMobile});
-
-  final bool isMobile;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final backWidth = isMobile ? 150.0 : 190.0;
-    final frontWidth = isMobile ? 170.0 : 215.0;
-
-    return SizedBox(
-      height: isMobile ? 360 : 460,
-      child: Stack(
-        alignment: Alignment.topCenter,
-        clipBehavior: Clip.none,
-        children: [
-          Positioned(
-            left: isMobile ? 4 : 0,
-            top: isMobile ? 34 : 46,
-            child: Transform.rotate(
-              angle: -0.08,
-              child: SizedBox(
-                width: backWidth,
-                child: const PhoneMockup(
-                  platform: PhonePlatform.ios,
-                  child: CustomImage(
-                    imagePath: ImageAssets.homeFitmotiv,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            right: isMobile ? 0 : 6,
-            top: 0,
-            child: Transform.rotate(
-              angle: 0.05,
-              child: SizedBox(
-                width: frontWidth,
-                child: const PhoneMockup(
-                  platform: PhonePlatform.android,
-                  child: CustomImage(
-                    imagePath: ImageAssets.homeData,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            left: isMobile ? 0 : -16,
-            bottom: isMobile ? 78 : 104,
-            child: _StatCard(
-              icon: Icons.speed_rounded,
-              value: '90+',
-              label: t.homeStatPerformanceLabel,
-              color: const Color(0xFF38BDF8),
-            ),
-          ),
-          Positioned(
-            right: isMobile ? 4 : 0,
-            bottom: isMobile ? 18 : 44,
-            child: _StatCard(
-              icon: Icons.verified_rounded,
-              value: '99.9%',
-              label: t.homeStatCrashFreeLabel,
-              color: const Color(0xFF10B981),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatCard extends StatelessWidget {
-  const _StatCard({
-    required this.icon,
-    required this.value,
-    required this.label,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String value;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: const Color(0xFF12162A).withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, color: color, size: 16),
-          ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                value,
-                style: TextStyle(
-                    color: color, fontWeight: FontWeight.bold, fontSize: 15),
-              ),
-              Text(
-                label,
-                style: const TextStyle(color: Colors.white70, fontSize: 11),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SocialIconMinimal extends StatelessWidget {
-  final FaIconData icon;
-  final VoidCallback onPressed;
-
-  const _SocialIconMinimal({required this.icon, required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onPressed,
-      borderRadius: BorderRadius.circular(50),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: FaIcon(icon, color: const Color(0xFFA0A0A0), size: 28),
       ),
     );
   }

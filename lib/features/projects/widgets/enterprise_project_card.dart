@@ -6,7 +6,7 @@ class EnterpriseProjectCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final String contribution;
-  final String result;
+  final String? result;
   final String? objective;
   final String? challenges;
   final String? solution;
@@ -21,7 +21,7 @@ class EnterpriseProjectCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.contribution,
-    required this.result,
+    this.result,
     required this.technologies,
     this.objective,
     this.challenges,
@@ -112,12 +112,12 @@ class EnterpriseProjectCard extends StatelessWidget {
           if (learning != null)
             _StoryItem(label: t.projectLearning, content: learning!),
           const Divider(color: Colors.white10, height: 48),
-          const Text(
-            'Tu aporte:',
-            style: TextStyle(
+          Text(
+            t.projectContributionLabel,
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF9D5CFF),
+              color: Color(0xFFB9A7FF),
             ),
           ),
           const SizedBox(height: 8),
@@ -129,24 +129,26 @@ class EnterpriseProjectCard extends StatelessWidget {
               color: Color(0xFFD1D5DB),
             ),
           ),
-          const SizedBox(height: 16),
-          const Text(
-            'Resultado:',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF9D5CFF),
+          if (result?.isNotEmpty ?? false) ...[
+            const SizedBox(height: 16),
+            Text(
+              t.projectResultLabel,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFFB9A7FF),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            result,
-            style: const TextStyle(
-              fontSize: 15,
-              height: 1.5,
-              color: Color(0xFFD1D5DB),
+            const SizedBox(height: 8),
+            Text(
+              result!,
+              style: const TextStyle(
+                fontSize: 15,
+                height: 1.5,
+                color: Color(0xFFD1D5DB),
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: 32),
           Wrap(
             spacing: 12,
@@ -238,6 +240,39 @@ class _StoryItem extends StatelessWidget {
               fontSize: 15,
               height: 1.5,
               color: Color(0xFFD1D5DB),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Marks client work whose code and details cannot be shared.
+class ConfidentialBadge extends StatelessWidget {
+  const ConfidentialBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF102A20),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFF1F4D36)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.lock_outline, size: 18, color: Color(0xFF4ADE80)),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              AppLocalizations.of(context).clientConfidential,
+              style: const TextStyle(
+                color: Color(0xFF4ADE80),
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

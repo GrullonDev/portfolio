@@ -27,15 +27,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navContact => 'Contacto';
 
   @override
-  String get homeGreeting =>
-      'Desarrollo apps para iOS y Android para negocios.';
-
-  @override
   String get homeCtaContact => 'Cuéntame tu proyecto';
-
-  @override
-  String get homeSubtitle =>
-      'Te ayudo a lanzar tu primera app, mejorar la que ya tienes o digitalizar un proceso que todavía haces a mano.';
 
   @override
   String get homeCtaProjects => 'Ver mis proyectos';
@@ -72,13 +64,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get homeTestimonialParroquia =>
       '“Jorge nos ayudó a lanzar nuestra app más rápido de lo esperado.” — Parroquia';
-
-  @override
-  String get projectsTitle => 'Proyectos';
-
-  @override
-  String get projectsIntro =>
-      'Proyectos reales en desarrollo. Solicita betas y demos.';
 
   @override
   String get projectsMobile => 'Apps móviles';
@@ -122,7 +107,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectATSDesc =>
-      'Applicant Tracking System for recruiters and HR professionals.';
+      'Sistema de seguimiento de candidatos para reclutadores y profesionales de RRHH.';
 
   @override
   String get projectATSO =>
@@ -131,14 +116,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectATSC =>
       'Un desafío clave fue diseñar una interfaz intuitiva y eficiente que permitiera a los reclutadores gestionar múltiples candidatos y procesos de selección de manera simultánea.';
-
-  @override
-  String get projectATSS =>
-      'Una plataforma móvil intuitiva y eficiente que permitiera a los reclutadores gestionar múltiples candidatos y procesos de selección de manera simultánea.';
-
-  @override
-  String get projectATSL =>
-      'Aprendí la importancia de la arquitectura limpia y la escalabilidad en el desarrollo de aplicaciones móviles.';
 
   @override
   String get aboutBio =>
@@ -306,56 +283,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get contactLinkedInBtn => 'Ver perfil completo en LinkedIn';
 
   @override
-  String get servicesTitle => '🛠️ Servicios Ofertados';
+  String get servicesTitle => 'Cómo puedo ayudarte';
 
   @override
   String get servicesIntro =>
-      'Agrupo mis servicios en tres áreas clave para maximizar el valor y la claridad.';
-
-  @override
-  String get serviceCategoryDevelopment => 'Desarrollo';
-
-  @override
-  String get serviceDevBullet1 => 'Apps móviles (iOS/Android) con Flutter';
-
-  @override
-  String get serviceDevBullet2 => 'Web responsive (Flutter Web)';
-
-  @override
-  String get serviceDevBullet3 => 'APIs REST/GraphQL (Node.js/NestJS)';
-
-  @override
-  String get serviceDevBullet4 => 'E-commerce y pagos';
-
-  @override
-  String get serviceCategoryOptimization => 'Optimización';
-
-  @override
-  String get serviceOptBullet1 => 'UI/UX y accesibilidad';
-
-  @override
-  String get serviceOptBullet2 => 'Rendimiento con DevTools';
-
-  @override
-  String get serviceOptBullet3 => 'Mantenimiento continuo';
-
-  @override
-  String get serviceOptBullet4 => 'Refactor y migraciones';
-
-  @override
-  String get serviceCategoryConsulting => 'Consultoría & Soporte';
-
-  @override
-  String get serviceConsultBullet1 => 'QA y pruebas (unitarias/integ/UI)';
-
-  @override
-  String get serviceConsultBullet2 => 'Mentoría Flutter';
-
-  @override
-  String get serviceConsultBullet3 => 'Integración IoT';
-
-  @override
-  String get serviceConsultBullet4 => 'Publicación en App Store / Play';
+      'Tres formas de trabajar juntos, según dónde está tu producto hoy.';
 
   @override
   String get featuredProjectsTitle => 'Proyectos Destacados';
@@ -494,10 +426,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Arquitectura full-stack moderna con NestJS/Angular y base de datos PostgreSQL.';
 
   @override
-  String get projectParroquiaLearning =>
-      'Gestión de stakeholders y diseño de sistemas críticos de información.';
-
-  @override
   String get eduPlayTitle => 'EduPlay - Plataforma Educativa (Beta)';
 
   @override
@@ -510,22 +438,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectFitmotivDesc =>
       'App de fitness con planes personalizados y seguimiento social.';
-
-  @override
-  String get projectFitmotivObjective =>
-      'Aumentar la retención de usuarios mediante gamificación y planes a medida.';
-
-  @override
-  String get projectFitmotivChallenges =>
-      'Animaciones complejas y manejo eficiente de datos multimedia.';
-
-  @override
-  String get projectFitmotivSolution =>
-      'Implementación de Rive para animaciones y Firebase para tiempo real.';
-
-  @override
-  String get projectFitmotivLearning =>
-      'Diseño UI/UX centrado en la motivación y rendimiento gráfico en móviles.';
 
   @override
   String get projectLunaHubName => 'LUNA HUB';
@@ -541,14 +453,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectLunaHubChallenges =>
       'Integración compleja de pasarelas de pago y sincronización de stock en tiempo real.';
-
-  @override
-  String get projectLunaHubSolution =>
-      'Uso de Flutter para el frontend y una API REST escalable con Node.js.';
-
-  @override
-  String get projectLunaHubLearning =>
-      'Optimización de flujos de checkout y manejo de estados complejos en e-commerce.';
 
   @override
   String get expSectionTitle => 'Experiencia Profesional';
@@ -631,69 +535,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get expIndieBullet3 =>
       'Optimización y mantenimiento de bases de datos relacionales.';
-
-  @override
-  String get businessResultsTitle => 'Resultados Empresariales';
-
-  @override
-  String get businessResultsSubtitle =>
-      'Impacto medible en proyectos reales de producción.';
-
-  @override
-  String get businessResultsAppsTitle => 'Apps en producción';
-
-  @override
-  String get businessResultsAppsDesc =>
-      'Desarrollo y mantenimiento de apps móviles utilizadas diariamente por equipos corporativos.';
-
-  @override
-  String get businessResultsHardwareTitle => 'Integración de hardware';
-
-  @override
-  String get businessResultsHardwareDesc =>
-      'Soluciones de hardware móvil (Bixolon/ESC-POS) para cobro y facturación en tiempo real.';
-
-  @override
-  String get businessResultsSecureTitle => 'Backend seguro';
-
-  @override
-  String get businessResultsSecureDesc =>
-      'Sistemas backend con autenticación robusta y arquitecturas limpias.';
-
-  @override
-  String get businessResultsEcommerceTitle => 'E-commerce & Web';
-
-  @override
-  String get businessResultsEcommerceDesc =>
-      'Plataformas de e-commerce con integración de pagos y gestión de productos.';
-
-  @override
-  String get businessResultsStat1 => 'Entrega exitosa';
-
-  @override
-  String get businessResultsStat2 => 'Apps en producción';
-
-  @override
-  String get businessResultsStat3 => 'Proyectos completados';
-
-  @override
-  String get businessResultsFooter =>
-      'Cada proyecto desarrollado con enfoque en calidad, rendimiento y resultados medibles.';
-
-  @override
-  String get activeNow => 'En uso activo';
-
-  @override
-  String get automatedProcesses => 'Procesos automatizados';
-
-  @override
-  String get secureData => 'Datos protegidos';
-
-  @override
-  String get onlineSales => 'Ventas online';
-
-  @override
-  String get implementedAndWorking => 'Implementado y funcionando';
 
   @override
   String get techStackTitle => 'Stack Técnico';
@@ -856,12 +697,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeMissionUx => 'Integración de UI/UX Moderna';
 
   @override
-  String get homeStatCrashFreeLabel => 'Sesiones sin errores';
-
-  @override
-  String get homeStatPerformanceLabel => 'Score de Rendimiento';
-
-  @override
   String get labsBadgeFeatured => 'Proyecto destacado';
 
   @override
@@ -890,14 +725,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labsFootnote => 'Sin costos ocultos · Entrega rápida';
 
   @override
-  String get prosystemBadgeProduction => 'En producción';
-
-  @override
-  String get prosystemBadgeEnterprise => 'Caso de éxito empresarial';
+  String get prosystemBadgeEnterprise => 'Sistema corporativo';
 
   @override
   String get prosystemDescription =>
-      'Sistema corporativo de alta seguridad en uso diario por clientes reales. Diseñado para proteger información crítica y controlar el acceso de cada usuario.';
+      'Sistema corporativo de seguridad diseñado para proteger información crítica y controlar el acceso de cada usuario.';
 
   @override
   String get prosystemFeatureAccess =>
@@ -916,16 +748,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get prosystemDemoMessage =>
       'Hola Jorge, me interesa una demo de Prosystem Security.';
-
-  @override
-  String get prosystemStatUptime => 'Operación continua';
-
-  @override
-  String get prosystemStatClients => 'Clientes satisfechos';
-
-  @override
-  String get prosystemQuote =>
-      'Validado por empresas que confían en él cada día.';
 
   @override
   String get reviewTitle => 'Comparte tu experiencia';
@@ -965,4 +787,198 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reviewInvalidBody =>
       'Este enlace expiró o no es correcto. Solicita uno nuevo a Jorge.';
+
+  @override
+  String get heroRole => 'Ingeniero de software · iOS y Android';
+
+  @override
+  String get heroHeadline =>
+      'Desarrollo apps para iOS y Android, y también las APIs, paneles e integraciones que las hacen funcionar.';
+
+  @override
+  String get heroSupport =>
+      'Empiezo por la app que usan tus clientes o tu equipo y la conecto con tus datos, hardware y herramientas internas.';
+
+  @override
+  String get heroScreenshotCaption =>
+      'Finanzas Personales · datos de demostración';
+
+  @override
+  String get heroScreenshotLabel =>
+      'Captura de la app Finanzas Personales con datos de demostración';
+
+  @override
+  String get heroScreenshotFallback =>
+      'La vista previa de Finanzas Personales no está disponible en este momento.';
+
+  @override
+  String get casesTitle => 'Casos destacados';
+
+  @override
+  String get casesIntro =>
+      'Dos apps propias, con código público que puedes revisar.';
+
+  @override
+  String get caseLabelProblem => 'Problema';
+
+  @override
+  String get caseLabelContribution => 'Lo que construí';
+
+  @override
+  String get caseLabelResult => 'Resultado verificable';
+
+  @override
+  String get caseActionCode => 'Ver código en GitHub';
+
+  @override
+  String get caseActionPlay => 'Prueba en Google Play';
+
+  @override
+  String caseScreenshotLabel(Object app) {
+    return 'Captura de $app';
+  }
+
+  @override
+  String get caseScreenshotFallback => 'Captura no disponible';
+
+  @override
+  String get caseFinanceProblem =>
+      'Quien quiere ordenar su dinero necesita registrar ingresos y gastos rápido y ver a dónde se va cada mes.';
+
+  @override
+  String get caseFinanceContribution =>
+      'Diseñé y construí la app en Flutter: inicio de sesión con Firebase, registro de ingresos y gastos, presupuestos, deudas, reportes con gráficas, notificaciones y bloqueo biométrico, organizada por features con Clean Architecture y BLoC.';
+
+  @override
+  String get caseFinanceResult =>
+      'El código fuente es público en GitHub, y quienes prueban en Android pueden unirse desde Google Play.';
+
+  @override
+  String get casePomodoroProblem =>
+      'Las tareas largas cuestan sin un ritmo claro de trabajo enfocado y descansos.';
+
+  @override
+  String get casePomodoroContribution =>
+      'Diseñé y construí la app en Flutter: temporizador configurable de trabajo y descanso, tareas vinculadas a sesiones de enfoque, historial local de sesiones, notificación persistente del temporizador y bloqueo biométrico, con BLoC y Clean Architecture.';
+
+  @override
+  String get casePomodoroResult =>
+      'Puedes revisar todo el código en GitHub y unirte a la prueba de Android en Google Play.';
+
+  @override
+  String get serviceLaunchTitle => 'Lanzar una app';
+
+  @override
+  String get serviceLaunchBullet1 =>
+      'Apps para iOS y Android desde un solo código en Flutter, con Kotlin o SwiftUI nativo donde haga falta';
+
+  @override
+  String get serviceLaunchBullet2 =>
+      'Inicio de sesión, datos y notificaciones con Firebase o tu propio backend';
+
+  @override
+  String get serviceLaunchBullet3 =>
+      'Versiones de prueba para tu equipo con TestFlight y Google Play';
+
+  @override
+  String get serviceLaunchBullet4 => 'Publicación en App Store y Google Play';
+
+  @override
+  String get serviceImproveTitle => 'Mejorar una app existente';
+
+  @override
+  String get serviceImproveBullet1 =>
+      'Encontrar y corregir cierres inesperados y pantallas lentas';
+
+  @override
+  String get serviceImproveBullet2 =>
+      'Revisión y mejoras de UI/UX y accesibilidad';
+
+  @override
+  String get serviceImproveBullet3 =>
+      'Refactorizaciones, migraciones y actualizaciones de Flutter';
+
+  @override
+  String get serviceImproveBullet4 =>
+      'Pruebas automatizadas y mantenimiento continuo';
+
+  @override
+  String get serviceCustomTitle => 'Software a la medida';
+
+  @override
+  String get serviceCustomBullet1 => 'APIs REST y GraphQL con Node.js y NestJS';
+
+  @override
+  String get serviceCustomBullet2 =>
+      'Paneles administrativos y herramientas web internas';
+
+  @override
+  String get serviceCustomBullet3 =>
+      'Integraciones con hardware, como impresoras térmicas (ESC/POS)';
+
+  @override
+  String get serviceCustomBullet4 =>
+      'Automatización de procesos manuales e integración con sistemas existentes';
+
+  @override
+  String get serviceTechTesting => 'Pruebas';
+
+  @override
+  String get productsTitle => 'Productos y betas';
+
+  @override
+  String get productsIntro =>
+      'Apps que construyo y mantengo por mi cuenta. Solicita acceso a la beta y te agrego como tester.';
+
+  @override
+  String get productsGithubNote =>
+      'Estos son algunos ejemplos. En mi GitHub hay más proyectos y código fuente.';
+
+  @override
+  String get productsGithubCta => 'Ver todos los proyectos en GitHub';
+
+  @override
+  String get labsSectionTitle => 'Paquete de sitio web';
+
+  @override
+  String get labsSectionIntro =>
+      'Una oferta aparte, a precio fijo, para negocios que necesitan un sitio web sencillo.';
+
+  @override
+  String get btnViewCode => 'Ver código';
+
+  @override
+  String get prosystemPrivateNote =>
+      'El código es privado, por eso lo muestro en una demo guiada.';
+
+  @override
+  String get clientWorkTitle => 'Proyectos para clientes';
+
+  @override
+  String get clientWorkIntro =>
+      'Trabajo realizado para clientes. Algunos detalles son privados.';
+
+  @override
+  String get clientConfidential => 'Proyecto confidencial';
+
+  @override
+  String get projectContributionLabel => 'Mi aporte';
+
+  @override
+  String get projectResultLabel => 'Resultado';
+
+  @override
+  String get projectParroquiaContribution =>
+      'Arquitectura y desarrollo de la plataforma web con NestJS, Angular y PostgreSQL.';
+
+  @override
+  String get projectATSContribution =>
+      'Desarrollo de una app móvil para que reclutadores y equipos de RRHH den seguimiento a candidatos.';
+
+  @override
+  String get projectLunaHubContribution =>
+      'Lideré el frontend móvil, con foco en la experiencia de compra.';
+
+  @override
+  String get aboutTitle => 'Sobre mí';
 }

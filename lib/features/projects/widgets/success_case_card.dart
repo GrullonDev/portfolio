@@ -3,8 +3,8 @@ import 'package:url_launcher/url_launcher.dart' as url_launcher;
 
 import 'package:portafolio_app/l10n/app_localizations.dart';
 
-// Success story for Prosystem Security: an enterprise system in production
-// with real clients. Source is private, so the CTA requests a demo instead.
+// Prosystem Security, a corporate security product. Its source is private,
+// so the CTA requests a guided demo instead of linking to code.
 class SuccessCaseCard extends StatelessWidget {
   static const _accent = Color(0xFF4ADE80);
 
@@ -19,34 +19,13 @@ class SuccessCaseCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: const Color(0xFF151921),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _accent.withValues(alpha: 0.4)),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isWide = constraints.maxWidth >= 800;
-          final info = _Info(onDemo: () => url_launcher.launchUrl(demoUri));
-          const stats = _Stats();
-
-          if (!isWide) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [info, const SizedBox(height: 32), stats],
-            );
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 3, child: info),
-              const SizedBox(width: 32),
-              const Expanded(flex: 2, child: stats),
-            ],
-          );
-        },
-      ),
+      child: _Info(onDemo: () => url_launcher.launchUrl(demoUri)),
     );
   }
 }
@@ -67,7 +46,6 @@ class _Info extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: [
-            _Pill(Icons.verified, t.prosystemBadgeProduction),
             _Pill(Icons.business, t.prosystemBadgeEnterprise),
           ],
         ),
@@ -123,6 +101,11 @@ class _Info extends StatelessWidget {
               ],
             ),
           ),
+        const SizedBox(height: 8),
+        Text(
+          t.prosystemPrivateNote,
+          style: const TextStyle(fontSize: 14, color: Color(0xFFB4B4C0)),
+        ),
         const SizedBox(height: 20),
         OutlinedButton.icon(
           onPressed: onDemo,
@@ -137,74 +120,6 @@ class _Info extends StatelessWidget {
             ),
           ),
         ),
-      ],
-    );
-  }
-}
-
-class _Stats extends StatelessWidget {
-  const _Stats();
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: const Color(0xFF102A20),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF1F4D36)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Stat('24/7', t.prosystemStatUptime),
-          const Divider(color: Color(0xFF1F4D36), height: 32),
-          _Stat('100%', t.prosystemStatClients),
-          const Divider(color: Color(0xFF1F4D36), height: 32),
-          Row(
-            children: [
-              const Icon(Icons.format_quote, color: SuccessCaseCard._accent),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  t.prosystemQuote,
-                  style: const TextStyle(
-                    fontStyle: FontStyle.italic,
-                    color: Color(0xFFD1D5DB),
-                    height: 1.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  final String value;
-  final String label;
-
-  const _Stat(this.value, this.label);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: SuccessCaseCard._accent,
-          ),
-        ),
-        Text(label, style: const TextStyle(color: Color(0xFFA0A0A0))),
       ],
     );
   }

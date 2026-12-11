@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:portafolio_app/features/about_me/widgets/business_results_section.dart';
 import 'package:portafolio_app/features/about_me/widgets/certifications_section.dart';
 import 'package:portafolio_app/features/about_me/widgets/experience_timeline.dart';
 import 'package:portafolio_app/features/about_me/widgets/skills_grid.dart';
+import 'package:portafolio_app/features/projects/widgets/enterprise_project_card.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
+import 'package:portafolio_app/utils/widgets/section_header.dart';
 import 'package:portafolio_app/utils/widgets/social_media/social_icon.dart';
 
 class AboutPage extends StatelessWidget {
@@ -28,24 +29,7 @@ class AboutPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Biography Section
-              Text(
-                'Jorge Grullón',
-                style: TextStyle(
-                  fontSize: isMobile ? 36 : 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Container(
-                width: 60,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF9D5CFF),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
+              SectionHeader(title: t.aboutTitle),
               const SizedBox(height: 32),
               Text(
                 t.aboutBio,
@@ -96,15 +80,35 @@ class AboutPage extends StatelessWidget {
               const Divider(color: Colors.white10),
               const SizedBox(height: 60),
 
-              // Skills Grid
-              const SkillsGrid(),
+              // Client work (moved here from the projects section)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  t.clientWorkTitle,
+                  style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  t.clientWorkIntro,
+                  style:
+                      const TextStyle(fontSize: 16, color: Color(0xFFA0A0A0)),
+                ),
+              ),
+              const SizedBox(height: 32),
+              const _ClientWork(),
 
               const SizedBox(height: 60),
               const Divider(color: Colors.white10),
               const SizedBox(height: 60),
 
-              // Business Results
-              const BusinessResultsSection(),
+              // Technologies
+              const SkillsGrid(),
 
               const SizedBox(height: 60),
               const Divider(color: Colors.white10),
@@ -189,6 +193,53 @@ class _ImpactLine extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ClientWork extends StatelessWidget {
+  const _ClientWork();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+
+    return Column(
+      children: [
+        EnterpriseProjectCard(
+          title: t.projectParroquiaName,
+          subtitle: t.projectParroquiaDesc,
+          contribution: t.projectParroquiaContribution,
+          objective: t.projectParroquiaObjective,
+          challenges: t.projectParroquiaChallenges,
+          solution: t.projectParroquiaSolution,
+          technologies: const ['Angular', 'NestJS', 'PostgreSQL', 'Docker'],
+          trailingIcon: const Icon(Icons.business, color: Color(0xFF9D5CFF)),
+        ),
+        const SizedBox(height: 24),
+        EnterpriseProjectCard(
+          title: t.projectATSTitle,
+          subtitle: t.projectATSDesc,
+          contribution: t.projectATSContribution,
+          objective: t.projectATSO,
+          challenges: t.projectATSC,
+          technologies: const ['React Native', 'AWS'],
+          trailingIcon: const Icon(Icons.badge, color: Color(0xFF9D5CFF)),
+          actions: const [ConfidentialBadge()],
+        ),
+        const SizedBox(height: 24),
+        EnterpriseProjectCard(
+          title: t.projectLunaHubName,
+          subtitle: t.projectLunaHubDesc,
+          contribution: t.projectLunaHubContribution,
+          objective: t.projectLunaHubObjective,
+          challenges: t.projectLunaHubChallenges,
+          technologies: const ['Flutter', 'Node.js', 'MongoDB', 'Stripe'],
+          trailingIcon:
+              const Icon(Icons.shopping_bag, color: Color(0xFF9D5CFF)),
+          actions: const [ConfidentialBadge()],
+        ),
+      ],
     );
   }
 }
