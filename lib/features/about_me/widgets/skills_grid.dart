@@ -119,12 +119,14 @@ class SkillsGrid extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              Text(
-                item.title,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF9D5CFF),
+              Flexible(
+                child: Text(
+                  item.title,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF9D5CFF),
+                  ),
                 ),
               ),
             ],

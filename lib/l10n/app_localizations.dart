@@ -137,13 +137,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeGreeting.
   ///
   /// In en, this message translates to:
-  /// **'I\'m Jorge Grullón'**
+  /// **'I build iOS and Android apps for businesses.'**
   String get homeGreeting;
+
+  /// No description provided for @homeCtaContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about your project'**
+  String get homeCtaContact;
 
   /// No description provided for @homeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Flutter Developer | Results-oriented mobile and web apps'**
+  /// **'I can help you launch your first app, improve an existing one, or digitize a manual process.'**
   String get homeSubtitle;
 
   /// No description provided for @homeCtaProjects.
@@ -179,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeValuePropShort.
   ///
   /// In en, this message translates to:
-  /// **'Scalable mobile and web solutions, designed to impact and deliver results.'**
+  /// **'Based in Guatemala · Remote projects · Spanish & English'**
   String get homeValuePropShort;
 
   /// No description provided for @homeDifferentiator.
@@ -479,8 +485,56 @@ abstract class AppLocalizations {
   /// No description provided for @contactSend.
   ///
   /// In en, this message translates to:
-  /// **'Send message'**
+  /// **'Open email draft'**
   String get contactSend;
+
+  /// No description provided for @contactEmailUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open an email draft. You can copy the address below.'**
+  String get contactEmailUnavailable;
+
+  /// No description provided for @contactEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio project inquiry'**
+  String get contactEmailSubject;
+
+  /// No description provided for @contactCopyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy email address'**
+  String get contactCopyEmail;
+
+  /// No description provided for @contactEmailCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address copied'**
+  String get contactEmailCopied;
+
+  /// No description provided for @contactCalendarOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule a meeting (optional)'**
+  String get contactCalendarOptional;
+
+  /// No description provided for @contactFormIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about your project. The form opens a draft in your email app.'**
+  String get contactFormIntro;
+
+  /// No description provided for @contactWhatsAppPrefill.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi Jorge, I\'d like to talk about a project.'**
+  String get contactWhatsAppPrefill;
+
+  /// No description provided for @contactEmailCopyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the email address to copy it manually.'**
+  String get contactEmailCopyUnavailable;
 
   /// No description provided for @contactErrorNameRequired.
   ///

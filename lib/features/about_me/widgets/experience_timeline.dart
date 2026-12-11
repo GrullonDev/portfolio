@@ -70,6 +70,9 @@ class ExperienceTimeline extends StatelessWidget {
       }
     ];
 
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    final railSize = compact ? 32.0 : 48.0;
+
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -83,9 +86,9 @@ class ExperienceTimeline extends StatelessWidget {
             // Timeline line
             if (!isLast)
               Positioned(
-                top: 72,
+                top: 24 + railSize,
                 bottom: 0,
-                left: 23,
+                left: (railSize - 2) / 2,
                 width: 2,
                 child: Container(
                   color: const Color(0xFF9D5CFF),
@@ -96,8 +99,8 @@ class ExperienceTimeline extends StatelessWidget {
               top: 24,
               left: 0,
               child: Container(
-                width: 48,
-                height: 48,
+                width: railSize,
+                height: railSize,
                 decoration: BoxDecoration(
                   color: const Color(0xFF9D5CFF).withValues(alpha: 0.15),
                   shape: BoxShape.circle,
@@ -114,7 +117,10 @@ class ExperienceTimeline extends StatelessWidget {
             ),
             // Content Card
             Padding(
-              padding: const EdgeInsets.only(left: 72.0, bottom: 32.0),
+              padding: EdgeInsets.only(
+                left: compact ? 44 : 72,
+                bottom: compact ? 20 : 32,
+              ),
               child: Container(
                 decoration: BoxDecoration(
                   color: const Color(0xFF151921),
@@ -124,23 +130,22 @@ class ExperienceTimeline extends StatelessWidget {
                     width: 1,
                   ),
                 ),
-                padding: const EdgeInsets.all(32),
+                padding: EdgeInsets.all(compact ? 16 : 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Header
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      spacing: 12,
+                      runSpacing: 12,
                       children: [
-                        Expanded(
-                          child: Text(
-                            item['role'],
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
+                        Text(
+                          item['role'],
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
                           ),
                         ),
                         Container(
@@ -160,12 +165,14 @@ class ExperienceTimeline extends StatelessWidget {
                               const Icon(Icons.show_chart,
                                   color: Color(0xFF9D5CFF), size: 16),
                               const SizedBox(width: 8),
-                              Text(
-                                item['badge'],
-                                style: const TextStyle(
-                                  color: Color(0xFF9D5CFF),
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
+                              Flexible(
+                                child: Text(
+                                  item['badge'],
+                                  style: const TextStyle(
+                                    color: Color(0xFF9D5CFF),
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
                                 ),
                               ),
                             ],
@@ -205,12 +212,14 @@ class ExperienceTimeline extends StatelessWidget {
                           color: Color(0xFFA0A0A0),
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          item['period'],
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Color(0xFFA0A0A0),
-                            fontWeight: FontWeight.normal,
+                        Flexible(
+                          child: Text(
+                            item['period'],
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFFA0A0A0),
+                              fontWeight: FontWeight.normal,
+                            ),
                           ),
                         ),
                       ],

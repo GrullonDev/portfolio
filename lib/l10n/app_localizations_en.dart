@@ -27,11 +27,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navContact => 'Contact';
 
   @override
-  String get homeGreeting => 'I\'m Jorge Grullón';
+  String get homeGreeting => 'I build iOS and Android apps for businesses.';
+
+  @override
+  String get homeCtaContact => 'Tell me about your project';
 
   @override
   String get homeSubtitle =>
-      'Flutter Developer | Results-oriented mobile and web apps';
+      'I can help you launch your first app, improve an existing one, or digitize a manual process.';
 
   @override
   String get homeCtaProjects => 'View my projects';
@@ -52,7 +55,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeValuePropShort =>
-      'Scalable mobile and web solutions, designed to impact and deliver results.';
+      'Based in Guatemala · Remote projects · Spanish & English';
 
   @override
   String get homeDifferentiator =>
@@ -220,7 +223,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactFormMessage => 'Message';
 
   @override
-  String get contactSend => 'Send message';
+  String get contactSend => 'Open email draft';
+
+  @override
+  String get contactEmailUnavailable =>
+      'Could not open an email draft. You can copy the address below.';
+
+  @override
+  String get contactEmailSubject => 'Portfolio project inquiry';
+
+  @override
+  String get contactCopyEmail => 'Copy email address';
+
+  @override
+  String get contactEmailCopied => 'Email address copied';
+
+  @override
+  String get contactCalendarOptional => 'Schedule a meeting (optional)';
+
+  @override
+  String get contactFormIntro =>
+      'Tell me about your project. The form opens a draft in your email app.';
+
+  @override
+  String get contactWhatsAppPrefill =>
+      'Hi Jorge, I\'d like to talk about a project.';
+
+  @override
+  String get contactEmailCopyUnavailable =>
+      'Select the email address to copy it manually.';
 
   @override
   String get contactErrorNameRequired => 'Please enter your name';

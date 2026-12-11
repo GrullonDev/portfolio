@@ -186,40 +186,46 @@ class _ResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                emoji,
-                style: const TextStyle(fontSize: 32),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF102A20),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFF1F4D36)),
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                Text(
+                  emoji,
+                  style: const TextStyle(fontSize: 32),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.check_circle_outline,
-                        size: 14, color: Color(0xFF4ADE80)),
-                    const SizedBox(width: 6),
-                    Text(
-                      badgeText,
-                      style: const TextStyle(
-                        color: Color(0xFF4ADE80),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF102A20),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFF1F4D36)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.check_circle_outline,
+                          size: 14, color: Color(0xFF4ADE80)),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          badgeText,
+                          style: const TextStyle(
+                            color: Color(0xFF4ADE80),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 24),
           Text(
@@ -244,12 +250,14 @@ class _ResultCard extends StatelessWidget {
             children: [
               const Icon(Icons.bolt, color: Color(0xFF9D5CFF), size: 18),
               const SizedBox(width: 8),
-              Text(
-                t.implementedAndWorking,
-                style: const TextStyle(
-                  color: Color(0xFF9D5CFF),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+              Flexible(
+                child: Text(
+                  t.implementedAndWorking,
+                  style: const TextStyle(
+                    color: Color(0xFF9D5CFF),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
