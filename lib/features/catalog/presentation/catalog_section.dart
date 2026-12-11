@@ -82,27 +82,27 @@ class CatalogSection extends StatelessWidget {
         child: ListenableBuilder(
           listenable: controller,
           builder: (context, _) {
-            final visible = [
-              ...controller.featured,
-              if (controller.expanded) ...controller.others,
-            ];
-            return Column(
-              children: [
-                SectionHeader(title: t.catalogTitle, intro: t.catalogIntro),
-                const SizedBox(height: 40),
-                Wrap(
+            Widget cards(List<CatalogEntry> entries) => Wrap(
                   spacing: 20,
                   runSpacing: 20,
                   alignment: WrapAlignment.center,
                   children: [
-                    for (final entry in visible)
+                    for (final entry in entries)
                       CatalogCard(
                         key: controller.cardKeys[entry.id],
                         entry: entry,
                         onOpen: controller.openUrl,
                       ),
                   ],
-                ),
+                );
+
+            return Column(
+              children: [
+                SectionHeader(title: t.catalogTitle, intro: t.catalogIntro),
+                const SizedBox(height: 40),
+                cards(controller.featured),
+                // Disclosure pattern: the toggle comes before the cards it
+                // reveals, so the next Tab after opening reaches them.
                 if (controller.others.isNotEmpty) ...[
                   const SizedBox(height: 24),
                   Semantics(
@@ -134,6 +134,10 @@ class CatalogSection extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (controller.expanded) ...[
+                    const SizedBox(height: 24),
+                    cards(controller.others),
+                  ],
                 ],
                 const SizedBox(height: 40),
                 Text(

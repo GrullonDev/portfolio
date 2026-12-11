@@ -221,6 +221,13 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.byType(CatalogCard), findsNWidgets(6));
+
+    // The next Tab reaches the first revealed action, not content above.
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    final next = FocusManager.instance.primaryFocus!.context!;
+    final button = next.findAncestorWidgetOfExactType<CatalogLinkButton>();
+    expect(button?.link.kind, CatalogLinkKind.website);
   });
 
   testWidgets('Case studies read access from the catalog', (tester) async {
