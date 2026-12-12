@@ -361,11 +361,6 @@ void main() {
         for (final chip in tester.widgetList<TechChip>(find.byType(TechChip)))
           chip.label,
       };
-      // The engineering decision is written for technical readers.
-      final technical = {
-        ...toolNames,
-        for (final item in cases) item.decision?.text,
-      };
 
       for (final section in [
         HeroSection,
@@ -380,7 +375,7 @@ void main() {
         expect(texts, isNotEmpty, reason: '$section');
         for (final text in texts) {
           final value = text.data ?? text.textSpan?.toPlainText() ?? '';
-          if (technical.contains(value)) continue;
+          if (toolNames.contains(value)) continue;
           expect(jargon.hasMatch(value), isFalse, reason: '$section: $value');
         }
       }
