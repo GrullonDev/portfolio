@@ -1,17 +1,49 @@
 import 'package:flutter/material.dart';
 
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-
-import 'package:portafolio_app/features/about_me/widgets/business_results_section.dart';
-import 'package:portafolio_app/features/about_me/widgets/certifications_section.dart';
-import 'package:portafolio_app/features/about_me/widgets/experience_timeline.dart';
-import 'package:portafolio_app/features/about_me/widgets/skills_grid.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
-import 'package:portafolio_app/utils/widgets/social_media/social_icon.dart';
+import 'package:portafolio_app/utils/widgets/section_header.dart';
 
+/// One role in the compact experience list.
+class ExperienceRole {
+  const ExperienceRole({
+    required this.title,
+    required this.company,
+    required this.period,
+    required this.summary,
+  });
+
+  final String title;
+  final String company;
+  final String period;
+  final String summary;
+}
+
+/// "Sobre mí / About me": short bio, at most three roles and a two-line
+/// stack. The full CV stays in the footer.
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
+
+  static List<ExperienceRole> rolesFor(AppLocalizations t) => [
+        ExperienceRole(
+          title: t.expTropigasRole,
+          company: t.expTropigasCompany,
+          period: t.expTropigasPeriod,
+          summary: t.expTropigasSummary,
+        ),
+        ExperienceRole(
+          title: t.expFreelanceRole,
+          company: t.expFreelanceCompany,
+          period: t.expFreelancePeriod,
+          summary: t.expFreelanceSummary,
+        ),
+        ExperienceRole(
+          title: t.expIndieRole,
+          company: t.expIndieCompany,
+          period: t.expIndiePeriod,
+          summary: t.expIndieSummary,
+        ),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -20,174 +52,124 @@ class AboutPage extends StatelessWidget {
 
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: isMobile ? 400 : 950,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Biography Section
-              Text(
-                'Jorge Grullón',
-                style: TextStyle(
-                  fontSize: isMobile ? 36 : 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Container(
-                width: 60,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF9D5CFF),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 32),
-              Text(
-                t.aboutBio,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: Color(0xFFA0A0A0),
-                  height: 1.6,
-                ),
-              ),
-              const SizedBox(height: 60),
-
-              // Trajectory / Journey
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  t.aboutTrajectoryTitle,
-                  style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white),
-                ),
-              ),
-              const SizedBox(height: 32),
-              _ImpactLine(t.aboutImpact1),
-              _ImpactLine(t.aboutImpact2),
-              _ImpactLine(t.aboutImpact3),
-
-              const SizedBox(height: 60),
-              const Divider(color: Colors.white10),
-              const SizedBox(height: 60),
-
-              // Experience Timeline
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  '💼 ${t.expSectionTitle}',
-                  style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white),
-                ),
-              ),
-              const SizedBox(height: 40),
-              const ExperienceTimeline(),
-
-              const SizedBox(height: 60),
-              const Divider(color: Colors.white10),
-              const SizedBox(height: 60),
-
-              // Skills Grid
-              const SkillsGrid(),
-
-              const SizedBox(height: 60),
-              const Divider(color: Colors.white10),
-              const SizedBox(height: 60),
-
-              // Business Results
-              const BusinessResultsSection(),
-
-              const SizedBox(height: 60),
-              const Divider(color: Colors.white10),
-              const SizedBox(height: 60),
-
-              // Certifications
-              const CertificationsSection(),
-
-              const SizedBox(height: 80),
-
-              // Social Media Section
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 60),
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1B202D),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: Colors.white10),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      t.aboutConnectTitle,
-                      style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white),
-                    ),
-                    const SizedBox(height: 32),
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SocialIcon(
-                          icon: FontAwesomeIcons.github,
-                          url: 'https://github.com/GrullonDev',
-                        ),
-                        SocialIcon(
-                          icon: FontAwesomeIcons.linkedin,
-                          url:
-                              'https://www.linkedin.com/in/jorgeluisgrullonmarroquin/',
-                        ),
-                        SocialIcon(
-                          icon: FontAwesomeIcons.instagram,
-                          url: 'https://www.instagram.com/jorgegrullondev',
-                        ),
-                        SocialIcon(
-                          icon: FontAwesomeIcons.tiktok,
-                          url: 'https://www.tiktok.com/@grullondev',
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+        constraints: BoxConstraints(maxWidth: isMobile ? 400 : 760),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeader(title: t.aboutTitle, intro: t.aboutBio),
+            const SizedBox(height: 40),
+            _SubHeading(t.expSectionTitle),
+            const SizedBox(height: 8),
+            for (final role in rolesFor(t)) _RoleTile(role),
+            const SizedBox(height: 32),
+            _SubHeading(t.aboutStackTitle),
+            const SizedBox(height: 16),
+            _StackLine(
+              label: t.aboutStackMobileLabel,
+              value: t.aboutStackMobile,
+            ),
+            const SizedBox(height: 12),
+            _StackLine(
+              label: t.aboutStackBackendLabel,
+              value: t.aboutStackBackend,
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _ImpactLine extends StatelessWidget {
-  const _ImpactLine(this.text);
+class _SubHeading extends StatelessWidget {
+  const _SubHeading(this.text);
+
   final String text;
 
   @override
   Widget build(BuildContext context) {
-    const color = Color(0xFF7B61FF);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Row(
+    return Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+}
+
+class _RoleTile extends StatelessWidget {
+  const _RoleTile(this.role);
+
+  final ExperienceRole role;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 18),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Colors.white10)),
+      ),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.check_circle, color: color, size: 24),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 18, color: Color(0xFFA0A0A0)),
+          Text(
+            role.title,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${role.company} · ${role.period}',
+            style: const TextStyle(fontSize: 15, color: Color(0xFFC4B5FD)),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            role.summary,
+            style: const TextStyle(
+              fontSize: 15,
+              height: 1.5,
+              color: Color(0xFFD1D5DB),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _StackLine extends StatelessWidget {
+  const _StackLine({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '$label: ',
+            style: const TextStyle(
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+          TextSpan(text: value),
+        ],
+      ),
+      style: const TextStyle(
+        fontSize: 15,
+        height: 1.5,
+        color: Color(0xFFD1D5DB),
       ),
     );
   }

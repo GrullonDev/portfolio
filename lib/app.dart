@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
         builder: (context, themeProvider, langProvider, child) =>
             MaterialApp.router(
           routerConfig: router,
-          title: 'GrullonDev Portfolio',
+          title: 'Jorge Grullón · Software Engineer, iOS & Android',
           debugShowCheckedModeBanner: false,
           theme: _lightTheme(),
           darkTheme: _darkTheme(),

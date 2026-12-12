@@ -1,0 +1,46 @@
+name: Portfolio web QA
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-web-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.0'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify the contact flow
+        run: flutter test --no-pub test/contact_page_test.dart
+
+      - name: Build web preview
+        run: flutter build web --release --no-pub
+
+      - name: Save the web preview for device QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-web-preview
+          path: build/web/
+          if-no-files-found: error
+          retention-days: 7

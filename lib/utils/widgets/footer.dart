@@ -53,7 +53,7 @@ class Footer extends StatelessWidget {
           const Divider(color: Colors.white10),
           const SizedBox(height: 32),
           const Text(
-            '© 2026 Jorge Luis Grullón Marroquín. Hecho con 💜 y mucho café ☕',
+            '© 2026 Jorge Luis Grullón Marroquín',
             style: TextStyle(
               color: Color(0xFFA0A0A0),
               fontSize: 14,
@@ -102,12 +102,15 @@ class _FooterLeft extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            const Text(
-              'GrullonDev',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 24,
+            const Flexible(
+              child: Text(
+                'GrullonDev',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 24,
+                ),
               ),
             ),
           ],
@@ -165,9 +168,12 @@ class _FooterRight extends StatelessWidget {
             children: [
               Icon(Icons.email_outlined, color: Color(0xFFA0A0A0), size: 20),
               SizedBox(width: 12),
-              Text(
-                'contacto@jorgegrullondev.com',
-                style: TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
+              Flexible(
+                child: Text(
+                  'contacto@\u200Bjorgegrullondev.com',
+                  semanticsLabel: 'contacto@jorgegrullondev.com',
+                  style: TextStyle(color: Color(0xFFA0A0A0), fontSize: 16),
+                ),
               ),
             ],
           ),

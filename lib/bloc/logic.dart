@@ -124,24 +124,27 @@ class PortfolioLogic extends ChangeNotifier {
     }
   }
 
-  // WhatsApp launcher method
-  Future<void> launchWhatsApp({
-    required String name,
-    required String email,
-    required String message,
-  }) async {
-    const String phoneNumber = '+50242909548';
-    final messages = 'name: $name, \nemail: $email, \nmessage: $message';
-
-    final Uri whatsappUri = Uri.parse(
-      'https://wa.me/$phoneNumber?text=${Uri.encodeComponent(messages)}',
+  Future<bool> launchWhatsApp(String message) {
+    const phoneNumber = '50242909548';
+    final uri = Uri.parse(
+      'https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}',
     );
+    return launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 
-    if (await canLaunchUrl(whatsappUri)) {
-      await launchUrl(whatsappUri);
-    } else {
-      throw 'No se pudo abrir WhatsApp.';
-    }
+  static const contactEmail = 'prosystem155@gmail.com';
+
+  Future<bool> openEmailDraft({
+    required String subject,
+    required String body,
+  }) {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: contactEmail,
+      query: 'subject=${Uri.encodeComponent(subject)}'
+          '&body=${Uri.encodeComponent(body)}',
+    );
+    return launchUrl(uri, webOnlyWindowName: '_self');
   }
 
   // Download CV method

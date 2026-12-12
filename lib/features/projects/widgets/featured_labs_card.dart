@@ -51,9 +51,9 @@ class FeaturedLabsCard extends StatelessWidget {
                 color: const Color(0xFF9D5CFF),
               ),
               _Badge(
-                icon: Icons.local_fire_department,
+                icon: Icons.event_available,
                 text: t.labsBadgeSlots,
-                color: const Color(0xFF4ADE80),
+                color: const Color(0xFFC4B5FD),
               ),
             ],
           ),
@@ -142,12 +142,14 @@ class _Badge extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: color),
           const SizedBox(width: 6),
-          Text(
-            text,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: color,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -166,7 +168,7 @@ class _Feature extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.check_circle, size: 18, color: Color(0xFF4ADE80)),
+        const Icon(Icons.check_circle, size: 18, color: Color(0xFFC4B5FD)),
         const SizedBox(width: 8),
         Flexible(
           child: Text(

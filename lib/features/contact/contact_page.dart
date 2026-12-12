@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:provider/provider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -8,7 +9,9 @@ import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 
 class ContactPage extends StatefulWidget {
-  const ContactPage({super.key});
+  const ContactPage({super.key, required this.nameFocus});
+
+  final FocusNode nameFocus;
 
   @override
   State<ContactPage> createState() => _ContactPageState();
@@ -20,10 +23,24 @@ class _ContactPageState extends State<ContactPage> {
   final _emailController = TextEditingController();
   final _messageController = TextEditingController();
 
-  void _clearForm() {
-    _nameController.clear();
-    _emailController.clear();
-    _messageController.clear();
+  Future<void> _openEmailDraft() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final t = AppLocalizations.of(context);
+    final text = [
+      '${t.contactFormName}: ${_nameController.text.trim()}',
+      '${t.contactFormEmail}: ${_emailController.text.trim()}',
+      '${t.contactFormMessage}: ${_messageController.text.trim()}',
+    ].join('\n').replaceAll(RegExp(r'\r\n?|\n'), '\r\n');
+    final opened = await context.read<PortfolioLogic>().openEmailDraft(
+          subject: t.contactEmailSubject,
+          body: text,
+        );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(t.contactEmailUnavailable)),
+      );
+    }
   }
 
   @override
@@ -87,7 +104,7 @@ class _ContactPageState extends State<ContactPage> {
               ),
               const SizedBox(height: 24),
               Text(
-                t.contactOptionQuick,
+                t.contactFormIntro,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 18,
@@ -108,69 +125,6 @@ class _ContactPageState extends State<ContactPage> {
                 constraints: const BoxConstraints(maxWidth: 500),
                 child: Column(
                   children: [
-                    // Button 1: Google Calendar
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () {
-                          context.read<PortfolioLogic>().launchURL(
-                              'https://calendar.app.google/pa4CCPAQBonh5e5s7');
-                        },
-                        style: secondaryButtonStyle,
-                        icon: const Icon(Icons.calendar_today, size: 20),
-                        label: Text('📅 ${t.contactBtnCalendarLong}'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    // Button 2: WhatsApp
-                    Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color:
-                                const Color(0xFF25D366).withValues(alpha: 0.3),
-                            blurRadius: 20,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          context.read<PortfolioLogic>().launchURL(
-                              'https://wa.me/+50242909548?text=Hola%20Jorge%2C%20me%20gustar%C3%ADa%20hablar%20de%20un%20proyecto.');
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF25D366),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 18),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
-                          elevation: 0,
-                          textStyle: const TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold),
-                        ),
-                        icon: const Icon(Icons.chat_bubble_outline, size: 20),
-                        label: Text('💬 ${t.contactBtnWhatsappLong}'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    // Button 3: Email Directo
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () {
-                          context.read<PortfolioLogic>().launchURL(
-                              'mailto:prosystem155@gmail.com?subject=Proyecto');
-                        },
-                        style: secondaryButtonStyle,
-                        icon: const Icon(Icons.email_outlined, size: 20),
-                        label: Text('✉️ ${t.contactBtnEmailLong}'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    // Dropdown/ExpansionTile for Formulario
                     Card(
                       color: const Color(0xFF151921),
                       elevation: 0,
@@ -178,87 +132,105 @@ class _ContactPageState extends State<ContactPage> {
                         borderRadius: BorderRadius.circular(8),
                         side: const BorderSide(color: Colors.white10),
                       ),
-                      child: Theme(
-                        data: Theme.of(context).copyWith(
-                          dividerColor: Colors.transparent,
-                        ),
-                        child: ExpansionTile(
-                          iconColor: Colors.white,
-                          collapsedIconColor: Colors.white54,
-                          leading: const Icon(Icons.send_outlined,
-                              color: Color(0xFF9D5CFF)),
-                          title: Text(
-                            '📋 ${t.contactFormClassic}',
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: Form(
-                                key: _formKey,
-                                child: Column(
-                                  children: [
-                                    _CustomTextField(
-                                      controller: _nameController,
-                                      label: t.contactFormName,
-                                      icon: Icons.person,
-                                      validator: (v) => (v == null || v.isEmpty)
-                                          ? t.contactErrorNameRequired
-                                          : null,
-                                    ),
-                                    const SizedBox(height: 20),
-                                    _CustomTextField(
-                                      controller: _emailController,
-                                      label: t.contactFormEmail,
-                                      icon: Icons.email,
-                                      validator: (v) =>
-                                          (v == null || !v.contains('@'))
-                                              ? t.contactErrorEmailInvalid
-                                              : null,
-                                    ),
-                                    const SizedBox(height: 20),
-                                    _CustomTextField(
-                                      controller: _messageController,
-                                      label: t.contactFormMessage,
-                                      icon: Icons.message,
-                                      maxLines: 5,
-                                      validator: (v) => (v == null || v.isEmpty)
-                                          ? t.contactErrorMessageRequired
-                                          : null,
-                                    ),
-                                    const SizedBox(height: 24),
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: ElevatedButton(
-                                        onPressed: () {
-                                          if (_formKey.currentState!
-                                              .validate()) {
-                                            context
-                                                .read<PortfolioLogic>()
-                                                .launchWhatsApp(
-                                                  name: _nameController.text,
-                                                  email: _emailController.text,
-                                                  message:
-                                                      _messageController.text,
-                                                );
-                                            _clearForm();
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(SnackBar(
-                                                    content:
-                                                        Text(t.contactSentOk)));
-                                          }
-                                        },
-                                        style: primaryButtonStyle,
-                                        child: Text(t.contactSend),
-                                      ),
-                                    ),
-                                  ],
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Form(
+                          key: _formKey,
+                          child: Column(
+                            children: [
+                              _CustomTextField(
+                                controller: _nameController,
+                                focusNode: widget.nameFocus,
+                                textInputAction: TextInputAction.next,
+                                label: t.contactFormName,
+                                icon: Icons.person,
+                                validator: (v) =>
+                                    (v == null || v.trim().isEmpty)
+                                        ? t.contactErrorNameRequired
+                                        : null,
+                              ),
+                              const SizedBox(height: 20),
+                              _CustomTextField(
+                                controller: _emailController,
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.next,
+                                label: t.contactFormEmail,
+                                icon: Icons.email,
+                                validator: (v) => (v == null ||
+                                        !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                                            .hasMatch(v.trim()))
+                                    ? t.contactErrorEmailInvalid
+                                    : null,
+                              ),
+                              const SizedBox(height: 20),
+                              _CustomTextField(
+                                controller: _messageController,
+                                label: t.contactFormMessage,
+                                icon: Icons.message,
+                                maxLines: 5,
+                                validator: (v) =>
+                                    (v == null || v.trim().isEmpty)
+                                        ? t.contactErrorMessageRequired
+                                        : null,
+                              ),
+                              const SizedBox(height: 24),
+                              SizedBox(
+                                width: double.infinity,
+                                child: ElevatedButton(
+                                  onPressed: _openEmailDraft,
+                                  style: primaryButtonStyle,
+                                  child: Text(t.contactSend),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        const SelectableText(
+                          PortfolioLogic.contactEmail,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        IconButton(
+                          tooltip: t.contactCopyEmail,
+                          color: Colors.white,
+                          icon: const Icon(Icons.copy_outlined, size: 20),
+                          onPressed: () async {
+                            var feedback = t.contactEmailCopied;
+                            try {
+                              await Clipboard.setData(
+                                const ClipboardData(
+                                    text: PortfolioLogic.contactEmail),
+                              );
+                            } on PlatformException {
+                              feedback = t.contactEmailCopyUnavailable;
+                            }
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(feedback)),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () =>
+                            context.read<PortfolioLogic>().launchURL(
+                                  'https://calendar.app.google/pa4CCPAQBonh5e5s7',
+                                ),
+                        style: secondaryButtonStyle,
+                        icon: const Icon(Icons.calendar_today, size: 20),
+                        label: Text(
+                          t.contactCalendarOptional,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ),
@@ -298,6 +270,9 @@ class _CustomTextField extends StatelessWidget {
   final IconData icon;
   final String? Function(String?) validator;
   final int maxLines;
+  final FocusNode? focusNode;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
 
   const _CustomTextField({
     required this.controller,
@@ -305,12 +280,18 @@ class _CustomTextField extends StatelessWidget {
     required this.icon,
     required this.validator,
     this.maxLines = 1,
+    this.focusNode,
+    this.keyboardType,
+    this.textInputAction,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
+      focusNode: focusNode,
+      keyboardType: keyboardType,
+      textInputAction: textInputAction,
       style: const TextStyle(color: Colors.white),
       maxLines: maxLines,
       decoration: InputDecoration(
