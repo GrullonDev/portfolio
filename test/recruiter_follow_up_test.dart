@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,6 +51,29 @@ class _EmptyTestimonials implements TestimonialRepository {
       throw UnsupportedError('Read-only test repository');
 }
 
+/// Testimonials that arrive whenever the test decides, like Firestore
+/// answering after the first frames.
+class _LateTestimonials implements TestimonialRepository {
+  final controller = StreamController<List<Testimonial>>();
+
+  @override
+  Stream<List<Testimonial>> watchApproved() => controller.stream;
+
+  @override
+  Future<bool> isValidToken(String token) async => false;
+
+  @override
+  Future<void> submit(Testimonial testimonial, {required String token}) =>
+      throw UnsupportedError('Read-only test repository');
+}
+
+Testimonial _longTestimonial(String name) => Testimonial(
+      name: name,
+      jobTitle: 'QA',
+      rating: 5,
+      comment: List.filled(120, 'Texto de prueba largo.').join(' '),
+    );
+
 const _locales = [Locale('es'), Locale('en')];
 
 Future<void> _settle(WidgetTester tester) async {
@@ -63,6 +88,7 @@ Future<_RecordingLogic> _pumpHome(
   required Size size,
   HomeSection initialSection = HomeSection.top,
   double textScale = 1,
+  TestimonialRepository repository = const _EmptyTestimonials(),
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -89,7 +115,7 @@ Future<_RecordingLogic> _pumpHome(
           child: child!,
         ),
         home: HomePage(
-          testimonialRepository: const _EmptyTestimonials(),
+          testimonialRepository: repository,
           initialSection: initialSection,
         ),
       ),
@@ -118,6 +144,10 @@ Finder _aiEvidence(AppLocalizations t) => find.descendant(
       of: find.byType(AiEngineeringBlock),
       matching: find.widgetWithText(OutlinedButton, t.aiEvidence),
     );
+
+/// The recruiter heading holds focus (see HomePage._recruitersFocus).
+bool _headingFocused() =>
+    FocusManager.instance.primaryFocus?.debugLabel == 'recruiters heading';
 
 bool _focusIsIn(Finder finder) {
   final focused = FocusManager.instance.primaryFocus?.context;
@@ -248,7 +278,10 @@ void main() {
         _inRecruiters(find.text(t.recruitersTitle)),
         size.height,
       );
-      // The CV action holds focus, with its visible focus ring.
+      // The heading holds focus; Tab continues to the CV action.
+      expect(_headingFocused(), isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
       expect(_focusIsIn(_cvAction(t)), isTrue);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
@@ -287,7 +320,7 @@ void main() {
           _inRecruiters(find.text(t.recruitersTitle)),
           size.height,
         );
-        expect(_focusIsIn(_cvAction(t)), isTrue);
+        expect(_headingFocused(), isTrue);
       });
     }
   }
@@ -553,4 +586,70 @@ void main() {
       }
     }
   }
+
+  for (final locale in _locales) {
+    for (final size in const [Size(320, 568), Size(390, 844)]) {
+      testWidgets(
+          'A direct recruiters link stays on the heading while the page grows '
+          '(${size.width.toInt()} px, ${locale.languageCode})', (tester) async {
+        final late = _LateTestimonials();
+        addTearDown(late.controller.close);
+        await _pumpHome(
+          tester,
+          locale: locale,
+          size: size,
+          textScale: 1.3,
+          initialSection: HomeSection.recruiters,
+          repository: late,
+        );
+        final t = _strings(tester);
+        final heading = _inRecruiters(find.text(t.recruitersTitle));
+
+        void expectHeadingBelowHeader() {
+          final rect = tester.getRect(heading);
+          // The fixed header is kToolbarHeight + 1 px border.
+          expect(rect.top, greaterThanOrEqualTo(kToolbarHeight + 1));
+          expect(rect.bottom, lessThanOrEqualTo(size.height));
+        }
+
+        expectHeadingBelowHeader();
+
+        // Content above the section grows after the first jump, as images,
+        // fonts and Firestore data do in the browser.
+        late.controller.add([_longTestimonial('A')]);
+        await _settle(tester);
+        expectHeadingBelowHeader();
+
+        // Focus is on the heading, which is on screen (checked above).
+        expect(_headingFocused(), isTrue);
+      });
+    }
+  }
+
+  testWidgets('Scrolling by hand releases the recruiter anchor',
+      (tester) async {
+    final late = _LateTestimonials();
+    addTearDown(late.controller.close);
+    await _pumpHome(
+      tester,
+      locale: const Locale('en'),
+      size: const Size(390, 844),
+      initialSection: HomeSection.recruiters,
+      repository: late,
+    );
+    final t = _strings(tester);
+    final heading = _inRecruiters(find.text(t.recruitersTitle));
+
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 300),
+    );
+    await _settle(tester);
+    final afterDrag = tester.getRect(heading).top;
+
+    late.controller.add([_longTestimonial('B')]);
+    await _settle(tester);
+    // Not pulled back: the content that grew above pushes the heading down.
+    expect(tester.getRect(heading).top, greaterThan(afterDrag));
+  });
 }

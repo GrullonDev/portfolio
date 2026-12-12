@@ -22,9 +22,13 @@ class CaseShot {
     required this.imagePath,
     required this.caption,
     required this.description,
+    required this.aspectRatio,
   });
 
   final String imagePath;
+
+  /// Width / height of the image file, reserved before it loads.
+  final double aspectRatio;
 
   /// Short visible caption.
   final String caption;
@@ -94,16 +98,19 @@ class FeaturedCasesSection extends StatelessWidget {
               imagePath: ImageAssets.financeDemo1,
               caption: t.caseFinanceShot1,
               description: t.caseFinanceShot1Desc,
+              aspectRatio: 786 / 1224,
             ),
             CaseShot(
               imagePath: ImageAssets.financeDemo2,
               caption: t.caseFinanceShot2,
               description: t.caseFinanceShot2Desc,
+              aspectRatio: 786 / 600,
             ),
             CaseShot(
               imagePath: ImageAssets.financeDemo3,
               caption: t.caseFinanceShot3,
               description: t.caseFinanceShot3Desc,
+              aspectRatio: 786 / 780,
             ),
           ],
           galleryLabel: t.caseFinanceGalleryLabel,
@@ -398,6 +405,7 @@ class _CaseGallery extends StatelessWidget {
                       semanticLabel: shot.description,
                       fallbackMessage: t.caseScreenshotFallback,
                       phoneFrame: false,
+                      aspectRatio: shot.aspectRatio,
                     ),
                   ],
                 ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -47,12 +49,20 @@ class _HomePageState extends State<HomePage> {
   final _catalog = CatalogController();
   final _recruitersKey = GlobalKey();
 
-  /// The recruiter section's first action, focused when the section opens.
-  final _recruitersFocus = FocusNode();
+  /// The recruiter heading, focused when the section opens.
+  final _recruitersFocus = FocusNode(debugLabel: 'recruiters heading');
+
+  /// True from opening the recruiter section until the visitor scrolls,
+  /// taps or presses a key. While true, the section is re-aligned whenever
+  /// the page's height changes (images decoding, fonts, testimonials
+  /// arriving), so a direct /#/recruiters load still ends on its heading.
+  bool _anchorRecruiters = false;
+  bool _alignScheduled = false;
 
   @override
   void initState() {
     super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
     if (widget.initialSection == HomeSection.recruiters) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _openRecruiters());
     }
@@ -61,18 +71,53 @@ class _HomePageState extends State<HomePage> {
   void _openRecruiters() {
     if (_recruitersKey.currentContext == null || !mounted) return;
 
-    // Focusing the CV action can scroll it into view, so scroll to the
-    // section's top afterwards; the heading stays visible below the app bar.
+    _anchorRecruiters = true;
+    _alignRecruiters();
+    // Focus the heading, which is on screen once aligned (an action below it
+    // may not be, at 320 px with large text). Focusing can scroll on its
+    // own, so align again after that frame.
     _recruitersFocus.requestFocus();
+    _scheduleAlign();
+  }
+
+  void _alignRecruiters() {
+    final target = _recruitersKey.currentContext;
+    if (!_anchorRecruiters || target == null || !mounted) return;
+    Scrollable.ensureVisible(target);
+  }
+
+  void _scheduleAlign() {
+    if (_alignScheduled) return;
+    _alignScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = _recruitersKey.currentContext;
-      if (target != null) Scrollable.ensureVisible(target);
+      _alignScheduled = false;
+      _alignRecruiters();
     });
+  }
+
+  void _releaseAnchor() => _anchorRecruiters = false;
+
+  bool _onKey(KeyEvent event) {
+    // Key-down only: the key-up of the key that opened the section must not
+    // cancel it.
+    if (event is KeyDownEvent) _releaseAnchor();
+    return false;
+  }
+
+  bool _onScrollNotification(Notification notification) {
+    if (notification is ScrollMetricsNotification && _anchorRecruiters) {
+      _scheduleAlign();
+    } else if (notification is UserScrollNotification &&
+        notification.direction != ScrollDirection.idle) {
+      _releaseAnchor();
+    }
+    return false;
   }
 
   void _openContact() {
     final target = _contactNameFocus.context;
     if (target == null) return;
+    _releaseAnchor();
 
     _contactNameFocus.requestFocus();
     Scrollable.ensureVisible(target, alignment: 0.1);
@@ -80,6 +125,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
     _contactNameFocus.dispose();
     _recruitersFocus.dispose();
     _catalog.dispose();
@@ -113,47 +159,54 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           const Positioned.fill(child: _SiteBackgroundWatermark()),
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: screenWidth),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: isMobile ? 24 : 64,
-                    ),
-                    child: Column(
-                      children: [
-                        HeroSection(onContact: _openContact),
-                        SizedBox(height: sectionGap),
-                        FeaturedCasesSection(catalog: _catalog),
-                        SizedBox(height: sectionGap),
-                        const ServicesPage(),
-                        SizedBox(height: sectionGap),
-                        ContactPage(nameFocus: _contactNameFocus),
-                        SizedBox(height: sectionGap),
-                        CatalogSection(controller: _catalog),
-                        SizedBox(height: sectionGap),
-                        const LabsSection(),
-                        SizedBox(height: sectionGap),
-                        TestimonialsSection(
-                          repository: widget.testimonialRepository,
+          Listener(
+            onPointerDown: (_) => _releaseAnchor(),
+            onPointerSignal: (_) => _releaseAnchor(),
+            child: NotificationListener<Notification>(
+              onNotification: _onScrollNotification,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: screenWidth),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: isMobile ? 24 : 64,
                         ),
-                        SizedBox(height: sectionGap),
-                        const AboutPage(),
-                        SizedBox(height: sectionGap),
-                        RecruitersSection(
-                          key: _recruitersKey,
-                          onContact: _openContact,
-                          firstActionFocus: _recruitersFocus,
+                        child: Column(
+                          children: [
+                            HeroSection(onContact: _openContact),
+                            SizedBox(height: sectionGap),
+                            FeaturedCasesSection(catalog: _catalog),
+                            SizedBox(height: sectionGap),
+                            const ServicesPage(),
+                            SizedBox(height: sectionGap),
+                            ContactPage(nameFocus: _contactNameFocus),
+                            SizedBox(height: sectionGap),
+                            CatalogSection(controller: _catalog),
+                            SizedBox(height: sectionGap),
+                            const LabsSection(),
+                            SizedBox(height: sectionGap),
+                            TestimonialsSection(
+                              repository: widget.testimonialRepository,
+                            ),
+                            SizedBox(height: sectionGap),
+                            const AboutPage(),
+                            SizedBox(height: sectionGap),
+                            RecruitersSection(
+                              key: _recruitersKey,
+                              onContact: _openContact,
+                              headingFocus: _recruitersFocus,
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    const Footer(),
+                  ],
                 ),
-                const Footer(),
-              ],
+              ),
             ),
           ),
         ],

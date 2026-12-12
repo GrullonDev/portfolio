@@ -12,6 +12,7 @@ class AppScreenshot extends StatefulWidget {
     required this.fallbackMessage,
     this.platform = PhonePlatform.ios,
     this.phoneFrame = true,
+    this.aspectRatio,
   });
 
   final String imagePath;
@@ -22,6 +23,10 @@ class AppScreenshot extends StatefulWidget {
   /// When false, shows the image at its own aspect ratio in a rounded card
   /// instead of inside a phone frame (for screens cropped to their content).
   final bool phoneFrame;
+
+  /// Width / height of the image when [phoneFrame] is false. Reserves the
+  /// image's space before it loads, so the page does not shift.
+  final double? aspectRatio;
 
   @override
   State<AppScreenshot> createState() => _AppScreenshotState();
@@ -50,6 +55,18 @@ class _AppScreenshotState extends State<AppScreenshot> {
   }
 
   Widget _plain() {
+    final image = Image.asset(
+      widget.imagePath,
+      width: double.infinity,
+      fit: BoxFit.fitWidth,
+      errorBuilder: (context, error, stackTrace) {
+        _markFailed();
+        final fallback = ScreenshotFallback(message: widget.fallbackMessage);
+        return widget.aspectRatio == null
+            ? SizedBox(height: 200, child: fallback)
+            : fallback;
+      },
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
@@ -57,18 +74,9 @@ class _AppScreenshotState extends State<AppScreenshot> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: Image.asset(
-          widget.imagePath,
-          width: double.infinity,
-          fit: BoxFit.fitWidth,
-          errorBuilder: (context, error, stackTrace) {
-            _markFailed();
-            return SizedBox(
-              height: 200,
-              child: ScreenshotFallback(message: widget.fallbackMessage),
-            );
-          },
-        ),
+        child: widget.aspectRatio == null
+            ? image
+            : AspectRatio(aspectRatio: widget.aspectRatio!, child: image),
       ),
     );
   }

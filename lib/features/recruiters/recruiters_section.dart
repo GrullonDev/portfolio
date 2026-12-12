@@ -21,15 +21,16 @@ class RecruitersSection extends StatelessWidget {
   const RecruitersSection({
     super.key,
     required this.onContact,
-    this.firstActionFocus,
+    this.headingFocus,
   });
 
   /// Moves to the contact form, like the hero's primary action.
   final VoidCallback onContact;
 
-  /// Focus for the first action (the CV). The page focuses it when the
-  /// section is opened from its link, so keyboard users continue from here.
-  final FocusNode? firstActionFocus;
+  /// Focus for the heading. The page focuses it when the section is opened
+  /// from its link: the heading is always on screen at that point, and the
+  /// next Tab reaches the CV action.
+  final FocusNode? headingFocus;
 
   @override
   Widget build(BuildContext context) {
@@ -58,15 +59,33 @@ class RecruitersSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  t.recruitersTitle,
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
+              Focus(
+                focusNode: headingFocus,
+                child: Builder(
+                  builder: (context) {
+                    final focused = Focus.of(context).hasFocus;
+                    return Container(
+                      // Visible outline while the heading holds focus.
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: focused ? Colors.white : Colors.transparent,
+                          width: 2,
+                        ),
+                      ),
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          t.recruitersTitle,
+                          style: const TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
               const SizedBox(height: 12),
@@ -86,6 +105,38 @@ class RecruitersSection extends StatelessWidget {
                   height: 1.5,
                   color: Color(0xFFD1D5DB),
                 ),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  FilledButton.icon(
+                    onPressed: logic.downloadCV,
+                    icon: const Icon(Icons.download, size: 18),
+                    label: Text(t.btnDownloadCV),
+                    style: withFocusRing(
+                      FilledButton.styleFrom(
+                        backgroundColor: kCtaFill,
+                        foregroundColor: Colors.white,
+                        shape: _shape,
+                        padding: _padding,
+                      ),
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => logic.launchURL(kGitHubProfileUrl),
+                    icon: const FaIcon(FontAwesomeIcons.github, size: 16),
+                    label: Text(t.recruitersGitHub),
+                    style: _outlined,
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: onContact,
+                    icon: const Icon(Icons.mail_outline, size: 18),
+                    label: Text(t.recruitersContact),
+                    style: _outlined,
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               for (final fact in facts)
@@ -118,39 +169,6 @@ class RecruitersSection extends StatelessWidget {
                     ],
                   ),
                 ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: [
-                  FilledButton.icon(
-                    focusNode: firstActionFocus,
-                    onPressed: logic.downloadCV,
-                    icon: const Icon(Icons.download, size: 18),
-                    label: Text(t.btnDownloadCV),
-                    style: withFocusRing(
-                      FilledButton.styleFrom(
-                        backgroundColor: kCtaFill,
-                        foregroundColor: Colors.white,
-                        shape: _shape,
-                        padding: _padding,
-                      ),
-                    ),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => logic.launchURL(kGitHubProfileUrl),
-                    icon: const FaIcon(FontAwesomeIcons.github, size: 16),
-                    label: Text(t.recruitersGitHub),
-                    style: _outlined,
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: onContact,
-                    icon: const Icon(Icons.mail_outline, size: 18),
-                    label: Text(t.recruitersContact),
-                    style: _outlined,
-                  ),
-                ],
-              ),
               const SizedBox(height: 24),
               const Divider(color: Colors.white12, height: 1),
               const SizedBox(height: 24),
