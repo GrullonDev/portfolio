@@ -8,6 +8,7 @@ import 'package:portafolio_app/features/cases/featured_cases_section.dart';
 import 'package:portafolio_app/features/catalog/presentation/catalog_section.dart';
 import 'package:portafolio_app/features/home_page.dart';
 import 'package:portafolio_app/features/recruiters/ai_engineering_block.dart';
+import 'package:portafolio_app/features/recruiters/engineering_decision_block.dart';
 import 'package:portafolio_app/features/recruiters/recruiters_section.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
@@ -327,7 +328,7 @@ void main() {
 
   for (final locale in _locales) {
     testWidgets(
-        'Finanzas Maestras case shows three demo screenshots and a decision '
+        'Finanzas Maestras case shows three demo screenshots '
         '(${locale.languageCode})', (tester) async {
       final logic = await _pumpHome(
         tester,
@@ -378,44 +379,56 @@ void main() {
         );
       }
 
-      expect(
-        find.descendant(
-            of: finance, matching: find.text(t.caseFinanceDecision)),
-        findsOneWidget,
-      );
-      final evidence = find.descendant(
-        of: finance,
-        matching: find.widgetWithText(OutlinedButton, t.caseDecisionEvidence),
-      );
-      expect(evidence, findsOneWidget);
-
-      // Pomodoro keeps its single screenshot and has no decision block.
+      // Pomodoro keeps its single screenshot.
       final pomodoro = find.byType(FeaturedCaseCard).last;
       expect(
         find.descendant(of: pomodoro, matching: find.byType(AppScreenshot)),
         findsOneWidget,
       );
-      expect(
-        find.descendant(of: pomodoro, matching: find.text(t.caseLabelDecision)),
-        findsNothing,
-      );
       expect(logic.urls, isEmpty);
     });
   }
 
-  test('The decision links to public tests in the case repository', () {
-    final cases = FeaturedCasesSection.casesFor(
-      lookupAppLocalizations(const Locale('en')),
-    );
-    final finance = cases.first;
-    expect(finance.decision, isNotNull);
-    expect(
-      finance.decision!.evidenceUrl,
-      startsWith('${finance.repoUrl}/blob/main/test/'),
-    );
-    expect(cases.last.decision, isNull);
-    expect(cases.last.gallery, isEmpty);
-  });
+  for (final locale in _locales) {
+    for (final size in const [Size(320, 568), Size(1440, 900)]) {
+      testWidgets(
+          'The engineering decision appears only for recruiters at '
+          '${size.width.toInt()} px (${locale.languageCode})', (tester) async {
+        final logic = await _pumpHome(
+          tester,
+          locale: locale,
+          size: size,
+          textScale: 1.3,
+        );
+        expect(tester.takeException(), isNull);
+        final t = _strings(tester);
+
+        for (final text in [
+          '${t.caseLabelDecision} · ${t.catalogNameFinanzas}',
+          t.caseFinanceDecision,
+        ]) {
+          // Once on the whole page, and inside the recruiter section.
+          expect(find.text(text), findsOneWidget, reason: text);
+          expect(_inRecruiters(find.text(text)), findsOneWidget, reason: text);
+        }
+
+        final evidence = _inRecruiters(
+          find.widgetWithText(OutlinedButton, t.caseDecisionEvidence),
+        );
+        await tester.ensureVisible(evidence);
+        await tester.pump();
+        await tester.tap(evidence);
+        await tester.pump();
+        expect(logic.urls, [kFinanceDecisionEvidenceUrl]);
+
+        final repoUrl = FeaturedCasesSection.casesFor(t).first.repoUrl;
+        expect(
+          kFinanceDecisionEvidenceUrl,
+          startsWith('$repoUrl/blob/main/test/'),
+        );
+      });
+    }
+  }
 
   testWidgets('Opening the page normally does not jump to recruiters',
       (tester) async {

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'package:portafolio_app/bloc/logic.dart';
 import 'package:portafolio_app/features/recruiters/ai_engineering_block.dart';
+import 'package:portafolio_app/features/recruiters/engineering_decision_block.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/widgets/focus_ring.dart';
 
@@ -173,6 +174,10 @@ class RecruitersSection extends StatelessWidget {
               const Divider(color: Colors.white12, height: 1),
               const SizedBox(height: 24),
               const AiEngineeringBlock(),
+              const SizedBox(height: 24),
+              const Divider(color: Colors.white12, height: 1),
+              const SizedBox(height: 24),
+              const EngineeringDecisionBlock(),
             ],
           ),
         ),

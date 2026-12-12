@@ -37,14 +37,6 @@ class CaseShot {
   final String description;
 }
 
-/// An engineering decision and a public link to the code that backs it.
-class CaseDecision {
-  const CaseDecision({required this.text, required this.evidenceUrl});
-
-  final String text;
-  final String evidenceUrl;
-}
-
 class FeaturedCase {
   const FeaturedCase({
     required this.catalogId,
@@ -57,7 +49,6 @@ class FeaturedCase {
     required this.technologies,
     this.gallery = const [],
     this.galleryLabel,
-    this.decision,
   });
 
   final CatalogId catalogId;
@@ -74,7 +65,6 @@ class FeaturedCase {
 
   /// Says what the gallery images are (for example, illustrative previews).
   final String? galleryLabel;
-  final CaseDecision? decision;
 }
 
 class FeaturedCasesSection extends StatelessWidget {
@@ -92,7 +82,13 @@ class FeaturedCasesSection extends StatelessWidget {
           result: t.caseFinanceResult,
           imagePath: ImageAssets.reports,
           repoUrl: 'https://github.com/GrullonDev/PersonalFinance',
-          technologies: const ['Flutter', 'Firebase', 'BLoC', 'Hive'],
+          technologies: const [
+            'Flutter',
+            'Firebase',
+            'BLoC',
+            'Hive',
+            'Clean Architecture',
+          ],
           gallery: [
             CaseShot(
               imagePath: ImageAssets.financeDemo1,
@@ -114,12 +110,6 @@ class FeaturedCasesSection extends StatelessWidget {
             ),
           ],
           galleryLabel: t.caseFinanceGalleryLabel,
-          decision: CaseDecision(
-            text: t.caseFinanceDecision,
-            evidenceUrl: 'https://github.com/GrullonDev/PersonalFinance/blob/'
-                'main/test/features/quick_finance/data/mappers/'
-                'legacy_transaction_mapper_test.dart',
-          ),
         ),
         FeaturedCase(
           catalogId: CatalogId.pomodoroFocus,
@@ -129,7 +119,12 @@ class FeaturedCasesSection extends StatelessWidget {
           result: t.casePomodoroResult,
           imagePath: ImageAssets.pomodoroSession,
           repoUrl: 'https://github.com/GrullonDev/pomodoro',
-          technologies: const ['Flutter', 'BLoC', 'Firebase Auth'],
+          technologies: const [
+            'Flutter',
+            'BLoC',
+            'Firebase Auth',
+            'Clean Architecture',
+          ],
         ),
       ];
 
@@ -303,22 +298,12 @@ class _CaseDetails extends StatelessWidget {
           icon: Icons.check_circle_outline,
           accent: const Color(0xFFC4B5FD),
         ),
-        if (item.decision case final decision?) ...[
-          _CaseBlock(
-            label: t.caseLabelDecision,
-            text: decision.text,
-            icon: Icons.account_tree_outlined,
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: _LinkButton(
-              icon: const FaIcon(FontAwesomeIcons.github, size: 16),
-              label: t.caseDecisionEvidence,
-              url: decision.evidenceUrl,
-            ),
-          ),
-        ],
         const SizedBox(height: 4),
+        Text(
+          t.toolsUsedLabel,
+          style: const TextStyle(fontSize: 13, color: Color(0xFFB4B4C0)),
+        ),
+        const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
