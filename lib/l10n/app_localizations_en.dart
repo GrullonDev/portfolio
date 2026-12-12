@@ -787,4 +787,91 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expIndieSummary =>
       'I built PHP web systems for administration and business management, backed by MySQL and PostgreSQL.';
+
+  @override
+  String get recruitersTitle => 'For recruiters';
+
+  @override
+  String get recruitersSupport =>
+      'Also: the APIs, dashboards and integrations behind those apps.';
+
+  @override
+  String get recruitersFactLocation => 'Based in Guatemala';
+
+  @override
+  String get recruitersFactRemote => 'Remote work';
+
+  @override
+  String get recruitersFactLanguages => 'Spanish and English';
+
+  @override
+  String get recruitersGitHub => 'GitHub profile';
+
+  @override
+  String get recruitersContact => 'Contact me';
+
+  @override
+  String get caseLabelDecision => 'Engineering decision';
+
+  @override
+  String get caseFinanceDecision =>
+      'Records saved by earlier versions of the app mix field names and types: amounts stored as text, Spanish or English type labels, numeric or text profile IDs. A tolerant mapper at the data boundary turns each record into one transaction model, so older data loads instead of failing to parse. Unit tests cover the legacy formats.';
+
+  @override
+  String get caseDecisionEvidence => 'See the mapper tests';
+
+  @override
+  String get caseFinanceShot1 => '1. Enter the expense';
+
+  @override
+  String get caseFinanceShot2 => '2. It appears in today\'s list';
+
+  @override
+  String get caseFinanceShot3 => '3. Today\'s summary adds it up';
+
+  @override
+  String get aiTitle => 'AI-assisted engineering';
+
+  @override
+  String get aiIntro =>
+      'I built this portfolio\'s redesign with AI agents under my direction, and every change went through independent review before it was published.';
+
+  @override
+  String get aiStepScope => 'I define the scope and acceptance criteria';
+
+  @override
+  String get aiStepImplement => 'Claude implements';
+
+  @override
+  String get aiStepReview => 'Codex independently reviews the exact commit';
+
+  @override
+  String get aiStepPublish => 'Publishing requires both QA approvals';
+
+  @override
+  String aiStepSemantics(int number, int total, String label) {
+    return 'Step $number of $total: $label';
+  }
+
+  @override
+  String get aiExample =>
+      'Example: the localized image fallback tests first failed in Chrome. Claude fixed the test setup, and Codex independently verified the new commit: 53 focused tests passed on the VM and 53 in Chrome.';
+
+  @override
+  String get aiEvidence => 'See the pull request on GitHub';
+
+  @override
+  String get caseFinanceGalleryLabel => 'Illustrative preview with sample data';
+
+  @override
+  String get caseFinanceShot1Desc =>
+      'Illustrative Finanzas Maestras screen with sample data: the quick entry field reads \"-35 Café #comida\", above the Expense and Income chips and the category chips.';
+
+  @override
+  String get caseFinanceShot2Desc =>
+      'Illustrative Finanzas Maestras screen with sample data: today\'s transaction list shows Café, tagged #comida, for -35,00 Q.';
+
+  @override
+  String get caseFinanceShot3Desc =>
+      'Illustrative Finanzas Maestras screen with sample data: today\'s summary shows a balance of -35,00 Q and expenses of 35,00 Q.';
 }

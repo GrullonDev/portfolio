@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +11,7 @@ import 'package:portafolio_app/features/cases/featured_cases_section.dart';
 import 'package:portafolio_app/features/catalog/presentation/catalog_section.dart';
 import 'package:portafolio_app/features/contact/contact_page.dart';
 import 'package:portafolio_app/features/projects/widgets/labs_section.dart';
+import 'package:portafolio_app/features/recruiters/recruiters_section.dart';
 import 'package:portafolio_app/features/services/page/services_page.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
 import 'package:portafolio_app/features/testimonials/testimonials_section.dart';
@@ -21,11 +24,21 @@ import 'package:portafolio_app/utils/widgets/focus_ring.dart';
 import 'package:portafolio_app/utils/widgets/footer.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
 
+/// Sections the page can open at when reached from a shareable link.
+enum HomeSection { top, recruiters }
+
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, this.testimonialRepository});
+  const HomePage({
+    super.key,
+    this.testimonialRepository,
+    this.initialSection = HomeSection.top,
+  });
 
   /// Injected in tests; defaults to Firestore inside [TestimonialsSection].
   final TestimonialRepository? testimonialRepository;
+
+  /// Set by the `/recruiters` route to open the page at that section.
+  final HomeSection initialSection;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -34,10 +47,77 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _contactNameFocus = FocusNode();
   final _catalog = CatalogController();
+  final _recruitersKey = GlobalKey();
+
+  /// The recruiter heading, focused when the section opens.
+  final _recruitersFocus = FocusNode(debugLabel: 'recruiters heading');
+
+  /// True from opening the recruiter section until the visitor scrolls,
+  /// taps or presses a key. While true, the section is re-aligned whenever
+  /// the page's height changes (images decoding, fonts, testimonials
+  /// arriving), so a direct /#/recruiters load still ends on its heading.
+  bool _anchorRecruiters = false;
+  bool _alignScheduled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+    if (widget.initialSection == HomeSection.recruiters) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openRecruiters());
+    }
+  }
+
+  void _openRecruiters() {
+    if (_recruitersKey.currentContext == null || !mounted) return;
+
+    _anchorRecruiters = true;
+    _alignRecruiters();
+    // Focus the heading, which is on screen once aligned (an action below it
+    // may not be, at 320 px with large text). Focusing can scroll on its
+    // own, so align again after that frame.
+    _recruitersFocus.requestFocus();
+    _scheduleAlign();
+  }
+
+  void _alignRecruiters() {
+    final target = _recruitersKey.currentContext;
+    if (!_anchorRecruiters || target == null || !mounted) return;
+    Scrollable.ensureVisible(target);
+  }
+
+  void _scheduleAlign() {
+    if (_alignScheduled) return;
+    _alignScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _alignScheduled = false;
+      _alignRecruiters();
+    });
+  }
+
+  void _releaseAnchor() => _anchorRecruiters = false;
+
+  bool _onKey(KeyEvent event) {
+    // Key-down only: the key-up of the key that opened the section must not
+    // cancel it.
+    if (event is KeyDownEvent) _releaseAnchor();
+    return false;
+  }
+
+  bool _onScrollNotification(Notification notification) {
+    if (notification is ScrollMetricsNotification && _anchorRecruiters) {
+      _scheduleAlign();
+    } else if (notification is UserScrollNotification &&
+        notification.direction != ScrollDirection.idle) {
+      _releaseAnchor();
+    }
+    return false;
+  }
 
   void _openContact() {
     final target = _contactNameFocus.context;
     if (target == null) return;
+    _releaseAnchor();
 
     _contactNameFocus.requestFocus();
     Scrollable.ensureVisible(target, alignment: 0.1);
@@ -45,7 +125,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
     _contactNameFocus.dispose();
+    _recruitersFocus.dispose();
     _catalog.dispose();
     super.dispose();
   }
@@ -58,7 +140,10 @@ class _HomePageState extends State<HomePage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF0B0D17),
-      appBar: CustomAppBar(onContact: _openContact),
+      appBar: CustomAppBar(
+        onContact: _openContact,
+        onRecruiters: _openRecruiters,
+      ),
       body: Stack(
         children: [
           Positioned.fill(
@@ -67,51 +152,61 @@ class _HomePageState extends State<HomePage> {
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: 0.8,
-                  colors: [
-                    Color(0xFF231C4A),
-                    Color(0xFF0B0D17),
-                  ],
+                  colors: [Color(0xFF231C4A), Color(0xFF0B0D17)],
                   stops: [0.0, 1.0],
                 ),
               ),
             ),
           ),
           const Positioned.fill(child: _SiteBackgroundWatermark()),
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: screenWidth),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: isMobile ? 24 : 64,
-                    ),
-                    child: Column(
-                      children: [
-                        HeroSection(onContact: _openContact),
-                        SizedBox(height: sectionGap),
-                        FeaturedCasesSection(catalog: _catalog),
-                        SizedBox(height: sectionGap),
-                        const ServicesPage(),
-                        SizedBox(height: sectionGap),
-                        ContactPage(nameFocus: _contactNameFocus),
-                        SizedBox(height: sectionGap),
-                        CatalogSection(controller: _catalog),
-                        SizedBox(height: sectionGap),
-                        const LabsSection(),
-                        SizedBox(height: sectionGap),
-                        TestimonialsSection(
-                          repository: widget.testimonialRepository,
+          Listener(
+            onPointerDown: (_) => _releaseAnchor(),
+            onPointerSignal: (_) => _releaseAnchor(),
+            child: NotificationListener<Notification>(
+              onNotification: _onScrollNotification,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: screenWidth),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: isMobile ? 24 : 64,
                         ),
-                        SizedBox(height: sectionGap),
-                        const AboutPage(),
-                      ],
+                        child: Column(
+                          children: [
+                            HeroSection(onContact: _openContact),
+                            SizedBox(height: sectionGap),
+                            FeaturedCasesSection(catalog: _catalog),
+                            SizedBox(height: sectionGap),
+                            const ServicesPage(),
+                            SizedBox(height: sectionGap),
+                            ContactPage(nameFocus: _contactNameFocus),
+                            SizedBox(height: sectionGap),
+                            CatalogSection(controller: _catalog),
+                            SizedBox(height: sectionGap),
+                            const LabsSection(),
+                            SizedBox(height: sectionGap),
+                            TestimonialsSection(
+                              repository: widget.testimonialRepository,
+                            ),
+                            SizedBox(height: sectionGap),
+                            const AboutPage(),
+                            SizedBox(height: sectionGap),
+                            RecruitersSection(
+                              key: _recruitersKey,
+                              onContact: _openContact,
+                              headingFocus: _recruitersFocus,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
+                    const Footer(),
+                  ],
                 ),
-                const Footer(),
-              ],
+              ),
             ),
           ),
         ],
@@ -289,8 +384,9 @@ class _HeroActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     const padding = EdgeInsets.symmetric(horizontal: 24, vertical: 16);
-    final shape =
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    );
     const textStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.bold);
 
     final primary = ElevatedButton(
