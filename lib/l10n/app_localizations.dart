@@ -1507,6 +1507,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I built PHP web systems for administration and business management, backed by MySQL and PostgreSQL.'**
   String get expIndieSummary;
+
+  /// No description provided for @recruitersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For recruiters'**
+  String get recruitersTitle;
+
+  /// No description provided for @recruitersSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Also: the APIs, dashboards and integrations behind those apps.'**
+  String get recruitersSupport;
+
+  /// No description provided for @recruitersFactLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Based in Guatemala'**
+  String get recruitersFactLocation;
+
+  /// No description provided for @recruitersFactRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote work'**
+  String get recruitersFactRemote;
+
+  /// No description provided for @recruitersFactLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish and English'**
+  String get recruitersFactLanguages;
+
+  /// No description provided for @recruitersGitHub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub profile'**
+  String get recruitersGitHub;
+
+  /// No description provided for @recruitersContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact me'**
+  String get recruitersContact;
+
+  /// No description provided for @caseLabelDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineering decision'**
+  String get caseLabelDecision;
+
+  /// No description provided for @caseFinanceDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Records saved by earlier versions of the app mix field names and types: amounts stored as text, Spanish or English type labels, numeric or text profile IDs. A tolerant mapper at the data boundary turns each record into one transaction model, so older data loads instead of failing to parse. Unit tests cover the legacy formats.'**
+  String get caseFinanceDecision;
+
+  /// No description provided for @caseDecisionEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'See the mapper tests'**
+  String get caseDecisionEvidence;
+
+  /// No description provided for @caseFinanceShot1.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Enter the expense'**
+  String get caseFinanceShot1;
+
+  /// No description provided for @caseFinanceShot2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. It appears in today\'s list'**
+  String get caseFinanceShot2;
+
+  /// No description provided for @caseFinanceShot3.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Today\'s summary adds it up'**
+  String get caseFinanceShot3;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-assisted engineering'**
+  String get aiTitle;
+
+  /// No description provided for @aiIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I built this portfolio\'s redesign with AI agents under my direction, and every change went through independent review before it was published.'**
+  String get aiIntro;
+
+  /// No description provided for @aiStepScope.
+  ///
+  /// In en, this message translates to:
+  /// **'I define the scope and acceptance criteria'**
+  String get aiStepScope;
+
+  /// No description provided for @aiStepImplement.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude implements'**
+  String get aiStepImplement;
+
+  /// No description provided for @aiStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Codex independently reviews the exact commit'**
+  String get aiStepReview;
+
+  /// No description provided for @aiStepPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing requires both QA approvals'**
+  String get aiStepPublish;
+
+  /// No description provided for @aiStepSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} of {total}: {label}'**
+  String aiStepSemantics(int number, int total, String label);
+
+  /// No description provided for @aiExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: the localized image fallback tests first failed in Chrome. Claude fixed the test setup, and Codex independently verified the new commit: 53 focused tests passed on the VM and 53 in Chrome.'**
+  String get aiExample;
+
+  /// No description provided for @aiEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'See the pull request on GitHub'**
+  String get aiEvidence;
+
+  /// No description provided for @caseFinanceGalleryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative preview with sample data'**
+  String get caseFinanceGalleryLabel;
+
+  /// No description provided for @caseFinanceShot1Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative Finanzas Maestras screen with sample data: the quick entry field reads \"-35 Café #comida\", above the Expense and Income chips and the category chips.'**
+  String get caseFinanceShot1Desc;
+
+  /// No description provided for @caseFinanceShot2Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative Finanzas Maestras screen with sample data: today\'s transaction list shows Café, tagged #comida, for -35,00 Q.'**
+  String get caseFinanceShot2Desc;
+
+  /// No description provided for @caseFinanceShot3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative Finanzas Maestras screen with sample data: today\'s summary shows a balance of -35,00 Q and expenses of 35,00 Q.'**
+  String get caseFinanceShot3Desc;
 }
 
 class _AppLocalizationsDelegate

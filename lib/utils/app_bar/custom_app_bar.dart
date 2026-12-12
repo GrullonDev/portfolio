@@ -11,13 +11,17 @@ const _kPrimary = Color(0xFF8B5CF6);
 const _kBg = Color(0xFF0F172A);
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustomAppBar({super.key, required this.onContact});
+  const CustomAppBar({super.key, required this.onContact, this.onRecruiters});
 
   final VoidCallback onContact;
 
+  /// Scrolls to the recruiter summary. Hidden when null.
+  final VoidCallback? onRecruiters;
+
   @override
   Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).width < 400;
+    final width = MediaQuery.sizeOf(context).width;
+    final compact = width < 400;
     final t = AppLocalizations.of(context);
 
     return Container(
@@ -37,23 +41,52 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 // Logo "JG" + Name
                 _LogoBrand(showName: !compact),
-                const Spacer(),
-                Row(
-                  children: [
-                    TextButton(
-                      onPressed: onContact,
-                      style:
-                          TextButton.styleFrom(foregroundColor: Colors.white),
-                      child: Text(t.navContact),
-                    ),
-                    IconButton(
-                      tooltip: 'ES / EN',
-                      onPressed: () =>
-                          context.read<LanguageProvider>().toggle(),
-                      icon: const Icon(Icons.translate, color: Colors.white),
-                    ),
-                    const ThemeSwitcher(),
-                  ],
+                // The actions take the remaining width; only the Contact
+                // label may shrink, so nothing overflows on narrow screens or
+                // with large text.
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (onRecruiters != null)
+                        width < 600
+                            ? IconButton(
+                                tooltip: t.recruitersTitle,
+                                onPressed: onRecruiters,
+                                icon: const Icon(
+                                  Icons.badge_outlined,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : TextButton(
+                                onPressed: onRecruiters,
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.white,
+                                ),
+                                child: Text(t.recruitersTitle),
+                              ),
+                      Flexible(
+                        child: TextButton(
+                          onPressed: onContact,
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white,
+                          ),
+                          child: Text(
+                            t.navContact,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'ES / EN',
+                        onPressed: () =>
+                            context.read<LanguageProvider>().toggle(),
+                        icon: const Icon(Icons.translate, color: Colors.white),
+                      ),
+                      const ThemeSwitcher(),
+                    ],
+                  ),
                 ),
               ],
             ),

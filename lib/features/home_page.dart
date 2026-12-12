@@ -9,6 +9,7 @@ import 'package:portafolio_app/features/cases/featured_cases_section.dart';
 import 'package:portafolio_app/features/catalog/presentation/catalog_section.dart';
 import 'package:portafolio_app/features/contact/contact_page.dart';
 import 'package:portafolio_app/features/projects/widgets/labs_section.dart';
+import 'package:portafolio_app/features/recruiters/recruiters_section.dart';
 import 'package:portafolio_app/features/services/page/services_page.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
 import 'package:portafolio_app/features/testimonials/testimonials_section.dart';
@@ -21,11 +22,21 @@ import 'package:portafolio_app/utils/widgets/focus_ring.dart';
 import 'package:portafolio_app/utils/widgets/footer.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
 
+/// Sections the page can open at when reached from a shareable link.
+enum HomeSection { top, recruiters }
+
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, this.testimonialRepository});
+  const HomePage({
+    super.key,
+    this.testimonialRepository,
+    this.initialSection = HomeSection.top,
+  });
 
   /// Injected in tests; defaults to Firestore inside [TestimonialsSection].
   final TestimonialRepository? testimonialRepository;
+
+  /// Set by the `/recruiters` route to open the page at that section.
+  final HomeSection initialSection;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -34,6 +45,30 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _contactNameFocus = FocusNode();
   final _catalog = CatalogController();
+  final _recruitersKey = GlobalKey();
+
+  /// The recruiter section's first action, focused when the section opens.
+  final _recruitersFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialSection == HomeSection.recruiters) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openRecruiters());
+    }
+  }
+
+  void _openRecruiters() {
+    if (_recruitersKey.currentContext == null || !mounted) return;
+
+    // Focusing the CV action can scroll it into view, so scroll to the
+    // section's top afterwards; the heading stays visible below the app bar.
+    _recruitersFocus.requestFocus();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _recruitersKey.currentContext;
+      if (target != null) Scrollable.ensureVisible(target);
+    });
+  }
 
   void _openContact() {
     final target = _contactNameFocus.context;
@@ -46,6 +81,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void dispose() {
     _contactNameFocus.dispose();
+    _recruitersFocus.dispose();
     _catalog.dispose();
     super.dispose();
   }
@@ -58,7 +94,10 @@ class _HomePageState extends State<HomePage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF0B0D17),
-      appBar: CustomAppBar(onContact: _openContact),
+      appBar: CustomAppBar(
+        onContact: _openContact,
+        onRecruiters: _openRecruiters,
+      ),
       body: Stack(
         children: [
           Positioned.fill(
@@ -67,10 +106,7 @@ class _HomePageState extends State<HomePage> {
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: 0.8,
-                  colors: [
-                    Color(0xFF231C4A),
-                    Color(0xFF0B0D17),
-                  ],
+                  colors: [Color(0xFF231C4A), Color(0xFF0B0D17)],
                   stops: [0.0, 1.0],
                 ),
               ),
@@ -106,6 +142,12 @@ class _HomePageState extends State<HomePage> {
                         ),
                         SizedBox(height: sectionGap),
                         const AboutPage(),
+                        SizedBox(height: sectionGap),
+                        RecruitersSection(
+                          key: _recruitersKey,
+                          onContact: _openContact,
+                          firstActionFocus: _recruitersFocus,
+                        ),
                       ],
                     ),
                   ),
@@ -289,8 +331,9 @@ class _HeroActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     const padding = EdgeInsets.symmetric(horizontal: 24, vertical: 16);
-    final shape =
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    );
     const textStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.bold);
 
     final primary = ElevatedButton(

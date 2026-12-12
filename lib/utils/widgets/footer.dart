@@ -102,12 +102,15 @@ class _FooterLeft extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            const Text(
-              'GrullonDev',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 24,
+            const Flexible(
+              child: Text(
+                'GrullonDev',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 24,
+                ),
               ),
             ),
           ],
