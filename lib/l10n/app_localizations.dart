@@ -245,7 +245,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBio.
   ///
   /// In en, this message translates to:
-  /// **'I build iOS and Android apps, mostly with Flutter, plus the APIs, dashboards and integrations they depend on. I have been building software since 2020.'**
+  /// **'I build iPhone and Android apps that help businesses work better and serve their customers. I have been building software since 2020.'**
   String get aboutBio;
 
   /// No description provided for @tech.
@@ -965,7 +965,7 @@ abstract class AppLocalizations {
   /// No description provided for @labsFeatureResponsive.
   ///
   /// In en, this message translates to:
-  /// **'Responsive design'**
+  /// **'Adapts to phones and computers'**
   String get labsFeatureResponsive;
 
   /// No description provided for @labsFeatureSections.
@@ -977,7 +977,7 @@ abstract class AppLocalizations {
   /// No description provided for @labsFeatureSeo.
   ///
   /// In en, this message translates to:
-  /// **'Fast loading & basic SEO'**
+  /// **'Fast loading and basic setup for Google search'**
   String get labsFeatureSeo;
 
   /// No description provided for @labsFeaturePrice.
@@ -1079,13 +1079,13 @@ abstract class AppLocalizations {
   /// No description provided for @heroHeadline.
   ///
   /// In en, this message translates to:
-  /// **'I build iOS and Android apps, and the APIs, dashboards and integrations behind them.'**
+  /// **'I build iPhone and Android apps that make running your business easier.'**
   String get heroHeadline;
 
   /// No description provided for @heroSupport.
   ///
   /// In en, this message translates to:
-  /// **'I start with the app your customers or team use, then connect it to your data, hardware and internal tools.'**
+  /// **'Tell me what you need and I\'ll work with you from the idea until your app is published. I can also connect it to what your business already uses.'**
   String get heroSupport;
 
   /// No description provided for @heroScreenshotCaption.
@@ -1163,7 +1163,7 @@ abstract class AppLocalizations {
   /// No description provided for @caseFinanceContribution.
   ///
   /// In en, this message translates to:
-  /// **'Designed and built the Flutter app: sign-in with Firebase, income and expense tracking, budgets, debts, reports with charts, notifications and a biometric lock, organized by feature with Clean Architecture and BLoC.'**
+  /// **'Designed and built the whole app: sign-in, income and expense tracking, budgets, debts, reports with charts, notifications and a biometric lock (fingerprint or face).'**
   String get caseFinanceContribution;
 
   /// No description provided for @caseFinanceResult.
@@ -1181,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @casePomodoroContribution.
   ///
   /// In en, this message translates to:
-  /// **'Designed and built the Flutter app: configurable work and break timer, tasks linked to focus sessions, local session history, a persistent timer notification and a biometric lock, using BLoC and Clean Architecture.'**
+  /// **'Designed and built the whole app: a work and break timer you can adjust, tasks linked to each focus session, history saved on the phone, a timer that stays visible in the notifications and a biometric lock (fingerprint or face).'**
   String get casePomodoroContribution;
 
   /// No description provided for @casePomodoroResult.
@@ -1199,19 +1199,19 @@ abstract class AppLocalizations {
   /// No description provided for @serviceLaunchBullet1.
   ///
   /// In en, this message translates to:
-  /// **'iOS and Android apps from one Flutter codebase, with native Kotlin or SwiftUI where it is needed'**
+  /// **'Your app for iPhone and Android, built as a single project'**
   String get serviceLaunchBullet1;
 
   /// No description provided for @serviceLaunchBullet2.
   ///
   /// In en, this message translates to:
-  /// **'Sign-in, data and notifications with Firebase or your own backend'**
+  /// **'User accounts, data in the cloud or on your own servers, and notifications'**
   String get serviceLaunchBullet2;
 
   /// No description provided for @serviceLaunchBullet3.
   ///
   /// In en, this message translates to:
-  /// **'Test builds for your team through TestFlight and Google Play testing'**
+  /// **'Test versions so your team can try it before launch'**
   String get serviceLaunchBullet3;
 
   /// No description provided for @serviceLaunchBullet4.
@@ -1235,19 +1235,19 @@ abstract class AppLocalizations {
   /// No description provided for @serviceImproveBullet2.
   ///
   /// In en, this message translates to:
-  /// **'UI/UX and accessibility review and fixes'**
+  /// **'A clearer, easier-to-use design, including for people with disabilities'**
   String get serviceImproveBullet2;
 
   /// No description provided for @serviceImproveBullet3.
   ///
   /// In en, this message translates to:
-  /// **'Refactors, migrations and Flutter upgrades'**
+  /// **'Modernizing older apps so they work on current phones'**
   String get serviceImproveBullet3;
 
   /// No description provided for @serviceImproveBullet4.
   ///
   /// In en, this message translates to:
-  /// **'Automated tests and ongoing maintenance'**
+  /// **'Automated checks to catch errors before release, and ongoing maintenance'**
   String get serviceImproveBullet4;
 
   /// No description provided for @serviceCustomTitle.
@@ -1259,26 +1259,32 @@ abstract class AppLocalizations {
   /// No description provided for @serviceCustomBullet1.
   ///
   /// In en, this message translates to:
-  /// **'REST and GraphQL APIs with Node.js and NestJS'**
+  /// **'Connecting your app, website and systems so they share the same information'**
   String get serviceCustomBullet1;
 
   /// No description provided for @serviceCustomBullet2.
   ///
   /// In en, this message translates to:
-  /// **'Admin dashboards and internal web tools'**
+  /// **'Dashboards to view and manage your business from the browser'**
   String get serviceCustomBullet2;
 
   /// No description provided for @serviceCustomBullet3.
   ///
   /// In en, this message translates to:
-  /// **'Hardware integrations such as thermal printers (ESC/POS)'**
+  /// **'Connecting equipment, such as thermal receipt printers'**
   String get serviceCustomBullet3;
 
   /// No description provided for @serviceCustomBullet4.
   ///
   /// In en, this message translates to:
-  /// **'Automating manual processes and connecting existing systems'**
+  /// **'Automating manual, repetitive tasks'**
   String get serviceCustomBullet4;
+
+  /// No description provided for @toolsUsedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools I use'**
+  String get toolsUsedLabel;
 
   /// No description provided for @serviceTechTesting.
   ///
@@ -1493,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @expTropigasSummary.
   ///
   /// In en, this message translates to:
-  /// **'I build and maintain the company\'s mobile apps for operations and sales, including thermal-printer support and the backend services behind them.'**
+  /// **'I build and maintain the company\'s mobile apps for operations and sales, including thermal-printer support and the systems behind them.'**
   String get expTropigasSummary;
 
   /// No description provided for @expFreelanceSummary.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:portafolio_app/features/services/widgets/tech.dart';
+import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
 
 class ServiceCategoryCard extends StatelessWidget {
@@ -72,7 +73,13 @@ class ServiceCategoryCard extends StatelessWidget {
                       ],
                     ),
                   )),
-              const SizedBox(height: 12),
+              const SizedBox(height: 20),
+              Text(
+                AppLocalizations.of(context).toolsUsedLabel,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13, color: Color(0xFFB4B4C0)),
+              ),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,

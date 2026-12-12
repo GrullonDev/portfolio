@@ -91,7 +91,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBio =>
-      'I build iOS and Android apps, mostly with Flutter, plus the APIs, dashboards and integrations they depend on. I have been building software since 2020.';
+      'I build iPhone and Android apps that help businesses work better and serve their customers. I have been building software since 2020.';
 
   @override
   String get tech => 'Technologies';
@@ -477,13 +477,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Need a website for your business? Professional web development at a fixed price from Q500, delivered fast.';
 
   @override
-  String get labsFeatureResponsive => 'Responsive design';
+  String get labsFeatureResponsive => 'Adapts to phones and computers';
 
   @override
   String get labsFeatureSections => 'Up to 3 sections';
 
   @override
-  String get labsFeatureSeo => 'Fast loading & basic SEO';
+  String get labsFeatureSeo => 'Fast loading and basic setup for Google search';
 
   @override
   String get labsFeaturePrice => 'Fixed price, no surprises';
@@ -538,11 +538,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heroHeadline =>
-      'I build iOS and Android apps, and the APIs, dashboards and integrations behind them.';
+      'I build iPhone and Android apps that make running your business easier.';
 
   @override
   String get heroSupport =>
-      'I start with the app your customers or team use, then connect it to your data, hardware and internal tools.';
+      'Tell me what you need and I\'ll work with you from the idea until your app is published. I can also connect it to what your business already uses.';
 
   @override
   String get heroScreenshotCaption => 'Finanzas Maestras · demo data';
@@ -588,7 +588,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseFinanceContribution =>
-      'Designed and built the Flutter app: sign-in with Firebase, income and expense tracking, budgets, debts, reports with charts, notifications and a biometric lock, organized by feature with Clean Architecture and BLoC.';
+      'Designed and built the whole app: sign-in, income and expense tracking, budgets, debts, reports with charts, notifications and a biometric lock (fingerprint or face).';
 
   @override
   String get caseFinanceResult =>
@@ -600,7 +600,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get casePomodoroContribution =>
-      'Designed and built the Flutter app: configurable work and break timer, tasks linked to focus sessions, local session history, a persistent timer notification and a biometric lock, using BLoC and Clean Architecture.';
+      'Designed and built the whole app: a work and break timer you can adjust, tasks linked to each focus session, history saved on the phone, a timer that stays visible in the notifications and a biometric lock (fingerprint or face).';
 
   @override
   String get casePomodoroResult => 'You can review the full source on GitHub.';
@@ -610,15 +610,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceLaunchBullet1 =>
-      'iOS and Android apps from one Flutter codebase, with native Kotlin or SwiftUI where it is needed';
+      'Your app for iPhone and Android, built as a single project';
 
   @override
   String get serviceLaunchBullet2 =>
-      'Sign-in, data and notifications with Firebase or your own backend';
+      'User accounts, data in the cloud or on your own servers, and notifications';
 
   @override
   String get serviceLaunchBullet3 =>
-      'Test builds for your team through TestFlight and Google Play testing';
+      'Test versions so your team can try it before launch';
 
   @override
   String get serviceLaunchBullet4 =>
@@ -633,32 +633,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceImproveBullet2 =>
-      'UI/UX and accessibility review and fixes';
+      'A clearer, easier-to-use design, including for people with disabilities';
 
   @override
   String get serviceImproveBullet3 =>
-      'Refactors, migrations and Flutter upgrades';
+      'Modernizing older apps so they work on current phones';
 
   @override
-  String get serviceImproveBullet4 => 'Automated tests and ongoing maintenance';
+  String get serviceImproveBullet4 =>
+      'Automated checks to catch errors before release, and ongoing maintenance';
 
   @override
   String get serviceCustomTitle => 'Build custom software';
 
   @override
   String get serviceCustomBullet1 =>
-      'REST and GraphQL APIs with Node.js and NestJS';
+      'Connecting your app, website and systems so they share the same information';
 
   @override
-  String get serviceCustomBullet2 => 'Admin dashboards and internal web tools';
+  String get serviceCustomBullet2 =>
+      'Dashboards to view and manage your business from the browser';
 
   @override
   String get serviceCustomBullet3 =>
-      'Hardware integrations such as thermal printers (ESC/POS)';
+      'Connecting equipment, such as thermal receipt printers';
 
   @override
-  String get serviceCustomBullet4 =>
-      'Automating manual processes and connecting existing systems';
+  String get serviceCustomBullet4 => 'Automating manual, repetitive tasks';
+
+  @override
+  String get toolsUsedLabel => 'Tools I use';
 
   @override
   String get serviceTechTesting => 'Testing';
@@ -778,7 +782,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expTropigasSummary =>
-      'I build and maintain the company\'s mobile apps for operations and sales, including thermal-printer support and the backend services behind them.';
+      'I build and maintain the company\'s mobile apps for operations and sales, including thermal-printer support and the systems behind them.';
 
   @override
   String get expFreelanceSummary =>

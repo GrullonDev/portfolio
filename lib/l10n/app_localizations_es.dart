@@ -91,7 +91,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutBio =>
-      'Creo apps para iOS y Android, sobre todo con Flutter, y también las APIs, paneles e integraciones de las que dependen. Desarrollo software desde 2020.';
+      'Creo apps para iPhone y Android que ayudan a los negocios a trabajar mejor y atender a sus clientes. Desarrollo software desde 2020.';
 
   @override
   String get tech => 'Tecnologías';
@@ -481,13 +481,13 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Necesitas una página web para tu negocio? Desarrollo web profesional a precio fijo desde Q500, lista en poco tiempo.';
 
   @override
-  String get labsFeatureResponsive => 'Diseño responsive';
+  String get labsFeatureResponsive => 'Se adapta a celular y computadora';
 
   @override
   String get labsFeatureSections => 'Hasta 3 secciones';
 
   @override
-  String get labsFeatureSeo => 'Carga rápida y SEO básico';
+  String get labsFeatureSeo => 'Carga rápida y preparación básica para Google';
 
   @override
   String get labsFeaturePrice => 'Precio fijo, sin sorpresas';
@@ -542,11 +542,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get heroHeadline =>
-      'Desarrollo apps para iOS y Android, y también las APIs, paneles e integraciones que las hacen funcionar.';
+      'Creo apps para iPhone y Android que hacen más fácil el día a día de tu negocio.';
 
   @override
   String get heroSupport =>
-      'Empiezo por la app que usan tus clientes o tu equipo y la conecto con tus datos, hardware y herramientas internas.';
+      'Cuéntame qué necesitas y te acompaño desde la idea hasta que tu app esté publicada. También puedo conectarla con lo que ya usas en tu negocio.';
 
   @override
   String get heroScreenshotCaption =>
@@ -593,7 +593,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get caseFinanceContribution =>
-      'Diseñé y construí la app en Flutter: inicio de sesión con Firebase, registro de ingresos y gastos, presupuestos, deudas, reportes con gráficas, notificaciones y bloqueo biométrico, organizada por features con Clean Architecture y BLoC.';
+      'Diseñé y construí la app completa: inicio de sesión, registro de ingresos y gastos, presupuestos, deudas, reportes con gráficas, notificaciones y bloqueo biométrico (huella o rostro).';
 
   @override
   String get caseFinanceResult =>
@@ -605,7 +605,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get casePomodoroContribution =>
-      'Diseñé y construí la app en Flutter: temporizador configurable de trabajo y descanso, tareas vinculadas a sesiones de enfoque, historial local de sesiones, notificación persistente del temporizador y bloqueo biométrico, con BLoC y Clean Architecture.';
+      'Diseñé y construí la app completa: temporizador de trabajo y descanso que ajustas a tu ritmo, tareas vinculadas a cada sesión de enfoque, historial guardado en el teléfono, temporizador siempre visible en las notificaciones y bloqueo biométrico (huella o rostro).';
 
   @override
   String get casePomodoroResult => 'Puedes revisar todo el código en GitHub.';
@@ -615,15 +615,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get serviceLaunchBullet1 =>
-      'Apps para iOS y Android desde un solo código en Flutter, con Kotlin o SwiftUI nativo donde haga falta';
+      'Tu app para iPhone y Android, creada como un solo proyecto';
 
   @override
   String get serviceLaunchBullet2 =>
-      'Inicio de sesión, datos y notificaciones con Firebase o tu propio backend';
+      'Cuentas de usuario, datos en la nube o en tus propios servidores, y notificaciones';
 
   @override
   String get serviceLaunchBullet3 =>
-      'Versiones de prueba para tu equipo con TestFlight y Google Play';
+      'Versiones de prueba para que tu equipo la use antes del lanzamiento';
 
   @override
   String get serviceLaunchBullet4 => 'Publicación en App Store y Google Play';
@@ -637,33 +637,37 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get serviceImproveBullet2 =>
-      'Revisión y mejoras de UI/UX y accesibilidad';
+      'Un diseño más claro y fácil de usar, también para personas con discapacidad';
 
   @override
   String get serviceImproveBullet3 =>
-      'Refactorizaciones, migraciones y actualizaciones de Flutter';
+      'Modernizar apps antiguas para que funcionen en teléfonos actuales';
 
   @override
   String get serviceImproveBullet4 =>
-      'Pruebas automatizadas y mantenimiento continuo';
+      'Pruebas automáticas para detectar errores antes de publicar, y mantenimiento continuo';
 
   @override
   String get serviceCustomTitle => 'Software a la medida';
 
   @override
-  String get serviceCustomBullet1 => 'APIs REST y GraphQL con Node.js y NestJS';
+  String get serviceCustomBullet1 =>
+      'Conectar tu app, tu sitio web y tus sistemas para que compartan la misma información';
 
   @override
   String get serviceCustomBullet2 =>
-      'Paneles administrativos y herramientas web internas';
+      'Paneles para ver y administrar tu negocio desde el navegador';
 
   @override
   String get serviceCustomBullet3 =>
-      'Integraciones con hardware, como impresoras térmicas (ESC/POS)';
+      'Conexión con equipos, como impresoras térmicas de recibos';
 
   @override
   String get serviceCustomBullet4 =>
-      'Automatización de procesos manuales e integración con sistemas existentes';
+      'Automatizar tareas manuales y repetitivas';
+
+  @override
+  String get toolsUsedLabel => 'Herramientas que uso';
 
   @override
   String get serviceTechTesting => 'Pruebas';
@@ -783,7 +787,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get expTropigasSummary =>
-      'Desarrollo y mantengo las apps móviles de la empresa para operación y ventas, incluida la impresión térmica y los servicios backend que las respaldan.';
+      'Desarrollo y mantengo las apps móviles de la empresa para operación y ventas, incluida la impresión térmica y los sistemas que las respaldan.';
 
   @override
   String get expFreelanceSummary =>

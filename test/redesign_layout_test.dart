@@ -8,6 +8,7 @@ import 'package:portafolio_app/features/catalog/presentation/catalog_section.dar
 import 'package:portafolio_app/features/home_page.dart';
 import 'package:portafolio_app/features/projects/widgets/labs_section.dart';
 import 'package:portafolio_app/features/services/page/services_page.dart';
+import 'package:portafolio_app/features/services/widgets/tech.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
@@ -340,6 +341,54 @@ void main() {
       );
     }
   });
+
+  for (final locale in _locales) {
+    testWidgets(
+        'Client-facing sections avoid developer jargon '
+        '(${locale.languageCode})', (tester) async {
+      await _pumpHome(tester, locale: locale, size: const Size(1440, 900));
+      final t = _strings(tester, HomePage);
+      final jargon = RegExp(
+        r'\b(APIs?|REST|GraphQL|backend|SDK|UI/UX|SEO|responsive|'
+        r'refactor\w*|BLoC|Clean Architecture|ESC/POS|NestJS|Node\.js)\b',
+        caseSensitive: false,
+      );
+
+      // Tool names may appear only as chips, under the "Tools I use" label.
+      final cases = FeaturedCasesSection.casesFor(t);
+      final toolNames = {
+        for (final item in cases) ...item.technologies,
+        for (final chip in tester.widgetList<TechChip>(find.byType(TechChip)))
+          chip.label,
+      };
+      // The engineering decision is written for technical readers.
+      final technical = {
+        ...toolNames,
+        for (final item in cases) item.decision?.text,
+      };
+
+      for (final section in [
+        HeroSection,
+        FeaturedCasesSection,
+        ServicesPage,
+        LabsSection
+      ]) {
+        final texts = tester.widgetList<Text>(
+          find.descendant(
+              of: find.byType(section), matching: find.byType(Text)),
+        );
+        expect(texts, isNotEmpty, reason: '$section');
+        for (final text in texts) {
+          final value = text.data ?? text.textSpan?.toPlainText() ?? '';
+          if (technical.contains(value)) continue;
+          expect(jargon.hasMatch(value), isFalse, reason: '$section: $value');
+        }
+      }
+      expect(jargon.hasMatch(t.aboutBio), isFalse, reason: t.aboutBio);
+      // Three service cards and two cases.
+      expect(find.text(t.toolsUsedLabel), findsNWidgets(5));
+    });
+  }
 
   for (final locale in _locales) {
     testWidgets(

@@ -92,7 +92,13 @@ class FeaturedCasesSection extends StatelessWidget {
           result: t.caseFinanceResult,
           imagePath: ImageAssets.reports,
           repoUrl: 'https://github.com/GrullonDev/PersonalFinance',
-          technologies: const ['Flutter', 'Firebase', 'BLoC', 'Hive'],
+          technologies: const [
+            'Flutter',
+            'Firebase',
+            'BLoC',
+            'Hive',
+            'Clean Architecture',
+          ],
           gallery: [
             CaseShot(
               imagePath: ImageAssets.financeDemo1,
@@ -129,7 +135,12 @@ class FeaturedCasesSection extends StatelessWidget {
           result: t.casePomodoroResult,
           imagePath: ImageAssets.pomodoroSession,
           repoUrl: 'https://github.com/GrullonDev/pomodoro',
-          technologies: const ['Flutter', 'BLoC', 'Firebase Auth'],
+          technologies: const [
+            'Flutter',
+            'BLoC',
+            'Firebase Auth',
+            'Clean Architecture',
+          ],
         ),
       ];
 
@@ -319,6 +330,11 @@ class _CaseDetails extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 4),
+        Text(
+          t.toolsUsedLabel,
+          style: const TextStyle(fontSize: 13, color: Color(0xFFB4B4C0)),
+        ),
+        const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
