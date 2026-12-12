@@ -58,6 +58,14 @@ class ImageAssets {
   static const String profileFinance =
       'assets/images/projects/personal_finance/profile.webp';
 
+  // Finanzas Maestras demo-data screenshots shown in the featured case.
+  static const String financeDemo1 =
+      'assets/images/projects/personal_finance/demo_1.webp';
+  static const String financeDemo2 =
+      'assets/images/projects/personal_finance/demo_2.webp';
+  static const String financeDemo3 =
+      'assets/images/projects/personal_finance/demo_3.webp';
+
   // EduPlay (under projects/eduplay)
   static const String menu = 'assets/images/projects/eduplay/menu_web.webp';
 

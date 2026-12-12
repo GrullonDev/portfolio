@@ -16,6 +16,31 @@ import 'package:portafolio_app/utils/widgets/section_header.dart';
 /// Content for one featured case. Every claim here must be checkable from the
 /// linked public repository. The name and how to try the app come from the
 /// catalog entry, so the case and its product card cannot disagree.
+/// One screenshot of a case, captured with demo data.
+class CaseShot {
+  const CaseShot({
+    required this.imagePath,
+    required this.caption,
+    required this.description,
+  });
+
+  final String imagePath;
+
+  /// Short visible caption.
+  final String caption;
+
+  /// Full accessible description of what the image shows.
+  final String description;
+}
+
+/// An engineering decision and a public link to the code that backs it.
+class CaseDecision {
+  const CaseDecision({required this.text, required this.evidenceUrl});
+
+  final String text;
+  final String evidenceUrl;
+}
+
 class FeaturedCase {
   const FeaturedCase({
     required this.catalogId,
@@ -26,6 +51,9 @@ class FeaturedCase {
     required this.imagePath,
     required this.repoUrl,
     required this.technologies,
+    this.gallery = const [],
+    this.galleryLabel,
+    this.decision,
   });
 
   final CatalogId catalogId;
@@ -36,6 +64,13 @@ class FeaturedCase {
   final String imagePath;
   final String repoUrl;
   final List<String> technologies;
+
+  /// When not empty, replaces [imagePath] with a row of demo screenshots.
+  final List<CaseShot> gallery;
+
+  /// Says what the gallery images are (for example, illustrative previews).
+  final String? galleryLabel;
+  final CaseDecision? decision;
 }
 
 class FeaturedCasesSection extends StatelessWidget {
@@ -54,6 +89,30 @@ class FeaturedCasesSection extends StatelessWidget {
           imagePath: ImageAssets.reports,
           repoUrl: 'https://github.com/GrullonDev/PersonalFinance',
           technologies: const ['Flutter', 'Firebase', 'BLoC', 'Hive'],
+          gallery: [
+            CaseShot(
+              imagePath: ImageAssets.financeDemo1,
+              caption: t.caseFinanceShot1,
+              description: t.caseFinanceShot1Desc,
+            ),
+            CaseShot(
+              imagePath: ImageAssets.financeDemo2,
+              caption: t.caseFinanceShot2,
+              description: t.caseFinanceShot2Desc,
+            ),
+            CaseShot(
+              imagePath: ImageAssets.financeDemo3,
+              caption: t.caseFinanceShot3,
+              description: t.caseFinanceShot3Desc,
+            ),
+          ],
+          galleryLabel: t.caseFinanceGalleryLabel,
+          decision: CaseDecision(
+            text: t.caseFinanceDecision,
+            evidenceUrl: 'https://github.com/GrullonDev/PersonalFinance/blob/'
+                'main/test/features/quick_finance/data/mappers/'
+                'legacy_transaction_mapper_test.dart',
+          ),
         ),
         FeaturedCase(
           catalogId: CatalogId.pomodoroFocus,
@@ -115,6 +174,47 @@ class FeaturedCaseCard extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final wide = constraints.maxWidth >= 640;
+          final details = _CaseDetails(item: item, catalog: catalog);
+
+          if (item.gallery.isNotEmpty) {
+            return Padding(
+              padding: EdgeInsets.all(wide ? 32 : 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  details,
+                  const SizedBox(height: 24),
+                  if (item.galleryLabel case final label?) ...[
+                    Row(
+                      children: [
+                        const ExcludeSemantics(
+                          child: Icon(
+                            Icons.photo_library_outlined,
+                            size: 16,
+                            color: Color(0xFFC4B5FD),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            label,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFFC4B5FD),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  _CaseGallery(shots: item.gallery),
+                ],
+              ),
+            );
+          }
+
           final screenshot = SizedBox(
             width: wide ? 200 : 150,
             child: AppScreenshot(
@@ -123,7 +223,6 @@ class FeaturedCaseCard extends StatelessWidget {
               fallbackMessage: t.caseScreenshotFallback,
             ),
           );
-          final details = _CaseDetails(item: item, catalog: catalog);
 
           if (wide) {
             return Padding(
@@ -197,13 +296,26 @@ class _CaseDetails extends StatelessWidget {
           icon: Icons.check_circle_outline,
           accent: const Color(0xFFC4B5FD),
         ),
+        if (item.decision case final decision?) ...[
+          _CaseBlock(
+            label: t.caseLabelDecision,
+            text: decision.text,
+            icon: Icons.account_tree_outlined,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: _LinkButton(
+              icon: const FaIcon(FontAwesomeIcons.github, size: 16),
+              label: t.caseDecisionEvidence,
+              url: decision.evidenceUrl,
+            ),
+          ),
+        ],
         const SizedBox(height: 4),
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: [
-            for (final tech in item.technologies) _TechTag(tech),
-          ],
+          children: [for (final tech in item.technologies) _TechTag(tech)],
         ),
         const SizedBox(height: 16),
         _CaseBlock(label: t.caseAccessLabel, text: access),
@@ -238,6 +350,61 @@ class _CaseDetails extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Demo screens of one case, cropped to their content: one per row on
+/// phones so the text inside stays readable, three across on wide layouts.
+class _CaseGallery extends StatelessWidget {
+  const _CaseGallery({required this.shots});
+
+  final List<CaseShot> shots;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = 20.0;
+        final columns = constraints.maxWidth >= 600 ? 3 : 1;
+        final width = columns == 1
+            ? constraints.maxWidth.clamp(0.0, 360.0)
+            : (constraints.maxWidth - gap * (columns - 1)) / columns;
+
+        return Wrap(
+          spacing: gap,
+          runSpacing: 24,
+          children: [
+            for (final shot in shots)
+              SizedBox(
+                width: width,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      shot.caption,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.4,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    AppScreenshot(
+                      imagePath: shot.imagePath,
+                      semanticLabel: shot.description,
+                      fallbackMessage: t.caseScreenshotFallback,
+                      phoneFrame: false,
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -344,9 +511,7 @@ class _LinkButton extends StatelessWidget {
       style: withFocusRing(
         OutlinedButton.styleFrom(
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         ),
         idle: const BorderSide(color: Colors.white24),
