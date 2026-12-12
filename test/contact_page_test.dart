@@ -3,12 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portafolio_app/bloc/logic.dart';
 import 'package:portafolio_app/features/about_me/page/about_page.dart';
-import 'package:portafolio_app/features/about_me/widgets/certifications_section.dart';
-import 'package:portafolio_app/features/about_me/widgets/experience_timeline.dart';
 import 'package:portafolio_app/features/contact/contact_page.dart';
-import 'package:portafolio_app/features/projects/widgets/enterprise_project_card.dart';
 import 'package:portafolio_app/features/projects/widgets/featured_labs_card.dart';
-import 'package:portafolio_app/features/projects/widgets/success_case_card.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial.dart';
 import 'package:portafolio_app/features/testimonials/domain/testimonial_repository.dart';
 import 'package:portafolio_app/features/testimonials/testimonials_section.dart';
@@ -63,9 +59,7 @@ void main() {
                   ),
                   child: const SingleChildScrollView(
                     padding: EdgeInsets.symmetric(horizontal: 40),
-                    child: Column(
-                      children: [ExperienceTimeline(), CertificationsSection()],
-                    ),
+                    child: AboutPage(),
                   ),
                 ),
               ),
@@ -75,18 +69,22 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        final timeline = find.byType(ExperienceTimeline);
-        final strings = AppLocalizations.of(tester.element(timeline));
-        final title = tester.getRect(find.text(strings.expTropigasRole).first);
-        final badge = tester.getRect(find.text(strings.expTropigasBadge).first);
-        final certification = tester.getRect(find.text('Certificaciones'));
-        for (final bounds in [title, badge, certification]) {
+        final strings =
+            AppLocalizations.of(tester.element(find.byType(AboutPage)));
+        final title = tester.getRect(find.text(strings.expTropigasRole));
+        final meta = tester.getRect(
+          find.text(
+            '${strings.expTropigasCompany} · ${strings.expTropigasPeriod}',
+          ),
+        );
+        final stack = tester.getRect(
+          find.textContaining(strings.aboutStackBackend),
+        );
+        for (final bounds in [title, meta, stack]) {
           expect(bounds.left, greaterThanOrEqualTo(40));
           expect(bounds.right, lessThanOrEqualTo(width - 40));
         }
-        if (width <= 390) {
-          expect(badge.top, greaterThanOrEqualTo(title.bottom));
-        }
+        expect(meta.top, greaterThanOrEqualTo(title.bottom));
       });
     }
   }
@@ -112,31 +110,8 @@ void main() {
                   textScaler: const TextScaler.linear(1.3),
                 ),
                 child: const SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20),
-                        child: AboutPage(),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 40),
-                        child: Column(
-                          children: [
-                            FeaturedLabsCard(),
-                            SuccessCaseCard(),
-                            EnterpriseProjectCard(
-                              title: 'Sistema de Gestión Parroquial',
-                              subtitle: 'Plataforma web integral',
-                              contribution: '',
-                              result: '',
-                              technologies: [],
-                              trailingIcon: Icon(Icons.business),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 40),
+                  child: FeaturedLabsCard(),
                 ),
               ),
             ),
@@ -146,17 +121,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
 
-      final t = AppLocalizations.of(tester.element(find.byType(AboutPage)));
-      final projectTitle =
-          tester.getRect(find.text('Sistema de Gestión Parroquial'));
-      final projectSubtitle =
-          tester.getRect(find.text('Plataforma web integral'));
-      expect(projectSubtitle.left, projectTitle.left);
-      expect(projectTitle.width, greaterThan(150));
+      final t =
+          AppLocalizations.of(tester.element(find.byType(FeaturedLabsCard)));
       for (final label in [
-        t.implementedAndWorking,
         t.labsBadgeSlots,
-        t.prosystemBadgeEnterprise,
       ]) {
         final bounds = tester.getRect(find.text(label).first);
         expect(bounds.left, greaterThanOrEqualTo(24), reason: label);

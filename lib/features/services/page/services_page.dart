@@ -6,7 +6,10 @@ import 'package:portafolio_app/features/services/widgets/service_category_card.d
 import 'package:portafolio_app/features/services/widgets/tech.dart';
 import 'package:portafolio_app/l10n/app_localizations.dart';
 import 'package:portafolio_app/utils/widgets/responsive/responsive.dart';
+import 'package:portafolio_app/utils/widgets/section_header.dart';
 
+/// Services grouped by where the client's product is today: launching an
+/// app, improving an existing one, or building the software around it.
 class ServicesPage extends StatelessWidget {
   const ServicesPage({super.key});
 
@@ -20,117 +23,70 @@ class ServicesPage extends StatelessWidget {
           maxWidth: Responsive.isMobile(context) ? 400 : 1500,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
+          padding: const EdgeInsets.symmetric(vertical: 40),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Título y descripción general
-              Column(
-                children: [
-                  RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      style: const TextStyle(
-                        fontSize: 48,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        fontFamily: 'Inter',
-                      ),
-                      children: [
-                        TextSpan(text: '${t.servicesTitle.split(' ')[0]} '),
-                        if (t.servicesTitle.split(' ').length > 1)
-                          TextSpan(
-                            text:
-                                t.servicesTitle.split(' ').sublist(1).join(' '),
-                            style: const TextStyle(color: Color(0xFF9D5CFF)),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 60,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF9D5CFF),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Text(
-                t.servicesIntro,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 20,
-                  color: Color(0xFFA0A0A0),
-                ),
-              ),
-              const SizedBox(height: 48),
-
-              // Categorías principales
+              SectionHeader(title: t.servicesTitle, intro: t.servicesIntro),
+              const SizedBox(height: 40),
               Wrap(
                 spacing: 20,
                 runSpacing: 20,
                 alignment: WrapAlignment.center,
                 children: [
                   ServiceCategoryCard(
-                    icon: Icons.developer_mode,
-                    title: t.serviceCategoryDevelopment,
+                    icon: Icons.rocket_launch_outlined,
+                    title: t.serviceLaunchTitle,
                     bullets: [
-                      t.serviceDevBullet1,
-                      t.serviceDevBullet2,
-                      t.serviceDevBullet3,
-                      t.serviceDevBullet4,
+                      t.serviceLaunchBullet1,
+                      t.serviceLaunchBullet2,
+                      t.serviceLaunchBullet3,
+                      t.serviceLaunchBullet4,
                     ],
-                    techs: [
-                      const Tech(
-                          label: 'Flutter', icon: Icon(Icons.flutter_dash)),
-                      const Tech(label: 'Dart', icon: Icon(Icons.code)),
-                      const Tech(label: 'Firebase', icon: Icon(Icons.cloud)),
-                      const Tech(
-                          label: 'Node.js',
-                          icon: FaIcon(FontAwesomeIcons.nodeJs)),
-                      const Tech(
-                          label: 'NestJS', icon: Icon(Icons.architecture)),
+                    techs: const [
+                      Tech(label: 'Flutter', icon: Icon(Icons.flutter_dash)),
+                      Tech(
+                          label: 'Kotlin',
+                          icon: FaIcon(FontAwesomeIcons.android)),
+                      Tech(
+                          label: 'SwiftUI',
+                          icon: FaIcon(FontAwesomeIcons.apple)),
+                      Tech(label: 'Firebase', icon: Icon(Icons.cloud)),
                     ],
                   ),
                   ServiceCategoryCard(
                     icon: Icons.speed,
-                    title: t.serviceCategoryOptimization,
+                    title: t.serviceImproveTitle,
                     bullets: [
-                      t.serviceOptBullet1,
-                      t.serviceOptBullet2,
-                      t.serviceOptBullet3,
-                      t.serviceOptBullet4,
+                      t.serviceImproveBullet1,
+                      t.serviceImproveBullet2,
+                      t.serviceImproveBullet3,
+                      t.serviceImproveBullet4,
                     ],
                     techs: [
                       const Tech(label: 'DevTools', icon: Icon(Icons.speed)),
-                      const Tech(
-                          label: 'Lottie/Rive', icon: Icon(Icons.animation)),
+                      Tech(
+                        label: t.serviceTechTesting,
+                        icon: const Icon(Icons.bug_report),
+                      ),
                       const Tech(label: 'CI/CD', icon: Icon(Icons.merge_type)),
                     ],
                   ),
                   ServiceCategoryCard(
-                    icon: Icons.handshake,
-                    title: t.serviceCategoryConsulting,
+                    icon: Icons.hub_outlined,
+                    title: t.serviceCustomTitle,
                     bullets: [
-                      t.serviceConsultBullet1,
-                      t.serviceConsultBullet2,
-                      t.serviceConsultBullet3,
-                      t.serviceConsultBullet4,
+                      t.serviceCustomBullet1,
+                      t.serviceCustomBullet2,
+                      t.serviceCustomBullet3,
+                      t.serviceCustomBullet4,
                     ],
-                    techs: [
-                      const Tech(label: 'QA', icon: Icon(Icons.bug_report)),
-                      const Tech(label: 'Mentoría', icon: Icon(Icons.school)),
-                      const Tech(label: 'IoT', icon: Icon(Icons.memory)),
-                      const Tech(
-                          label: 'Play Store',
-                          icon: FaIcon(FontAwesomeIcons.googlePlay)),
-                      const Tech(
-                          label: 'App Store',
-                          icon: FaIcon(FontAwesomeIcons.appStoreIos)),
+                    techs: const [
+                      Tech(
+                          label: 'Node.js',
+                          icon: FaIcon(FontAwesomeIcons.nodeJs)),
+                      Tech(label: 'NestJS', icon: Icon(Icons.architecture)),
+                      Tech(label: 'GraphQL', icon: Icon(Icons.share)),
+                      Tech(label: 'ESC/POS', icon: Icon(Icons.print)),
                     ],
                   ),
                 ],

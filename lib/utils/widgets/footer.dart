@@ -53,7 +53,7 @@ class Footer extends StatelessWidget {
           const Divider(color: Colors.white10),
           const SizedBox(height: 32),
           const Text(
-            '© 2026 Jorge Luis Grullón Marroquín. Hecho con 💜 y mucho café ☕',
+            '© 2026 Jorge Luis Grullón Marroquín',
             style: TextStyle(
               color: Color(0xFFA0A0A0),
               fontSize: 14,
